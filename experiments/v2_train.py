@@ -254,3 +254,40 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+# ------------------------------------------------------------------ aplicar modelos guardados a otra partición
+def apply(system: str, seed: int, split) -> np.ndarray:
+    """Logits de un modelo ya entrenado (artifacts/v2/runs) sobre una partición cargada con v2_data.load_split.
+    No reentrena nada; lo usan experiments.v2_final (test final) y la CLI."""
+    rec = json.loads((RUNS / system / f"seed{seed}" / "record.json").read_text())
+    cfg, state = rec["config"], torch.load(RUNS / system / f"seed{seed}" / "model.pt", weights_only=True)
+    if system in UAFEG_SYSTEMS:
+        spec = UAFEG_SYSTEMS[system]
+        T = tens(split.enc)
+        model = UAFEGv2(n_resid=T["resid"].shape[1], n_graph=len(GRAPH_FEATURES), gate=spec.get("gate", "learned"),
+                        monotone=spec.get("monotone", True), residual=spec.get("residual", True),
+                        graph=spec.get("graph", True), hidden=cfg["hidden"], dropout=cfg["dropout"])
+        model.load_state_dict(state)
+        model.eval()
+        with torch.no_grad():
+            return model(T).numpy()
+    if system in FLAT_PARTS:
+        from uafeg.models.batched import MLP
+        st = rec["training"]["standardization"]
+        X = (torch.tensor(flat(split, FLAT_PARTS[system])) - torch.tensor(st["mu"])) / torch.tensor(st["sd"])
+        model = MLP(X.shape[1], cfg["hidden"], cfg["dropout"])
+        model.load_state_dict(state)
+        model.eval()
+        with torch.no_grad():
+            return model(X).numpy()
+    if system == "DS_v2":
+        from uafeg.models.batched import EvidenceModel, collate
+        from uafeg.thesis_graph import NODE_KINDS
+        model = EvidenceModel("B6", n_kinds=len(NODE_KINDS), dim=cfg["dim"], hidden=cfg["hidden"], heads=cfg["heads"],
+                              layers=cfg["layers"], dropout=cfg["dropout"], pooling=cfg["pooling"])
+        model.load_state_dict(state)
+        model.eval()
+        with torch.no_grad():
+            return model(collate(split.graphs, use_edge_attributes=True)).numpy()
+    raise ValueError(system)

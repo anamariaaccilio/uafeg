@@ -1,0 +1,8 @@
+{
+ "id": "ejemplo_reclamo_00123",
+ "origen": "reclamo C0 del test de desarrollo (v3), primer claim_id en orden; nunca del test final",
+ "claim_id_v3": "clm_0059b2325ab149abdc90654c",
+ "poliza": "ficticia",
+ "fecha_siniestro": "no aplica (reclamo controlado)",
+ "etiqueta_esperada": "SUPPORTED"
+}

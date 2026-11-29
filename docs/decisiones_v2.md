@@ -23,3 +23,31 @@ Al 29-11, la cuota semanal de Kaggle (`kaggle quota`) tenía 0.09 h usadas de 30
 | **Total** | | **13.2** | Por debajo de las 29.9 h disponibles. Ningún entrenamiento pasa de 6 h. |
 
 Si la cuota restante baja de 6 h, se corta en el orden inverso de la sección 9 del encargo.
+
+## Fase A
+
+- 2026-11-29. Fugas: de los 10 pares candidatos entre particiones, 2 son el mismo vehículo en la misma escena (validación con train). En la v4 sus 24 reclamos salen de validación. No se mueven a train, para no tocar el entrenamiento del detector. Ningún par toca el test.
+- 2026-11-29. Atajo de contenedor: el tamaño y el formato del archivo predicen editada frente a original con exactitud 1.00, pero ningún sistema los lee. En la v4 quedan en nulo en los packets, y el test final usa un solo contenedor (PNG con compresión 9, sin metadatos, incluida la original).
+- 2026-11-29. Etiquetas: no se corrigen anotaciones de la v3. La tasa estimada de anotaciones faltantes es 0.37 %, una cota inferior hecha con inspección automática, no humana.
+- 2026-11-29. Relatos: el test final usa plantillas nuevas. Las paráfrasis por reglas se usan solo para ajustar el NLI en train.
+- 2026-11-29. Las máscaras C4 de la v3 son diminutas (mediana de 86 píxeles), lo que explica el AUROC de 0.544 de TruFor en C4. Se declara como cambio de distribución frente al test final, donde las cajas son mucho más grandes.
+
+## Fase B
+
+- 2026-11-29. Fuente del test final: el split de test de CarDD, del espejo de Kaggle ya registrado (CC BY-NC 4.0, confirmado en el metadato del dataset al descargarlo). Los SHA-256 de las 374 imágenes coinciden con el hash de `EXTERNAL_DATA.md`. No se encontró otra fuente con licencia clara y más cercana a fotos de aseguradoras: las alternativas de Kaggle declaran licencia "unknown".
+- 2026-11-29. Quedan 349 fuentes. 25 se excluyen por no tener clases mapeables (solo tire flat o sin etiqueta). Ninguna fuente es casi duplicada de una foto HITL (DINOv2 ≥ 0.95 o dHash ≤ 12; `leakage_vs_hitl.json`).
+- 2026-11-29. Las regiones de daño son las cajas de CarDD rasterizadas, porque el espejo con licencia clara no trae máscaras. Se usan los mismos operadores y parámetros que en la v3. C10 se genera para todas las fuentes, porque todo el test final es test.
+- 2026-11-29. Generación paralela por fuente (3 hilos), con orden de salida fijo y resultado determinista.
+- 2026-11-29. H4 se implementa con Learn then Test (Angelopoulos et al., 2021), de la familia de control de riesgo conforme. Conformal risk control (2022) controla una pérdida esperada monótona, como el riesgo conjunto P(aceptado y error), y no el riesgo dentro de lo aceptado que pide H4. Se reporta además el umbral τU de la v1.
+
+## Fase C
+
+- 2026-11-29. Forense v2: detector ligero de inpainting por inconsistencia de ruido local, con gradient boosting por bloques de 16 px, en CPU. Se entrena solo con train: las variantes C4 y además inpaintings Telea de cajas de 2 polígonos por foto, generados en memoria con el mismo operador, porque las máscaras C4 de la v3 casi no dejan huella. Selección en validación: media del AUROC de C4 frente a C0 y del AUROC de inpainting de cajas en fotos C0 de validación frente a C0.
+- 2026-11-29. Consistencia de vehículo (C4 del encargo): el benchmark no trae foto de referencia ni metadatos del vehículo asegurado. Queda como limitación (NOT_APPLICABLE) y no se inventa una referencia.
+- 2026-11-29. No existe `ejemplo_reclamo_00123` en los repositorios. Se crea `examples/ejemplo_reclamo_00123/` a partir de un reclamo C0 del test de desarrollo (v3), nunca del test final, elegido con una regla fija.
+
+## Rondas de mejora (indicación de Ana del 2026-11-29)
+
+Regla: se hacen rondas de mejora antes de congelar y abrir el test final, eligiendo siempre en validación (el test de desarrollo es solo referencia). Se para cuando haya 3 rondas seguidas sin mejorar más de 0.005 en PR-AUC de Sospechoso en validación de UAFEG-v2, o cuando se acabe la cuota de GPU. Cada ronda se registra abajo con su resultado en validación.
+
+- Forense v2 (ronda 0, selección interna): de 4 configuraciones se elige lr 0.1 con 31 hojas. AUROC en validación: inpainting de cajas 0.812, C4 de la v3 0.529, C3 0.503 (`artifacts/specialists_v2/forensic_inpaint/record.json`).
