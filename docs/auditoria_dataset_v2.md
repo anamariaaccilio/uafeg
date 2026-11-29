@@ -96,6 +96,10 @@ Fuente: `relatos.json`.
 - 120 de los 240 textos únicos de test, y 102 de los 200 de validación, aparecen literalmente en train.
 - **Los relatos están muy plantillados.** El especialista narrativo de la versión preliminar es NLI zero-shot (no entrenado en estas plantillas), así que no pudo memorizarlas. Un especialista ajustado sí podría.
 
+## 5b. Tamaño de las manipulaciones locales
+
+Las regiones editadas de C4 y C10 son el polígono anotado más pequeño de cada foto (`mask_selection` en `manifest.jsonl`). En C4, la máscara tiene una mediana de 86 píxeles (percentiles 10 y 90: 16 y 894), es decir, unos 9 × 9 píxeles. La fracción de la imagen que cambia tiene una mediana de 0.00027. Ese tamaño explica en buena parte que TruFor no detecte el inpainting de C4 (AUROC 0.544 en validación): el inpainting de v3 casi no deja huella. En el test final externo, las regiones son cajas de CarDD, que son mucho más grandes, así que C4 es más visible ahí. Este cambio de distribución se declara en la tesis.
+
 ## 6. Correcciones en la v4 (sin tocar la v3)
 
 La v4 se define en `vehicle-claim-verification-baselines/configs/benchmark_v4.yaml` y la aplica la construcción de los EvidencePackets v2.
