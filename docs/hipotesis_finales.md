@@ -1,6 +1,6 @@
 # Hipótesis finales de la tesis (preregistro)
 
-Este documento fija las hipótesis finales antes de abrir el test final externo. El commit que lo contiene y su hash quedan registrados en `results/final/preregistro.json`. Después de ese commit no se cambia ninguna definición, umbral, métrica ni sistema.
+Este documento fija las hipótesis finales antes de abrir el test final externo. El commit que lo contiene y su hash quedan registrados en `results/v2/preregistro.json`. Después de ese commit no se cambia ninguna definición, umbral, métrica ni sistema.
 
 ## Origen de las hipótesis
 
@@ -25,7 +25,7 @@ Esas observaciones fueron exploratorias, porque ese test ya se había consultado
 
 Todos los sistemas usan los mismos EvidencePackets v2, con los mismos especialistas y 1 semilla.
 
-- **Candidato UAFEG-v2.** Definido en `configs/uafeg_congelado.yaml`:
+- **Candidato UAFEG-v2.** Definido en `configs/uafeg_v2_frozen.yaml`:
   - gate aprendido monótono por tipo de especialista;
   - agregación residual (puntajes con gate, puntajes sin gate y vectores planos por modalidad);
   - rasgos del grafo;
@@ -55,7 +55,7 @@ Todas se contrastan sobre el test final externo. El bootstrap está agrupado por
 Van fuera de la familia de Holm y se reportan para los 4 sistemas principales (las ablaciones quedan NOT_RUN en modo rápido):
 - PR-AUC de Suspicious, Macro-F1, Brier, NLL, ECE y AURC, con IC 95 %;
 - por condición (C0 a C10): acierto, PR-AUC frente a los legítimos y ΔM respecto de C0;
-- costo operativo: tasa de falsas acusaciones a igual recall, y costo esperado con la matriz declarada en `experiments/metricas.py` (falsa acusación 5, fraude no detectado 10, derivación 1, otro error 2), con sensibilidad sobre una rejilla de 27 matrices;
+- costo operativo: tasa de falsas acusaciones a igual recall, y costo esperado con la matriz declarada en `experiments/v2_eval.py` (falsa acusación 5, fraude no detectado 10, derivación 1, otro error 2), con sensibilidad sobre una rejilla de 27 matrices;
 - abstención: curvas riesgo-cobertura, LTT frente al umbral τU de la v1;
 - AUROC de U para C10;
 - fidelidad de la explicación (deletion test): cambio de la decisión al quitar la evidencia visual con mayor g frente a quitar una al azar;

@@ -50,7 +50,7 @@ abstencion:
   alpha_riesgo: 0.1
   delta: 0.1
   tau_U: 0.5948493932760782
-  tau_U_cobertura_080: 0.6523040049807737
+  tau_U_v1_cobertura_080: 0.6523040049807737
 decision:
   umbral_p_suspicious: 0.5607896870697625
   recall_objetivo_validacion: 0.6092592592592593

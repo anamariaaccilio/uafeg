@@ -59,8 +59,9 @@ def main():
                      "config": json.loads((p.parent / "record.json").read_text())["config"]} for p in runs],
         "calibracion": {"metodo": P.cal.method, "parametros": [float(x) for x in P.cal.params],
                         "nll_cv_validacion": P.cal_scores},
+        # nombre de clave del archivo registrado en results/final/preregistro.json (no se cambia)
         "abstencion": {"metodo": "Learn then Test, secuencia fija, cola binomial", "alpha_riesgo": E.ALPHA_RISK,
-                       "delta": E.DELTA, "tau_U": P.tau_ltt, "tau_U_cobertura_080": P.tau_cobertura80},
+                       "delta": E.DELTA, "tau_U": P.tau_ltt, "tau_U_v1_cobertura_080": P.tau_cobertura80},
         "decision": {"umbral_p_suspicious": P.thr_sus, "recall_objetivo_validacion": P_lf.recall_val,
                      "regla": "abstención si U > tau_U; si no, Suspicious si p_sus >= umbral; si no, la mayor entre Supported e Insufficient"},
         "late_fusion_pesos_validacion": w,
