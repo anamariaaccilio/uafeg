@@ -346,10 +346,17 @@ def diag_body(dg, rc, short=False):
         L += ["", "Fuente `resultados_completos.json`, campos `sistemas.LF_v2` y `sistemas.LF_v2_corregida` (ensembles de 3 "
               "semillas). Los veredictos preregistrados de H1 a H5 se mantienen con late fusion original.", ""]
     if not short:
-        L += ["**Lo que se descartó.** No hay NaN en ninguna entrada (campo `entradas.<parte>.<columna>.<partición>.nan`). Los "
-              "tres especialistas corrieron en todos los reclamos con foto o relato: la fracción con relato, con detector, con "
-              "TruFor y con inpainting coincide entre validación, test de desarrollo y test final (columnas `hay_relato`, "
-              "`hay_visual`, `hay_trufor`, `hay_inpaint`). Las escalas son las mismas (todas las entradas están entre 0 y 1).", "",
+        e = dg["entradas"]
+        g = lambda part, col, k: e[part][col][k]["media"]  # noqa: E731
+        L += ["**Lo que se descartó.** No hay NaN en ninguna entrada (campo `entradas.<parte>.<columna>.<partición>.nan`). "
+              "Los especialistas corrieron en todos los reclamos que tienen su entrada. La fracción con relato, con TruFor y con "
+              f"inpainting es casi la misma en las tres particiones (`hay_relato` {f(g('text', 'hay_relato', 'val'))}, "
+              f"{f(g('text', 'hay_relato', 'test'))} y {f(g('text', 'hay_relato', 'final'))}; `hay_trufor` y `hay_inpaint` "
+              "iguales). La fracción con al menos una detección de daño baja de "
+              f"{f(g('visual', 'hay_visual', 'val'))} a {f(g('visual', 'hay_visual', 'final'))} (`hay_visual`), porque el "
+              "detector encuentra daño en menos fotos de CarDD, no porque no haya corrido: la calidad de la fuente se midió en el "
+              f"{pct(g('visual', 'hay_fuente', 'final'))} de los reclamos del test final, igual que el relato. Las escalas son "
+              "las mismas, con todas las entradas entre 0 y 1.", "",
               "**Otros cambios de distribución, sin error de pipeline.** Los relatos del test final tienen una sola afirmación "
               "(columna `n_afirmaciones/4`, máximo 0.25 frente a 0.5 en validación) y no mencionan severidad. Las regiones "
               "de inpainting son mucho más grandes (columna `inpaint_area`, media 0.316 frente a 0.087). UAFEG absorbe estos "
@@ -571,8 +578,8 @@ def diag_doc(dg, rc):
         g = lambda part: u["B1"][part]["acierto_por_condicion"].get(c)  # noqa: E731
         L.append(f"| {c} {COND[c]} | {f(g('val'))} | {f(g('test'))} | {f(g('final'))} |")
     L += ["", "En validación, solo relato acierta todo C0 y C8 y nunca acierta C2, C3 ni C4, como se espera de un modelo que "
-          "no ve la foto. En el test final pierde una cuarta parte de C0 y C8 y gana una cuarta parte de C2 a C4: no "
-          "aprendió nada nuevo; cambia de clase en los reclamos cuya columna circunstancia se activó, que son cerca de una cuarta parte.", ""]
+          "no ve la foto. En el test final pierde una cuarta parte de C0 y C8 y gana una cuarta parte de C2 a C4. No "
+          "aprendió nada nuevo. Cambia de clase en los reclamos cuya columna circunstancia se activó, que son cerca de una cuarta parte.", ""]
     (ROOT / "docs/diagnostico_late_fusion.md").write_text("\n".join(L) + "\n")
 
 
