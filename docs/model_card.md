@@ -40,13 +40,23 @@ Los detalles están en `docs/data_card.md`.
 Las cifras de esta sección se regeneran con `make reproduce` desde los JSON de `results/v2/`.
 
 <!-- METRICAS_INICIO -->
-(se completa con `make reproduce`)
+Test final externo, análisis post hoc con ensemble de 3 semillas (`results/v2/resultados_completos.json`). Los veredictos confirmatorios de una semilla están en `results/v2/evaluacion_final.json`.
+
+- PR-AUC de Sospechoso 0.873 [0.865, 0.881]; Macro-F1 0.654 [0.641, 0.669]; ECE 0.037; NLL 0.394.
+- Falsas acusaciones en legítimos (C0 y C8) 21.8 %; cobertura de la abstención 0.606 con riesgo en lo aceptado 0.080.
+- AUROC de U para la manipulación no vista (C10) 0.576.
+
+| Condición | C0 | C1 | C2 | C3 | C4 | C5 | C6 | C7 | C8 | C9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Acierto | 0.593 | 0.946 | 0.413 | 0.766 | 0.540 | 0.979 | 1.000 | 1.000 | 0.732 | 0.997 |
+
+Hipótesis preregistradas: H1 aceptada, H2 aceptada, H3 rechazada, H4 rechazada, H5 aceptada. La sección 4 de `PARA_INFORME_V2.md` explica por qué la ventaja frente a late fusion es menor de lo que sugiere H1.
 <!-- METRICAS_FIN -->
 
 ## Límites
 
 - **Imagen y forense.** UAFEG detecta bien la inversión de color local nunca vista (C10) solo en parte. La AUROC de U para C10 queda lejos de 1, y H3 se rechazó.
-- **Abstención.** El riesgo en lo aceptado queda por debajo de 0.10, pero con una cobertura menor que la buscada. H4 se rechazó.
+- **Abstención.** El riesgo en lo aceptado queda por debajo de 0.10 en el test final, algo que late fusion y DeepSets no logran, pero la cobertura es de cerca de 0.60, menor que la buscada. H4 se rechazó.
 - **Relatos.** Son plantillas en español, con un vocabulario de daños limitado. El cambio de plantillas entre la v3 y el test final cambia las entradas del relato. El diagnóstico de late fusion (`docs/diagnostico_late_fusion.md`) muestra cuánto afecta eso a un sistema que no lo tolera.
 - **Consistencia de vehículo.** El benchmark no trae una foto de referencia del vehículo asegurado. Por eso C2 (foto de otro vehículo) se detecta solo de forma indirecta.
 - **Una semilla.** Las hipótesis usan una semilla por sistema. La variación entre semillas se reporta aparte como análisis post hoc con 3 semillas.

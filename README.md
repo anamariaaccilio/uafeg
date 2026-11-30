@@ -37,7 +37,7 @@ Fuente `results/v2/resultados_completos.json` (análisis post hoc, ensemble de 3
 - **H4** rechazada. El riesgo en lo aceptado queda bajo 0.10, pero la cobertura no llega a 0.80.
 - **H5** aceptada. El forense combinado mejora a TruFor en inpainting.
 
-UAFEG logra el mejor PR-AUC de Sospechoso, buena calibración y menos falsas acusaciones que late fusion. La ventaja en H1 es mucho menor frente a un late fusion corregido: el late fusion preregistrado tenía un error de estandarización que lo rompe en el test final ([diagnóstico](docs/diagnostico_late_fusion.md)). UAFEG no tiene ese problema porque su cabeza de boosting no usa columnas que en train son constantes. Sus límites están en la foto de otro vehículo (C2), el inpainting (C4) y la manipulación no vista (C10). Detalles en la [model card](docs/model_card.md).
+UAFEG logra el mejor PR-AUC de Sospechoso, buena calibración y menos falsas acusaciones que late fusion. La ventaja en H1 es mucho menor frente a un late fusion corregido: el late fusion preregistrado tenía un error de estandarización que lo rompe en el test final ([diagnóstico](docs/diagnostico_late_fusion.md)). UAFEG no tiene ese problema porque su cabeza de boosting no usa columnas que en train son constantes. Con la abstención fijada en validación, UAFEG y UAFEG sin gate son los únicos que mantienen el riesgo en lo aceptado bajo 0.10 en el test final (0.080 y 0.072); late fusion corregida llega a 0.122 y DeepSets a 0.163. Sus límites están en la foto de otro vehículo (C2), el inpainting (C4) y la manipulación no vista (C10). Detalles en la [model card](docs/model_card.md).
 
 ## Cómo instalar
 

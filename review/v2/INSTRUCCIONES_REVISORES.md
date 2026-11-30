@@ -10,9 +10,9 @@ Gracias por participar. Va a revisar 60 reclamos de seguro vehicular. Cada uno t
 
 ## Qué significa cada etiqueta
 
-- **Respaldado (Supported):** el relato describe daños que se ven en la foto y no hay señales de edición.
-- **Sospechoso (Suspicious):** el relato niega o contradice lo que se ve, la foto parece de otro vehículo, o se notan zonas copiadas, borradas o retocadas.
-- **Evidencia insuficiente (Insufficient):** falta el relato o la foto, o la foto es tan borrosa que no permite juzgar.
+- **Respaldado (Supported).** El relato describe daños que se ven en la foto y no hay señales de edición.
+- **Sospechoso (Suspicious).** El relato niega o contradice lo que se ve, la foto parece de otro vehículo, o se notan zonas copiadas, borradas o retocadas.
+- **Evidencia insuficiente (Insufficient).** Falta el relato o la foto, o la foto es tan borrosa que no permite juzgar.
 
 ## Los dos pasos de cada caso
 

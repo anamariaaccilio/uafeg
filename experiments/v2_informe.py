@@ -40,6 +40,12 @@ def pct(x):
     return "--" if x is None else f"{100 * x:.1f} %"
 
 
+def pot10(x):
+    import math
+    e = int(round(math.log10(max(x, 1))))
+    return "10" + "".join("⁰¹²³⁴⁵⁶⁷⁸⁹"[int(d)] for d in str(e))
+
+
 def ci(c):
     return f"{f(c['valor'])} [{f(c['ic95'][0])}, {f(c['ic95'][1])}]"
 
@@ -158,8 +164,8 @@ def sec_hipotesis(ev, rc):
               f"{u['pr_auc_suspicious']['valor'] - c['pr_auc_suspicious']['valor']:+.3f} y la de falsas acusaciones a "
               f"{c['falsas_acusaciones']['valor'] - u['falsas_acusaciones']['valor']:+.3f} (ensembles de 3 semillas; "
               "`resultados_completos.json`). Esto no cambia los veredictos, pero acota su alcance. UAFEG gana sobre todo porque "
-              "tolera entradas que no vio en train sin corrección manual; frente a una fusión tardía corregida, su ventaja es "
-              "pequeña.", ""]
+              "tolera entradas que no vio en train sin corrección manual. Frente a una fusión tardía corregida, su ventaja en "
+              "PR-AUC es pequeña; donde sigue adelante es en mantener el riesgo de la abstención bajo control (sección 7).", ""]
     return L
 
 
@@ -181,7 +187,8 @@ def sec_condiciones(rc):
     L += ["", "ΔM respecto de C0:", "", "| Sistema | " + " | ".join(conds[1:]) + " |", "|---|" + "---|" * (len(conds) - 1)]
     for s in sys_:
         pc = S[s]["ensemble_final"]["por_condicion"]
-        L.append(f"| {NAME[s]} | " + " | ".join(f"{pc[c].get('delta_M_vs_C0'):+.3f}" for c in conds[1:]) + " |")
+        L.append(f"| {NAME[s]} | " + " | ".join(f"{pc[c].get('delta_M_vs_C0') + 0.0:+.3f}".replace("-0.000", "+0.000")
+                                                 for c in conds[1:]) + " |")
     u = S["UAFEG_v2"]["ensemble_final"]["por_condicion"]
     d = S["DS_v2"]["ensemble_final"]["por_condicion"]
     L += ["", f"UAFEG acierta casi siempre en C1, C5, C6, C7 y C9, y detecta copy-move (C3 {f(u['C3']['acierto'])}) mucho mejor "
@@ -212,7 +219,10 @@ def sec_costo(rc):
     for s in sys_:
         L.append(f"| {NAME[s]} | {f(S[s]['ensemble_final']['costo_esperado'])} | {f(min(grids[s]))} | {f(max(grids[s]))} | "
                  f"{wins[s]} de {n} |")
-    L += ["", "Solo imagen, solo forense y reglas fijas no logran el riesgo objetivo en validación y derivan todo, así que su costo "
+    cheap = sorted(sys_, key=lambda s: S[s]["ensemble_final"]["costo_esperado"])[:2]
+    L += ["", "Con la matriz declarada, los más baratos son " + " y ".join(
+        f"{NAME[s]} ({f(S[s]['ensemble_final']['costo_esperado'])})" for s in cheap) + ".", ""]
+    L += ["Solo imagen, solo forense y reglas fijas no logran el riesgo objetivo en validación y derivan todo, así que su costo "
           "es exactamente el de derivar cada reclamo. Por eso ganan cuando la derivación es barata. Entre los sistemas que sí "
           "deciden, el orden depende de cuánto cuesta una falsa acusación frente a un fraude no detectado.", ""]
     return L
@@ -235,10 +245,19 @@ def sec_abstencion(rc, ev):
         a, b = e["abstencion_ltt"], e["abstencion_tau_v1"]
         L.append(f"| {NAME[s]} | {f(a['cobertura'])} | {f(a['riesgo_aceptados'])} | {f(b['cobertura'])} | "
                  f"{f(b['riesgo_aceptados'])} | {f(e.get('auroc_U_C10'))} |")
-    L += ["", "La abstención mantiene el riesgo bajo 0.10 en los sistemas que deciden, pero UAFEG decide solo alrededor del 60 % "
-          "de los casos. La incertidumbre U detecta poco la manipulación no vista (C10): ningún agregador pasa de 0.65 de "
-          "AUROC, aunque TruFor por sí solo la separa bien (sección 11). U refleja la duda entre clases conocidas y no la "
-          "novedad de la imagen.", ""]
+    ok = [s for s in ORDER if s in S and S[s]["ensemble_final"]["abstencion_ltt"]["cobertura"] > 0
+          and S[s]["ensemble_final"]["abstencion_ltt"]["riesgo_aceptados"] <= 0.10]
+    over = [s for s in ORDER if s in S and S[s]["ensemble_final"]["abstencion_ltt"]["cobertura"] > 0 and s not in ok]
+    u = S["UAFEG_v2"]["ensemble_final"]["abstencion_ltt"]
+    L += ["", "En el test final, solo " + " y ".join(NAME[s] for s in ok) + " mantienen el riesgo en lo aceptado bajo el "
+          "objetivo de 0.10 con el umbral fijado en validación. Lo superan " + ", ".join(
+              f"{NAME[s].replace(' (post hoc)', '')} ({f(S[s]['ensemble_final']['abstencion_ltt']['riesgo_aceptados'])})"
+              for s in over[:-1]) + f" y {NAME[over[-1]]} ({f(S[over[-1]]['ensemble_final']['abstencion_ltt']['riesgo_aceptados'])})"
+          ", porque su incertidumbre de validación no se traslada al cambio de fuente. Ese control tiene un precio en "
+          f"cobertura. UAFEG decide el {pct(u['cobertura'])} de los casos y deriva el resto, por debajo del 0.80 que pedía H4.", "",
+          "La incertidumbre U detecta poco la manipulación no vista (C10). Ningún agregador pasa de 0.65 de AUROC, aunque "
+          "TruFor por sí solo la separa bien (sección 11). U refleja la duda entre clases conocidas y no la novedad de la "
+          "imagen.", ""]
     return L
 
 
@@ -247,9 +266,10 @@ def sec_fidelidad(rc, ev):
     fi = (rc or {}).get("fidelidad_final") or (ev or {}).get("fidelidad")
     if not fi:
         return L + ["NOT_RUN.", ""]
-    src = "resultados_completos.json, campo `fidelidad_final` (3 semillas)" if rc else "evaluacion_final.json, campo `fidelidad`"
+    src = ("`uafeg/results/v2/resultados_completos.json`, campo `fidelidad_final` (3 semillas)" if rc else
+           "`uafeg/results/v2/evaluacion_final.json`, campo `fidelidad`")
     L += [f"Deletion test en el test final. Se quita del grafo la observación visual con mayor g o una al azar, y el caso se "
-          f"vuelve a codificar. Fuente `uafeg/results/v2/{src}`; {fi['n']} reclamos con al menos dos observaciones visuales.", "",
+          f"vuelve a codificar. Fuente {src}; {fi['n']} reclamos con al menos dos observaciones visuales.", "",
           "| Se quita | Cambia la decisión | Cambio medio de P(Sospechoso) |", "|---|---|---|",
           f"| la observación con mayor g | {pct(fi['cambio_decision_top_g'])} | {f(fi['delta_p_sus_top_g'])} |",
           f"| una observación al azar | {pct(fi['cambio_decision_azar'])} | {f(fi['delta_p_sus_azar'])} |", "",
@@ -302,12 +322,14 @@ def diag_body(dg, rc, short=False):
          "circunstancia) son constantes en train, así que su desviación es 1e-6. En el test final, las plantillas nuevas "
          f"mencionan circunstancias y la columna circunstancia vale 1 en el {pct(circ.get('frac_fuera_final'))} de los reclamos "
          f"(`diagnostico_late_fusion.json`, campo `fuera_de_rango_train.B1.circunstancia`). El MLP de solo relato recibe "
-         f"entonces un valor estandarizado de {circ.get('z_max_final', 0):.0e}, muy fuera de lo que vio. En validación y en el "
+         f"entonces un valor estandarizado del orden de {pot10(circ.get('z_max_final', 1))}, muy fuera de lo que vio. En validación y en el "
          "test de desarrollo esa columna nunca se activa.", "",
          f"Por eso solo relato pasa de NLL {f(u1['val']['nll'])} en validación a {f(u1['final']['nll'])} en el test final, con "
          f"PR-AUC de Sospechoso {f(u1['final']['pr_auc_sus'])} (campo `unimodales.B1`). Late fusion multiplica las "
-         "probabilidades de los unimodales con los pesos de validación (relato 1.0, imagen 0.75, forense 1.0; campo "
-         "`pesos_late_fusion_validacion`), así que hereda el error.", ""]
+         "probabilidades de los unimodales con pesos elegidos en validación por semilla (" + "; ".join(
+             f"semilla {i}: relato {w['B1']:.2f}, imagen {w['B2']:.2f}, forense {w['B3']:.2f}"
+             for i, w in enumerate(dg["pesos_late_fusion_validacion"])) +
+         "; campo `pesos_late_fusion_validacion`). El relato pesa lo máximo en todas, así que la fusión hereda el error.", ""]
     if corr:
         c1 = corr["B1"]
         L += [f"**Corrección.** Se recortan las entradas planas al rango visto en train antes de estandarizar (`UAFEG_FLAT_CLIP`, "
@@ -337,7 +359,7 @@ def diag_body(dg, rc, short=False):
 
 def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
     L = ["## 11. Análisis post hoc", "",
-         "Todo lo de esta sección es post hoc: no se usó para elegir nada y no cambia ningún veredicto.", ""]
+         "Todo lo de esta sección es post hoc. No se usó para elegir nada y no cambia ningún veredicto.", ""]
     if rc:
         fx = rc["forense_por_condicion_final"]
         L += ["### Detector de inpainting solo frente a combinado con TruFor", "",
@@ -363,7 +385,7 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
               "NLI, que ya acierta casi todo en relatos plantillados. UAFEG aprovecha mejor la percepción visual perfecta que "
               f"late fusion ({f(l['imagen_forense'])}), porque el grafo cruza cada afirmación con cada observación. Late "
               f"fusion sube a {f(l['relato'])} con relato perfecto porque el relato oráculo no activa la columna "
-              "circunstancia: es otra confirmación del error descrito en la sección 10.", ""]
+              "circunstancia, lo que confirma por otra vía el error descrito en la sección 10.", ""]
     else:
         L += ["NOT_RUN (falta `uafeg/results/v2/oraculo_v2.json`).", ""]
     L += ["### Ablaciones de UAFEG en el test de desarrollo", ""]
@@ -381,7 +403,7 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
         base = D["UAFEG_v2"]["evaluada"]["global"]["pr_auc_suspicious"]
         diffs = {s: D[s]["evaluada"]["global"]["pr_auc_suspicious"] - base for s in abl if s != "UAFEG_v2"}
         worst = min(diffs, key=diffs.get)
-        L += ["", f"Todas las variantes quedan a menos de {max(abs(v) for v in diffs.values()):.3f} de UAFEG completo en "
+        L += ["", f"Todas las variantes quedan a {max(abs(v) for v in diffs.values()):.3f} o menos de UAFEG completo en "
               f"PR-AUC. La que más pierde es {NAME[worst]} ({diffs[worst]:+.3f}). Quitar los rasgos del grafo no empeora "
               f"({diffs.get('A_sin_grafo', 0):+.3f}), así que en el test de desarrollo esos rasgos no aportan por sí solos. "
               "Con una semilla, diferencias de este tamaño están dentro de la variación entre semillas (sección 3), así que "
@@ -407,8 +429,9 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
         L += [f"Auditoría automática, no revisión humana. {mllm['modelo']} etiquetó los {mllm['n_casos']} casos del paquete de "
               f"revisión ({mllm['respuestas_validas']} respuestas válidas). Acuerdo con la etiqueta verdadera "
               f"{f(mllm['acuerdo_con_etiqueta_verdadera'])} y con UAFEG {f(mllm['acuerdo_con_uafeg_v2'])} "
-              "(`uafeg/results/v2/auditoria_mllm.json`). El MLLM nunca respondió Evidencia insuficiente "
-              f"(campo `distribucion_etiquetas_mllm`: {mllm['distribucion_etiquetas_mllm']}), así que no sirve como sustituto "
+              "(`uafeg/results/v2/auditoria_mllm.json`). El MLLM nunca respondió Evidencia insuficiente (campo "
+              f"`distribucion_etiquetas_mllm`, {mllm['distribucion_etiquetas_mllm'].get('SUSPICIOUS', 0)} Sospechoso y "
+              f"{mllm['distribucion_etiquetas_mllm'].get('SUPPORTED', 0)} Respaldado), así que no sirve como sustituto "
               "de un analista en los casos sin relato o sin foto.", ""]
     else:
         L += ["NOT_RUN.", ""]
