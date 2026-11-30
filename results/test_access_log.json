@@ -189,5 +189,42 @@
   "split": "test",
   "nombre": "test de desarrollo (v3)",
   "proposito": "v2_report dev: test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T04:38:18Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "post hoc: resultados completos y desarrollo"
+ },
+ {
+  "utc": "2026-11-30T04:38:20Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "diagnóstico post hoc: resultados completos (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T04:41:03Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "post hoc: resultados completos y desarrollo"
+ },
+ {
+  "utc": "2026-11-30T04:41:04Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "diagnóstico post hoc: resultados completos (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T04:53:42Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2_report dev: test de desarrollo"
  }
 ]

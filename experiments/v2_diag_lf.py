@@ -68,6 +68,41 @@ def main():
             res[k]["acierto_por_condicion"] = {c: float((p.argmax(1)[conds == c] == y[m][conds == c]).mean())
                                                for c in sorted(set(conds), key=lambda c: int(c[1:]))}
         out["unimodales"][name] = res
+    # causa: columnas constantes en train (sd = 1e-6 en la estandarización) que toman otros valores fuera de train
+    import os
+    from experiments.v2_train import train_range
+    import json as _json
+    from experiments.v2_train import RUNS
+    out["fuera_de_rango_train"] = {}
+    for name, part in FLAT_PARTS.items():
+        lo, hi = train_range(part)
+        sd = np.array(_json.loads((RUNS / name / "seed0" / "record.json").read_text())["training"]["standardization"]["sd"])
+        cols = {}
+        for j, cname in enumerate(COLS[part]):
+            row = {"min_train": float(lo[j]), "max_train": float(hi[j]), "sd_train": float(sd[j])}
+            for k in keys:
+                x = flat(sp[k], part)[:, j]
+                row[f"frac_fuera_{k}"] = float(((x < lo[j] - 1e-6) | (x > hi[j] + 1e-6)).mean())
+                if sd[j] < 1e-5:  # columna constante en train: valor estandarizado máximo que ve el MLP
+                    row[f"z_max_{k}"] = float(np.abs(x - lo[j]).max() / sd[j])
+            if any(row[f"frac_fuera_{k}"] > 0 for k in keys) or sd[j] < 1e-5:
+                cols[cname] = row
+        out["fuera_de_rango_train"][name] = cols
+    os.environ["UAFEG_FLAT_CLIP"] = "1"
+    from experiments import v2_train
+    for name in FLAT_PARTS:
+        r = {k: v2_train.apply(name, 0, sp[k]) for k in keys}
+        cal = Calibrator("temperature").fit(r["val"][mv], yv[mv])
+        res = {"T": float(cal.params[0])}
+        for k in keys:
+            y = sp[k].labels
+            m = y >= 0
+            p = cal(r[k])[m]
+            res[k] = {"pr_auc_sus": float(average_precision_score(y[m] == E.SUS, p[:, E.SUS])),
+                      "nll": float(-np.log(np.clip(p[np.arange(m.sum()), y[m]], 1e-12, 1)).mean()),
+                      "acierto": float((p.argmax(1) == y[m]).mean())}
+        out.setdefault("unimodales_corregidos", {})[name] = res
+    del os.environ["UAFEG_FLAT_CLIP"]
     lf, w = late_fusion(sp, keys)
     out["pesos_late_fusion_validacion"] = w
     z = lf[0]

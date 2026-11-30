@@ -212,7 +212,7 @@ def tex_hyp(ev):
             f"[{H['H4']['ic95_riesgo'][0]:.3f}, {H['H4']['ic95_riesgo'][1]:.3f}] & {H['H4']['p_holm']:.4f} & {H['H4']['veredicto']} \\\\",
             row("H5", "AUROC de C4: forense combinado $-$ TruFor", H["H5"]["diferencia_auroc_C4"], H["H5"]["ic95"])]
     return ("\\begin{table}[t]\\centering\\small\n\\caption{Hipótesis finales en el test final externo (bootstrap agrupado por imagen "
-            "fuente, 2\\,000 réplicas, Holm con $\\alpha=0.05$).}\\label{tab:hipotesis_v2}\n"
+            "fuente, 1\\,000 réplicas, una semilla, Holm con $\\alpha=0.05$).}\\label{tab:hipotesis_v2}\n"
             "\\begin{tabular}{llcccc}\\toprule\n & Contraste & Diferencia & IC 95\\,\\% & $p$ Holm & Veredicto \\\\\\midrule\n"
             + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
 
@@ -229,12 +229,12 @@ def tex_cond(ev):
 
 
 def tex_ablations(ev):
-    abl = ["UAFEG_v2"] + [s for s in NAME if s.startswith("A_") and s in ev["sistemas"]]
-    lines = [f"{NAME[s]} & {ev['sistemas'][s]['evaluada']['global']['pr_auc_suspicious']:.3f} & "
+    abl = ["UAFEG_v2"] + [s for s in NAME if s.startswith("A_") and s in ev["sistemas"]] + ["UAFEG_sin_gate"]
+    lines = [f"{'UAFEG completo' if s == 'UAFEG_v2' else NAME[s]} & {ev['sistemas'][s]['evaluada']['global']['pr_auc_suspicious']:.3f} & "
              f"{ev['sistemas'][s]['evaluada']['global']['brier']:.3f} & "
              f"{ev['sistemas'][s]['evaluada']['falsas_acusaciones_legitimos']:.3f} & "
              f"{f3(ev['sistemas'][s]['evaluada'].get('auroc_U_C10'))} \\\\" for s in abl]
-    return ("\\begin{table}[t]\\centering\\small\n\\caption{Ablaciones de UAFEG en el test final externo.}\\label{tab:ablaciones_v2}\n"
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{Ablaciones de UAFEG en el test de desarrollo (semilla 0, análisis post hoc).}\\label{tab:ablaciones_v2}\n"
             "\\begin{tabular}{lcccc}\\toprule\nVariante & PR-AUC Sospechoso & Brier & Falsas acusaciones & AUROC $U$ (C10) \\\\\\midrule\n"
             + "\n".join(lines) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
 
@@ -244,6 +244,179 @@ def preliminar():
     s = json.loads((ROOT / "results/evaluation.json").read_text())["systems"]
     get = lambda k: s[k]["test"]["pr_auc_suspicious"]["ensemble"]  # noqa: E731
     return {"UAFEG": get("G1"), "late fusion": get("B5"), "UAFEG sin gate": get("G0"), "DeepSets": get("B6")}
+
+
+# ------------------------------------------------------------------ resultados completos (post hoc, 9 sistemas)
+SYS_ALL = ["UAFEG_v2", "UAFEG_sin_gate", "LF_v2_corregida", "LF_v2", "DS_v2", "B3", "B0", "B2", "B1"]
+NAME.update({"LF_v2_corregida": "late fusion corregida", "LF_v2": "late fusion original", "B1": "solo relato",
+             "B2": "solo imagen", "B3": "solo forense", "B0": "reglas fijas"})
+# Resaltado: 9 series superan la paleta categórica, así que solo se colorean UAFEG y late fusion; el resto va en gris.
+HILITE = {"UAFEG_v2": COLOR["UAFEG_v2"], "LF_v2_corregida": COLOR["LF_v2"], "LF_v2": COLOR["LF_v2"]}
+GRAY = "#a9a79f"
+
+
+def as_ev(rc):
+    """Adapta resultados_completos.json a la forma de evaluacion_final.json (evaluada, ic95)."""
+    return {"sistemas": {s: {"evaluada": v["ensemble_final"], "ic95": v["ic95_final"]} for s, v in rc["sistemas"].items()}}
+
+
+def fig_completa(rc):
+    S = rc["sistemas"]
+    sys_ = [s for s in SYS_ALL if s in S]
+    fig, ax = plt.subplots(figsize=(6.6, 3.8))
+    for i, s in enumerate(sys_):
+        m = S[s]["ic95_final"]["pr_auc_suspicious"]
+        lo, hi = m["ic95"]
+        ax.barh(i, m["valor"], height=0.6, color=HILITE.get(s, GRAY), hatch="////" if s == "LF_v2" else None,
+                edgecolor="white", lw=0)
+        ax.errorbar(m["valor"], i, xerr=[[m["valor"] - lo], [hi - m["valor"]]], color=INK, capsize=2.5, lw=0.9)
+        ax.text(hi + 0.006, i, f"{m['valor']:.3f}", va="center", color=INK, fontsize=8)
+    ax.set_yticks(range(len(sys_)), [NAME[s] for s in sys_])
+    ax.invert_yaxis()
+    ax.set_xlim(0.4, 1.0)
+    ax.set_xlabel("PR-AUC de Sospechoso en el test final (IC 95 %, ensemble de 3 semillas)")
+    ax.grid(axis="y", visible=False)
+    save(fig, "10_tabla_completa_prauc_final")
+
+
+def fig_lf_diag(rc, dg):
+    if not dg or "unimodales_corregidos" not in dg:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(8.6, 2.9))
+    ax = axes[0]
+    parts = [("val", "validación"), ("test", "test de\ndesarrollo"), ("final", "test final")]
+    x = np.arange(3)
+    a = [dg["unimodales"]["B1"][k]["nll"] for k, _ in parts]
+    b = [dg["unimodales_corregidos"]["B1"][k]["nll"] for k, _ in parts]
+    ax.bar(x - 0.19, a, 0.36, color=COLOR["LF_v2"], hatch="////", edgecolor="white", lw=0, label="original")
+    ax.bar(x + 0.19, b, 0.36, color=COLOR["LF_v2"], label="corregido")
+    for xi, v in zip(x - 0.19, a):
+        ax.text(xi, v + 0.06, f"{v:.2f}", ha="center", fontsize=7, color=INK)
+    for xi, v in zip(x + 0.19, b):
+        ax.text(xi, v + 0.06, f"{v:.2f}", ha="center", fontsize=7, color=INK)
+    ax.set_xticks(x, [p[1] for p in parts])
+    ax.set_ylabel("NLL de solo relato")
+    ax.legend(frameon=False, fontsize=8)
+    ax.grid(axis="x", visible=False)
+    ax = axes[1]
+    S = rc["sistemas"]
+    rows = [("UAFEG", S["UAFEG_v2"]), ("late fusion\ncorregida", S["LF_v2_corregida"]), ("late fusion\noriginal", S["LF_v2"])]
+    for i, (n, v) in enumerate(rows):
+        m = v["ic95_final"]["pr_auc_suspicious"]
+        col = COLOR["UAFEG_v2"] if i == 0 else COLOR["LF_v2"]
+        ax.barh(i, m["valor"], 0.55, color=col, hatch="////" if i == 2 else None, edgecolor="white", lw=0)
+        ax.errorbar(m["valor"], i, xerr=[[m["valor"] - m["ic95"][0]], [m["ic95"][1] - m["valor"]]], color=INK, capsize=2.5, lw=0.9)
+        ax.text(m["ic95"][1] + 0.006, i, f"{m['valor']:.3f}", va="center", fontsize=8, color=INK)
+    ax.set_yticks(range(3), [r[0] for r in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0.5, 1.0)
+    ax.set_xlabel("PR-AUC de Sospechoso, test final")
+    ax.grid(axis="y", visible=False)
+    fig.tight_layout()
+    save(fig, "11_diagnostico_late_fusion")
+
+
+def fig_forense(rc):
+    fx = rc.get("forense_por_condicion_final")
+    if not fx:
+        return
+    conds = [c for c in ("C3", "C4", "C10") if c in fx]
+    keys = [("trufor", "TruFor", "#7f7d75"), ("inpainting_v2", "inpainting v2 solo", "#2a78d6"), ("combinado", "combinado", "#1baf7a")]
+    fig, ax = plt.subplots(figsize=(6.2, 2.8))
+    w = 0.26
+    for j, (k, lab, col) in enumerate(keys):
+        vals = [fx[c][k] for c in conds]
+        ax.bar(np.arange(len(conds)) + (j - 1) * w, vals, w - 0.03, color=col, label=lab)
+        for xi, v in zip(np.arange(len(conds)) + (j - 1) * w, vals):
+            ax.text(xi, v + 0.012, f"{v:.2f}", ha="center", fontsize=7, color=INK)
+    ax.axhline(0.5, color=MUTED, lw=1, ls=":")
+    ax.set_xticks(range(len(conds)), [COND[c].replace("\n", " ") for c in conds])
+    ax.set_ylim(0, 1.08)
+    ax.set_ylabel("AUROC frente a C0, test final")
+    ax.legend(frameon=False, ncol=3, fontsize=8, loc="upper center", bbox_to_anchor=(0.5, 1.16))
+    ax.grid(axis="x", visible=False)
+    save(fig, "12_forense_por_condicion")
+
+
+def tex_completa(rc):
+    S = rc["sistemas"]
+    rows = []
+    for s in [x for x in SYS_ALL if x in S]:
+        c, ps = S[s]["ic95_final"], S[s]["por_semilla"]
+        cell = lambda k: f"{c[k]['valor']:.3f} [{c[k]['ic95'][0]:.3f}, {c[k]['ic95'][1]:.3f}]"  # noqa: E731
+        rows.append(f"{NAME[s]} & {cell('pr_auc_suspicious')} & {ps['media']['pr_auc_suspicious']:.3f} $\\pm$ "
+                    f"{ps['desv']['pr_auc_suspicious']:.3f} & {c['macro_f1']['valor']:.3f} & {c['brier']['valor']:.3f} & "
+                    f"{c['nll']['valor']:.3f} & {c['ece']['valor']:.3f} & {c['aurc']['valor']:.3f} & "
+                    f"{c['falsas_acusaciones']['valor']:.3f} & {c['cobertura_ltt']['valor']:.3f} \\\\")
+    return ("\\begin{table*}[t]\\centering\\scriptsize\n\\caption{Todos los sistemas en el test final externo (análisis post hoc; "
+            "ensemble de 3 semillas, IC 95\\,\\% por bootstrap agrupado, 1\\,000 réplicas).}\\label{tab:completa_v2}\n"
+            "\\resizebox{\\textwidth}{!}{\\begin{tabular}{lccccccccc}\\toprule\nSistema & PR-AUC Sospechoso & Media $\\pm$ desv. & "
+            "Macro-F1 & Brier & NLL & ECE & AURC & Falsas acusaciones & Cobertura \\\\\\midrule\n" + "\n".join(rows) +
+            "\n\\bottomrule\\end{tabular}}\\end{table*}\n")
+
+
+def tex_cond_completa(rc, campo, caption, label):
+    S = rc["sistemas"]
+    conds = [c for c in COND if c != "C10"] if campo == "acierto" else [c for c in COND if c not in ("C0", "C10")]
+    rows = []
+    for s in [x for x in SYS_ALL if x in S]:
+        pc = S[s]["ensemble_final"]["por_condicion"]
+        fmt = (lambda v: f"{v:.3f}") if campo == "acierto" else (lambda v: f"{v:+.3f}")
+        rows.append(f"{NAME[s]} & " + " & ".join(fmt(pc[c][campo]) for c in conds) + " \\\\")
+    return (f"\\begin{{table*}}[t]\\centering\\scriptsize\n\\caption{{{caption}}}\\label{{tab:{label}}}\n"
+            "\\resizebox{\\textwidth}{!}{\\begin{tabular}{l" + "c" * len(conds) + "}\\toprule\nSistema & " +
+            " & ".join(conds) + " \\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\\end{tabular}}\\end{table*}\n")
+
+
+def tex_costo(rc):
+    S = rc["sistemas"]
+    sys_ = [x for x in SYS_ALL if x in S]
+    grids = {s: [g["costo"] for g in S[s]["ensemble_final"]["costo_sensibilidad"]] for s in sys_}
+    n = len(grids[sys_[0]])
+    rows = [f"{NAME[s]} & {S[s]['ensemble_final']['costo_esperado']:.3f} & {min(grids[s]):.3f} & {max(grids[s]):.3f} & "
+            f"{sum(1 for i in range(n) if grids[s][i] == min(grids[t][i] for t in sys_))} \\\\" for s in sys_]
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{Costo esperado por reclamo en el test final (falsa acusación 5, "
+            "fraude no detectado 10, derivación 1, otro error 2) y sensibilidad en 27 matrices.}\\label{tab:costo_v2}\n"
+            "\\begin{tabular}{lcccc}\\toprule\nSistema & Costo & Mínimo & Máximo & Matrices donde es el más barato \\\\\\midrule\n"
+            + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def tex_forense(rc):
+    fx = rc["forense_por_condicion_final"]
+    rows = [f"{c} & {v['n']} & {v['trufor']:.3f} & {v['inpainting_v2']:.3f} & {v['combinado']:.3f} \\\\" for c, v in fx.items()]
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{AUROC frente a C0 de los forenses en el test final (post hoc).}"
+            "\\label{tab:forense_v2}\n\\begin{tabular}{lcccc}\\toprule\nCondición & $n$ & TruFor & Inpainting v2 & Combinado "
+            "\\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def tex_oraculo(orc):
+    rows = [f"{'UAFEG' if s == 'UAFEG_v2' else 'late fusion'} & " +
+            " & ".join("--" if orc[s].get(k) is None else f"{orc[s][k]:.3f}" for k in ("real", "relato", "imagen_forense", "todo"))
+            + " \\\\" for s in ("UAFEG_v2", "LF_v2")]
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{Oracle v2 en el test final: PR-AUC de Sospechoso con percepción "
+            "perfecta (post hoc, semilla 0).}\\label{tab:oraculo_v2}\n\\begin{tabular}{lcccc}\\toprule\nSistema & Real & "
+            "Relato perfecto & Imagen y forense perfectos & Todo perfecto \\\\\\midrule\n" + "\n".join(rows) +
+            "\n\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def completos(rc, dg, orc):
+    if not rc:
+        return
+    ev = as_ev(rc)
+    fig_completa(rc)
+    fig_lf_diag(rc, dg)
+    fig_forense(rc)
+    fig_riesgo(ev, "final")
+    fig_costo(ev)
+    (TEX / "tab_completa_final.tex").write_text(tex_completa(rc))
+    (TEX / "tab_acierto_condicion_completa.tex").write_text(tex_cond_completa(
+        rc, "acierto", "Acierto por condición de todos los sistemas en el test final (post hoc).", "acierto_completa_v2"))
+    (TEX / "tab_delta_m_completa.tex").write_text(tex_cond_completa(
+        rc, "delta_M_vs_C0", "$\\Delta M$ respecto de C0 por condición en el test final (post hoc).", "delta_m_v2"))
+    (TEX / "tab_costo_final.tex").write_text(tex_costo(rc))
+    (TEX / "tab_forense_final.tex").write_text(tex_forense(rc))
+    if orc:
+        (TEX / "tab_oraculo_final.tex").write_text(tex_oraculo(orc))
 
 
 def main():
@@ -263,7 +436,9 @@ def main():
         (TEX / "tab_principal_final.tex").write_text(tex_main(fin, "principal_final", "Resultados en el test final externo (IC 95\\,\\%)."))
         (TEX / "tab_hipotesis_final.tex").write_text(tex_hyp(fin))
         (TEX / "tab_condicion_final.tex").write_text(tex_cond(fin))
-        (TEX / "tab_ablaciones_final.tex").write_text(tex_ablations(fin))
+    completos(load("resultados_completos.json"), load("diagnostico_late_fusion.json"), orc)
+    if dev and any(k.startswith("A_") for k in dev["sistemas"]):
+        (TEX / "tab_ablaciones_desarrollo.tex").write_text(tex_ablations(dev))
     print(sorted(p.name for p in FIG.iterdir()) if FIG.exists() else [], sorted(p.name for p in TEX.iterdir()))
 
 
