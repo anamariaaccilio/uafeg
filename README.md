@@ -82,33 +82,40 @@ La evaluación con usuarios reales queda como trabajo futuro. Todo está listo p
 2. `make hitl-app` abre la herramienta con los 60 casos del test final. El revisor marca su etiqueta y su confianza antes de ver la decisión de UAFEG. Sus respuestas quedan en `review/respuestas/<revisor>.csv` (fuera de git) y puede retomar donde se quedó.
 3. `make hitl` calcula el acuerdo con la verdad y con UAFEG, el kappa de Cohen entre revisores, la utilidad de la explicación y el tiempo por caso. Escribe `results/final/revision_humana.json`, una tabla LaTeX, una figura y la sección "Revisión humana" de `RESULTADOS_FINALES.md`. Sin respuestas, deja la sección como pendiente.
 
-Las imágenes del paquete (`review/paquete/img/`, CarDD con licencia CC BY-NC) no se versionan; se regeneran con `python -m experiments.paquete_revision`.
+Las imágenes del paquete (`review/paquete/img/`) vienen de CarDD y conservan su licencia CC BY-NC 4.0 (sección «Licencias»); se regeneran con `python -m experiments.paquete_revision`.
 
 ## Organización
 
 - `src/uafeg/v2/`: grafo, codificación, modelo con gate, calibración y abstención. `src/uafeg/cli.py`: CLI y reporte HTML.
 - `experiments/`: datos (`datos`), entrenamiento (`entrenamiento`), congelado (`congelar`), evaluación confirmatoria (`evaluacion`, `metricas`), resultados completos y diagnósticos (`resultados_completos`, `diagnostico_late_fusion`, `oraculo`, `figuras_datos`), latencia, tablas, informe y revisión humana (`analizar_revision`, `paquete_revision`). `experiments/presentacion/`: figuras, diagramas, tablas y animaciones.
 - `demo_app/`, `review_app/`: demo web y herramienta de revisión (Streamlit).
-- `configs/uafeg_congelado.yaml`: modelo congelado (su SHA-256 está en `results/final/preregistro.json`).
+- `configs/uafeg_congelado.yaml`: modelo congelado (su SHA-256 está en `results/final/preregistro.json`). La ruta local del NLI que aparece en ese archivo se conserva porque el archivo forma parte del registro previo con hash; la versión registrada es la del commit `00d6a94`.
 - `results/final/`: JSON de resultados y tablas LaTeX. `results/test_access_log.json`: cada lectura de un test.
 - `docs/`: hipótesis registradas (`hipotesis_finales.md`), auditoría del dataset, model card, data card, diagnóstico de late fusion, estado del arte e informe (`RESULTADOS_FINALES.md`).
 - `presentacion/final/`: guion de la presentación (`LEEME.md`), diapositivas, gráficos, diagramas, tablas y animaciones.
 
 ## Licencias
 
-- Código: los repositorios todavía no declaran una licencia; elegirla le corresponde a la autora.
-- Datos: Humans in the Loop *Car Parts and Car Damages* (CC0) y CarDD (CC BY-NC 4.0, solo uso no comercial).
+- Código: licencia MIT (`LICENSE`), © 2026 Ana María Accilio Villanueva.
+- Datos: conservan su licencia original y no quedan cubiertos por la licencia MIT.
+  - Humans in the Loop, *Car Parts and Car Damages* (CC0 1.0): fotos de train y validación (https://humansintheloop.org/resources/datasets/car-parts-and-car-damages-dataset/).
+  - CarDD (CC BY-NC 4.0, solo uso no comercial y con atribución): fotos del test final. Cita: Wang, X., Li, W. y Wu, Z. (2023). CarDD: A New Dataset for Vision-Based Car Damage Detection. *IEEE Transactions on Intelligent Transportation Systems*, 24(7). https://doi.org/10.1109/TITS.2023.3258480
+- Imágenes de CarDD en git: el repositorio y su historial contienen 116 imágenes del paquete de revisión (`review/paquete/img/`: 58 fotos de casos del test final y sus 58 versiones con máscaras), derivadas de CarDD. Se distribuyen bajo CC BY-NC 4.0, solo para uso no comercial y con la atribución de arriba.
 - Modelos de terceros: Ultralytics YOLO11 (AGPL-3.0), TruFor (licencia de investigación no comercial de GRIP-UNINA), xlm-roberta-large-xnli (MIT) y Qwen2.5-VL-7B-Instruct (Apache-2.0, solo en la auditoría automática).
 
 ## Cómo citar
 
+Accilio Villanueva, A. M. (2026). *Grafos de evidencia multimodal conscientes de incertidumbre para la verificación robusta de reclamos de seguros vehiculares*. Tesis de bachiller, Universidad de Ingeniería y Tecnología (UTEC), Lima. Asesora: Ariana Villegas Suárez.
+
 ```bibtex
-@misc{accilio2026uafeg,
-  author       = {Accilio Villanueva, Ana María},
-  title        = {{UAFEG}: Uncertainty-Aware Forensic Evidence Graph para la verificación de reclamos vehiculares},
-  howpublished = {Tesis, Universidad de Ingeniería y Tecnología (UTEC)},
-  year         = {2026},
-  note         = {Título y tipo de tesis por confirmar con la versión depositada}
+@thesis{accilio2026uafeg,
+  author      = {Accilio Villanueva, Ana María},
+  title       = {Grafos de evidencia multimodal conscientes de incertidumbre para la verificación robusta de reclamos de seguros vehiculares},
+  type        = {Tesis de bachiller},
+  institution = {Universidad de Ingeniería y Tecnología (UTEC)},
+  address     = {Lima},
+  year        = {2026},
+  note        = {Asesora: Ariana Villegas Suárez}
 }
 ```
 

@@ -77,8 +77,8 @@ Hipótesis: H1 se cumple, H2 se cumple, H3 no se cumple, H4 no se cumple, H5 se 
 
 ## Licencias
 
-- Código: los repositorios todavía no declaran una licencia (no hay archivo `LICENSE`). Elegirla le corresponde a la autora. Hasta entonces, el código se comparte solo para la evaluación académica de la tesis.
-- Datos: Humans in the Loop (CC0) para la v3 y la v4, y CarDD (CC BY-NC 4.0) para el test final.
+- Código: licencia MIT (`LICENSE`).
+- Datos: conservan su licencia original. Humans in the Loop (CC0) para train y validación, y CarDD (CC BY-NC 4.0, solo uso no comercial, Wang, Li y Wu, IEEE T-ITS 2023) para el test final.
 - Modelos de terceros:
   - Ultralytics YOLO11 (AGPL-3.0);
   - TruFor (licencia de investigación de GRIP-UNINA, no comercial);
