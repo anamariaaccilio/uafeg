@@ -1,0 +1,101 @@
+{
+ "all": {
+  "UAFEG_v2": [
+   {
+    "best_val_nll": 0.39755120873451233,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 0,
+     "lr": 0.01
+    },
+    "epochs": 32
+   },
+   {
+    "best_val_nll": 0.40348315238952637,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 32,
+     "lr": 0.01
+    },
+    "epochs": 16
+   },
+   {
+    "best_val_nll": 0.39902687072753906,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 0,
+     "lr": 0.003
+    },
+    "epochs": 42
+   },
+   {
+    "best_val_nll": 0.4030090570449829,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 32,
+     "lr": 0.003
+    },
+    "epochs": 16
+   }
+  ],
+  "UAFEG_v2_gb": [
+   {
+    "best_val_nll": 0.4084495994150195,
+    "config": {
+     "depth": 2,
+     "gb_lr": 0.05,
+     "lr": 0.01
+    },
+    "epochs": 247
+   },
+   {
+    "best_val_nll": 0.41205245447735256,
+    "config": {
+     "depth": 3,
+     "gb_lr": 0.05,
+     "lr": 0.01
+    },
+    "epochs": 289
+   },
+   {
+    "best_val_nll": 0.4059693734236579,
+    "config": {
+     "depth": 2,
+     "gb_lr": 0.1,
+     "lr": 0.01
+    },
+    "epochs": 157
+   },
+   {
+    "best_val_nll": 0.4164612662194021,
+    "config": {
+     "depth": 3,
+     "gb_lr": 0.1,
+     "lr": 0.01
+    },
+    "epochs": 106
+   }
+  ]
+ },
+ "criterio": "m\u00ednima NLL de validaci\u00f3n (semilla 0)",
+ "inputs": {
+  "files": {
+   "test.jsonl": "6ac91c254ff4648edf22d1097962abbb99611d73815def463eeb2730caffbfad",
+   "train.jsonl": "8d1f2be10a8d9f75f13fb88770d4b271455db0101897b60c7901620481a5ab20",
+   "validation.jsonl": "3006f39fe1b20edfd910b28f3e7ffd4e02692bbda6c89bcc34115fb142730353"
+  },
+  "packets_manifest_sha256": "73bc04a0f5def470a83c36935669da3e6fbbbbbdaa5504831fd39655b21e0bc3"
+ },
+ "selected": {
+  "UAFEG_v2": {
+   "dropout": 0.1,
+   "hidden": 0,
+   "lr": 0.01
+  },
+  "UAFEG_v2_gb": {
+   "depth": 2,
+   "gb_lr": 0.1,
+   "lr": 0.01
+  }
+ }
+}

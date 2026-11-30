@@ -205,7 +205,7 @@ def run_uafeg_gb(system, cfg, seed, with_test=False):
     """Clasificador gradient boosting sobre las entradas de UAFEG-v2 (rama con gate aprendido, residual y grafo).
     El gate se aprende primero con la cabeza lineal; luego se ajusta el boosting con árboles elegidos por NLL de validación."""
     from sklearn.ensemble import GradientBoostingClassifier
-    model, info, _ = run_uafeg(system, {"lr": cfg["lr"], "hidden": 0, "dropout": 0.1}, seed, with_test)
+    model, info, _ = run_uafeg(system, {"lr": cfg["lr"], "hidden": cfg.get("gate_hidden", 0), "dropout": 0.1}, seed, with_test)
     d = data(UAFEG_SYSTEMS[system].get("use_inpaint", True), with_test)
     with torch.no_grad():
         X = {k: model.inputs(tens(v.enc)).numpy() for k, v in d.items()}
@@ -243,6 +243,8 @@ def run(system, cfg, seed, with_test=False):
 
 
 GB_GRID = [{"lr": 1e-2, "gb_lr": lr, "depth": d} for lr in (0.05, 0.1) for d in (2, 3)]
+if os.environ.get("UAFEG_V2_GRID") == "gate_mlp":  # ronda r7: gate aprendido con cabeza MLP(32)
+    GB_GRID = [{**g, "gate_hidden": 32} for g in GB_GRID]
 if os.environ.get("UAFEG_V2_GRID") == "amplia":  # ronda r4
     GB_GRID = [{"lr": 1e-2, "gb_lr": lr, "depth": d} for lr in (0.03, 0.05) for d in (3, 4)]
     UAFEG_GRID = UAFEG_GRID + [{"lr": 3e-3, "hidden": 64, "dropout": 0.3}]
@@ -320,7 +322,8 @@ def load_uafeg(system: str, seed: int, n_resid: int, runs_dir=None):
     rec = json.loads((rd / "record.json").read_text())
     cfg = rec["config"]
     gb = is_gb(system)
-    model = build_model(UAFEG_SYSTEMS[system], n_resid, 0 if gb else cfg["hidden"], 0.1 if gb else cfg["dropout"])
+    model = build_model(UAFEG_SYSTEMS[system], n_resid, cfg.get("gate_hidden", 0) if gb else cfg["hidden"],
+                        0.1 if gb else cfg["dropout"])
     model.load_state_dict(torch.load(rd / "model.pt", weights_only=True))
     model.eval()
     if gb:

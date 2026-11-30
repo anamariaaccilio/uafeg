@@ -1,0 +1,144 @@
+{
+ "all": {
+  "UAFEG_sin_gate": [
+   {
+    "best_val_nll": 0.39903271198272705,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 0,
+     "lr": 0.01
+    },
+    "epochs": 52
+   },
+   {
+    "best_val_nll": 0.39535775780677795,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 32,
+     "lr": 0.01
+    },
+    "epochs": 22
+   },
+   {
+    "best_val_nll": 0.3998601734638214,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 0,
+     "lr": 0.003
+    },
+    "epochs": 63
+   },
+   {
+    "best_val_nll": 0.3979995548725128,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 32,
+     "lr": 0.003
+    },
+    "epochs": 23
+   }
+  ],
+  "UAFEG_v2": [
+   {
+    "best_val_nll": 0.3936777114868164,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 0,
+     "lr": 0.01
+    },
+    "epochs": 50
+   },
+   {
+    "best_val_nll": 0.3963890075683594,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 32,
+     "lr": 0.01
+    },
+    "epochs": 14
+   },
+   {
+    "best_val_nll": 0.3936522603034973,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 0,
+     "lr": 0.003
+    },
+    "epochs": 64
+   },
+   {
+    "best_val_nll": 0.3956790566444397,
+    "config": {
+     "dropout": 0.1,
+     "hidden": 32,
+     "lr": 0.003
+    },
+    "epochs": 22
+   }
+  ],
+  "UAFEG_v2_gb": [
+   {
+    "best_val_nll": 0.3992656722474801,
+    "config": {
+     "depth": 2,
+     "gb_lr": 0.05,
+     "lr": 0.01
+    },
+    "epochs": 350
+   },
+   {
+    "best_val_nll": 0.4039359147036107,
+    "config": {
+     "depth": 3,
+     "gb_lr": 0.05,
+     "lr": 0.01
+    },
+    "epochs": 315
+   },
+   {
+    "best_val_nll": 0.4021953105400955,
+    "config": {
+     "depth": 2,
+     "gb_lr": 0.1,
+     "lr": 0.01
+    },
+    "epochs": 123
+   },
+   {
+    "best_val_nll": 0.40160746815411597,
+    "config": {
+     "depth": 3,
+     "gb_lr": 0.1,
+     "lr": 0.01
+    },
+    "epochs": 133
+   }
+  ]
+ },
+ "criterio": "m\u00ednima NLL de validaci\u00f3n (semilla 0)",
+ "inputs": {
+  "files": {
+   "test.jsonl": "6ac91c254ff4648edf22d1097962abbb99611d73815def463eeb2730caffbfad",
+   "train.jsonl": "8d1f2be10a8d9f75f13fb88770d4b271455db0101897b60c7901620481a5ab20",
+   "validation.jsonl": "3006f39fe1b20edfd910b28f3e7ffd4e02692bbda6c89bcc34115fb142730353"
+  },
+  "packets_manifest_sha256": "73bc04a0f5def470a83c36935669da3e6fbbbbbdaa5504831fd39655b21e0bc3"
+ },
+ "selected": {
+  "UAFEG_sin_gate": {
+   "dropout": 0.1,
+   "hidden": 32,
+   "lr": 0.01
+  },
+  "UAFEG_v2": {
+   "dropout": 0.1,
+   "hidden": 0,
+   "lr": 0.003
+  },
+  "UAFEG_v2_gb": {
+   "depth": 2,
+   "gb_lr": 0.05,
+   "lr": 0.01
+  }
+ }
+}

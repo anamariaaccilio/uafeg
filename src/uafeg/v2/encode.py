@@ -20,7 +20,8 @@ from uafeg.models.p1_graph import THESIS_RELATION_INDEX as R
 from uafeg.v2.graph import CLAIM, FORENSIC, SOURCE, VISUAL, GraphV2
 
 A_MAX, V_MAX = 4, 10
-ENCODE_VERSION = 2
+import os as _os
+ENCODE_VERSION = int(_os.environ.get("UAFEG_ENCODE_VERSION", 3))
 GRAPH_FEATURES = ("n_apoya", "n_contradice", "n_desconoce", "w_apoya_max", "w_contradice_max", "w_descalifica_max",
                   "frac_afirm_sin_apoyo", "afirmada_x_apoyo", "negada_x_apoyo", "negada_x_contradice",
                   "acuerdo_forenses", "max_forense", "iou_vis_forense_max", "U_media", "U_max", "u_relato",
@@ -75,7 +76,7 @@ def encode(g: GraphV2) -> dict:
             for_in[k] = _one_minus_u(g.gate[idx]); for_mask[k] = 1; for_score[k] = g.x[idx, 0]
     # residual: v1 aggregator features with g = 1 (TruFor only), plus the v2 forensic node, ungated
     resid = np.concatenate([claim_features(g, gate=False), [for_score[1], g.x[g.inpaint_idx, 2] if g.inpaint_idx is not None else 0.0,
-                                                           for_mask[1]]]).astype(np.float32)
+                                                           for_mask[1]], _flat(g) if ENCODE_VERSION >= 3 else []]).astype(np.float32)
     # graph features (ungated weights; the gate acts only in the gated branch)
     ps, pc = edge[..., 0], edge[..., 1]
     m2 = claim_mask[:, None] * vis_mask[None, :]
@@ -97,9 +98,27 @@ def encode(g: GraphV2) -> dict:
         float(max(list(iou_t.values()) + list(iou_i.values()), default=0.0)),
         float(U.mean()), float(U.max()), float(g.gate[cl, 3].mean()) if len(cl) else 1.0,
         g.coverage_bar, float(g.gate[src[0], 1]) if len(src) else 0.0, float(len(src) == 0), float(len(cl) == 0),
-    ] + _extra(g, cl, vis), dtype=np.float32)
+    ] + (_extra(g, cl, vis) if ENCODE_VERSION >= 2 else []), dtype=np.float32)
     return {"claim_in": claim_in, "claim_mask": claim_mask, "vis_in": vis_in, "vis_mask": vis_mask, "edge": edge,
             "for_in": for_in, "for_mask": for_mask, "for_score": for_score, "resid": resid, "graph": graph}
+
+
+def _flat(g: GraphV2) -> np.ndarray:
+    """v3 (ronda r8): los mismos vectores por modalidad que usa late fusion (relato, visual + fuente, forense)."""
+    from uafeg.thesis_graph import KIND_INDEX
+    x, kind = g.x, g.kind
+    c = x[kind == KIND_INDEX["claim"]]
+    text = np.concatenate([[float(len(c) > 0), len(c) / 4.0], c[:, :17].mean(0) if len(c) else np.zeros(17)])
+    v, s = x[kind == KIND_INDEX["visual"]], x[kind == KIND_INDEX["source"]]
+    best = np.zeros(8)
+    for r in v:
+        k = int(np.argmax(r[:8])); best[k] = max(best[k], r[8])
+    vis = np.concatenate([[1.0, len(v) / 10.0], best, [v[:, 9].mean()], v[:, 14:17].mean(0)]) if len(v) else np.zeros(14)
+    src = np.concatenate([[float(len(s) > 0)], s[0, :6] if len(s) else np.zeros(6)])
+    fo = []
+    for idx in (g.trufor_idx, g.inpaint_idx):
+        fo += [1.0, *x[idx, :4]] if idx is not None else [0.0] * 5
+    return np.concatenate([text, vis, src, fo])
 
 
 def _extra(g: GraphV2, cl, vis) -> list[float]:

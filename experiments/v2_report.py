@@ -25,6 +25,8 @@ from uafeg.v2.selective import Calibrator, softmax
 MAIN = ("UAFEG_v2", "LF_v2", "UAFEG_sin_gate", "DS_v2")
 ABLATIONS = tuple(s for s in UAFEG_SYSTEMS if s.startswith("A_"))
 SYSTEMS_EVAL = [s for s in UAFEG_SYSTEMS if s != "UAFEG_v2_gb"] + ["DS_v2"]
+if os.environ.get("UAFEG_V2_SYSTEMS"):  # modo rápido: solo los sistemas principales
+    SYSTEMS_EVAL = os.environ["UAFEG_V2_SYSTEMS"].split(",")
 NAMES = {"A_cabeza_lineal": "cabeza lineal", "UAFEG_v2": "UAFEG", "LF_v2": "late fusion", "UAFEG_sin_gate": "UAFEG sin gate", "DS_v2": "DeepSets",
          "A_gate_fijo": "gate fijo (v1)", "A_sin_monotonia": "gate sin monotonía", "A_sin_forense_v2": "sin forense v2",
          "A_sin_grafo": "sin rasgos del grafo", "A_sin_residual": "sin agregación residual"}
