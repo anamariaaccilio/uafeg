@@ -56,9 +56,13 @@ def analyze(resp_dir: Path, out_dir: Path, fig_dir: Path, informes: list[Path]) 
     if not files:
         res = {"estado": "pendiente de revisión humana", "nota": f"no hay CSV de revisores humanos en {resp_dir.name}/"}
         (out_dir / "revision_humana.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
-        update_report("Pendiente de revisión humana. La herramienta (`make hitl-app`), las instrucciones "
-                      "(`uafeg/review/v2/INSTRUCCIONES_REVISORES.md`) y el paquete de 60 casos están listos; al correr "
-                      "`make hitl` con las respuestas, esta sección se completa sola.", informes)
+        update_report("Pendiente de revisión humana. La revisión con personas queda como trabajo futuro y esta tesis no "
+                      "reporta ningún resultado de ella. Están listos la herramienta (`make hitl-app`), las "
+                      "instrucciones (`uafeg/review/v2/INSTRUCCIONES_REVISORES.md`), el paquete de 60 casos del test "
+                      "final y el análisis (`make hitl`). Cuando dos personas completen la revisión, `make hitl` "
+                      "llenará esta sección con el acuerdo, el kappa de Cohen, la utilidad de la explicación y el "
+                      "tiempo por caso. La auditoría automática con MLLM (`results/v2/auditoria_mllm.json`) no "
+                      "reemplaza a esta revisión.", informes)
         print("pendiente de revisión humana")
         return res
     cases = {c["case_id"]: c for c in json.loads(PKG.read_text())["casos"]}
