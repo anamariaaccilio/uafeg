@@ -3,7 +3,7 @@
     uafeg verify --relato relato.txt --foto foto.jpg [--meta meta.json] [--salida reporte.html] [--sin-trufor]
 
 Pipeline: relato -> NLI por afirmación; foto -> calidad q, detector de daño (YOLO-seg), TruFor (opcional en CPU,
-lento) y detector de inpainting v2 -> EvidencePacket -> grafo de evidencia v2 -> UAFEG-v2 (5 semillas, gate
+lento) y detector de inpainting v2 -> EvidencePacket -> grafo de evidencia v2 -> UAFEG-v2 (1 semilla congelada, gate
 aprendido) -> calibración -> abstención (Learn then Test) -> decisión, probabilidades, incertidumbre y explicación.
 Todo lo congelado se lee de configs/uafeg_v2_frozen.yaml. Los metadatos (--meta) solo se muestran en el reporte.
 """
@@ -252,7 +252,7 @@ td{{padding:2px 12px}} .dec{{font-size:1.4em;color:var(--acc)}} .muted{{color:va
 <div class="card"><h2>Foto y evidencia</h2>{img}<p class="muted">Naranja: daños detectados. Violeta: zona marcada por el detector de inpainting. Azul: zona marcada por TruFor.</p></div>
 <div class="card"><h2>Explicación</h2><ul>{expl}</ul></div>
 <div class="card"><h2>Metadatos</h2>{meta_html or '<p>Sin metadatos.</p>'}<p class="muted">Tiempos (s): {html.escape(json.dumps(timings))}</p></div>
-<p class="muted">UAFEG-v2. Sistema de apoyo a la decisión; no reemplaza la revisión de un analista.</p></body></html>"""
+<p class="muted">UAFEG, versión final. Sistema de apoyo a la decisión; no reemplaza la revisión de un analista.</p></body></html>"""
 
 
 def verify(args):
@@ -276,7 +276,7 @@ def verify(args):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="uafeg", description="Verificación de reclamos vehiculares con UAFEG-v2")
+    ap = argparse.ArgumentParser(prog="uafeg", description="Verificación de reclamos vehiculares con UAFEG")
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("verify", help="verifica un reclamo (relato y/o foto)")
     v.add_argument("--relato")

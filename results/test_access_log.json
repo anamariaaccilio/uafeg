@@ -234,5 +234,12 @@
   "nombre": "test final externo",
   "proposito": "diagnóstico post hoc: auditoría automática con MLLM sobre los 60 casos del paquete de revisión (registro al cierre; corrida en Kaggle antes de este registro; no elige nada)",
   "resultado": "results/v2/auditoria_mllm.json"
+ },
+ {
+  "utc": "2026-11-30T05:02:15Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
  }
 ]

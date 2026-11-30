@@ -1,4 +1,4 @@
-"""Demo web local de UAFEG-v2 (Fase G4).
+"""Demo web local de UAFEG, versión final (Fase G4).
 
     streamlit run demo_app/app.py
 
@@ -41,7 +41,7 @@ if st.button("Verificar", type="primary", disabled=not (relato.strip() or foto))
             t0 = time.time()
             packet, rgb = cli.build_packet(relato or None, path, frozen, usar_trufor, timings)
             st.write(f"   listo en {time.time() - t0:.1f} s: {json.dumps(timings)}")
-            st.write("2. Grafo de evidencia, gate aprendido y UAFEG-v2 (5 semillas)")
+            st.write("2. Grafo de evidencia, gate aprendido y UAFEG (modelo congelado, 1 semilla)")
             out = cli.decide(packet, frozen)
             st.write("3. Calibración y abstención")
             status.update(label="Listo", state="complete")

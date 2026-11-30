@@ -6,6 +6,7 @@
 #   make hitl-app    herramienta de revisión humana (Streamlit)
 #   make hitl        analiza las respuestas de review/v2/respuestas/ (o escribe «pendiente de revisión humana»)
 #   make verify-example  ejecuta la CLI con examples/ejemplo_reclamo_00123
+#   make demo-capturas  prueba la demo de punta a punta con el ejemplo 00123 y guarda 3 capturas en docs/demo/
 #   make latencia    mide tiempo y memoria por reclamo de la CLI (results/v2/latencia.json)
 #   make posthoc     recalcula los análisis post hoc (lee el test final como diagnóstico registrado, no elige nada)
 # Pipeline completo de la versión preliminar (escala reducida, CPU). Cada paso falla con un mensaje
@@ -20,7 +21,7 @@ SEEDS := 0 1 2 3 4
 MAIN := B1 B2 B3 B4 B7 B6
 AGG := G1 G0 A2 A4 A5 G1_oracleN G1_oracleVF G1_oracleNVF G0_oracleNVF
 
-.PHONY: reproduce demo hitl hitl-app verify-example latencia posthoc all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
+.PHONY: demo-capturas reproduce demo hitl hitl-app verify-example latencia posthoc all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
 
 all: verify-lock packets train evaluate tables
 
@@ -84,6 +85,9 @@ reproduce:
 
 demo:
 	env -u PYTHONPATH UAFEG_ENCODE_VERSION=3 "$(CURDIR)/.venv/bin/python" -m streamlit run demo_app/app.py
+
+demo-capturas:
+	env -u PYTHONPATH python3 scripts/capturar_demo.py
 
 hitl-app:
 	env -u PYTHONPATH "$(CURDIR)/.venv/bin/python" -m streamlit run review_app/app.py

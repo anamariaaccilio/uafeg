@@ -380,8 +380,8 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
               f"PR-AUC. La que más pierde es {NAME[worst]} ({diffs[worst]:+.3f}). Quitar los rasgos del grafo no empeora "
               f"({diffs.get('A_sin_grafo', 0):+.3f}), así que en el test de desarrollo esos rasgos no aportan por sí solos. "
               "Con una semilla, diferencias de este tamaño están dentro de la variación entre semillas (sección 3), así que "
-              "ningún componente aislado explica el resultado: lo sostiene la combinación de los especialistas v2 con una "
-              "cabeza que tolera entradas fuera de rango.", ""]
+              "ningún componente aislado del agregador explica el resultado. La comparación siguiente muestra cuánto cambió "
+              "cada sistema entre la versión preliminar y la final.", ""]
     else:
         L += ["NOT_RUN (falta `uafeg/results/v2/evaluacion_desarrollo.json`).", ""]
     L += ["### Versión preliminar frente a versión final en el test de desarrollo", ""]

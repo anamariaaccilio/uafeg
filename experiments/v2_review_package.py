@@ -9,6 +9,11 @@ Salida: review/v2/paquete/casos.json e imágenes en review/v2/paquete/img/ (las 
 """
 from __future__ import annotations
 
+import os
+
+# El paquete se armó con la semilla 0 (la única que existía). Regenerarlo con otras semillas elegiría otros casos.
+os.environ.setdefault("UAFEG_V2_SEEDS", "0")
+
 import base64
 import json
 from collections import defaultdict
