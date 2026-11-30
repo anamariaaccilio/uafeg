@@ -7,16 +7,136 @@
  {
   "date": "2026-11-21",
   "posthoc": true,
-  "purpose": "AN\u00c1LISIS ADICIONAL (post hoc): curva de percepci\u00f3n progresiva (experiments.posthoc_perception) y figuras descriptivas de presentaci\u00f3n (experiments.presentation_figures 8, 10, 11, 12). No modifica results/evaluation.json ni H1\u2013H3."
+  "purpose": "ANÁLISIS ADICIONAL (post hoc): curva de percepción progresiva (experiments.posthoc_perception) y figuras descriptivas de presentación (experiments.presentation_figures 8, 10, 11, 12). No modifica results/evaluation.json ni H1–H3."
  },
  {
   "date": "2026-11-21",
   "posthoc": true,
-  "purpose": "Prueba de humo de experiments.posthoc_improved con una copia de los packets OFICIALES (10 r\u00e9plicas, salida solo en el scratchpad): reproduce exactamente los valores oficiales (G1 0.8509, G0 0.8710, A2 0.7891, B6 0.8699, B5 0.8778; H1 \u22120.0388, H2 \u22120.0104, H3 +0.0618). Validaci\u00f3n de c\u00f3digo, sin resultados nuevos."
+  "purpose": "Prueba de humo de experiments.posthoc_improved con una copia de los packets OFICIALES (10 réplicas, salida solo en el scratchpad): reproduce exactamente los valores oficiales (G1 0.8509, G0 0.8710, A2 0.7891, B6 0.8699, B5 0.8778; H1 −0.0388, H2 −0.0104, H3 +0.0618). Validación de código, sin resultados nuevos."
  },
  {
   "date": "2026-11-21",
   "posthoc": true,
-  "purpose": "Parte 1.2: experiments.posthoc_improved con packets post hoc de yolo11m-seg (elegido por validaci\u00f3n). Resultado en results/posthoc/percepcion_mejorada.json. No modifica results/evaluation.json ni H1\u2013H3."
+  "purpose": "Parte 1.2: experiments.posthoc_improved con packets post hoc de yolo11m-seg (elegido por validación). Resultado en results/posthoc/percepcion_mejorada.json. No modifica results/evaluation.json ni H1–H3."
+ },
+ {
+  "utc": "2026-11-29T22:29:06Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-29T22:41:11Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-29T23:01:35Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-29T23:27:02Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-29T23:49:28Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T00:44:56Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T01:13:51Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T01:15:42Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T01:34:11Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T01:55:58Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T01:57:08Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2_report dev: test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T02:06:17Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T02:30:00Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T03:31:28Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T03:36:14Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "prueba en seco de hypotheses() antes del test final (desarrollo)"
+ },
+ {
+  "utc": "2026-11-30T03:37:54Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2_report final: test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T03:37:55Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "Fase F: evaluación confirmatoria única de H1-H5 (preregistro 00d6a94)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
  }
 ]
