@@ -47,6 +47,7 @@ La auditoría está en `docs/auditoria_dataset_v2.md`. Es automática y no cuent
 - Las fotos vienen de sitios de subastas y de la web, no de expedientes reales de aseguradoras. Predominan los autos europeos y los fondos de estudio.
 - Las manipulaciones son sintéticas y simples (Telea, copy-move e inversión de color). No incluyen inpainting por difusión.
 - Los relatos son plantillas en español, sin la variedad del lenguaje real.
+- Las plantillas del test final son distintas de las de la v3. Tienen una sola afirmación, no mencionan severidad y sí mencionan circunstancias, algo que nunca aparece en train. Un sistema que no tolera entradas fuera del rango de train puede romperse por eso (`docs/diagnostico_late_fusion.md`).
 - En CarDD solo hay cajas. La clase `tire flat` se excluye y `glass shatter` y `lamp broken` se mapean a `broken_part`.
 
 ## Usos previstos y no previstos

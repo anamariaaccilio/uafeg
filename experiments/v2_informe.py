@@ -416,17 +416,29 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
 
 
 def sec_producto(lat):
-    return ["## 12. Producto", "",
-            "- **CLI.** `uafeg verify --relato relato.txt --foto foto.jpg --meta meta.json` produce una decisión, las "
-            "probabilidades, U y un reporte HTML. Salida del ejemplo `examples/ejemplo_reclamo_00123` en "
-            "`uafeg/docs/ejemplo_salida/`; la prueba automática es `tests/test_cli.py` (`make verify-example`).",
-            "- **Demo web.** `make demo` abre una página local en Streamlit con el mismo modelo congelado que la CLI. Capturas "
-            "en `uafeg/docs/demo/`.",
-            "- **Reproducibilidad.** `requirements-lock.txt` con versiones fijas; `make reproduce` regenera tablas, figuras, "
-            "diagramas y este informe desde `results/` sin reentrenar ni abrir el test final; `make test` corre los tests de "
-            "ambos repositorios; `make posthoc` recalcula los análisis post hoc dejando registro de cada lectura del test final.",
-            "- **Documentación.** `uafeg/docs/model_card.md`, `uafeg/docs/data_card.md`, diagramas en `uafeg/docs/diagramas/` "
-            "(arquitectura, secuencia de un reclamo, despliegue y flujo human-in-the-loop).", ""]
+    cli = load("salida_ejemplo_00123.json", ROOT / "docs/ejemplo_salida")
+    L = ["## 12. Producto", ""]
+    ej = ""
+    if cli:
+        dec = {"ABSTENCION": "abstención (derivar a un analista)", "SUPPORTED": "Respaldado", "SUSPICIOUS": "Sospechoso",
+               "INSUFFICIENT": "Evidencia insuficiente"}.get(cli["decision"], cli["decision"])
+        ej = (f" Con el ejemplo, un reclamo C0 del test de desarrollo, la decisión es {dec}, con U = "
+              f"{f(cli['incertidumbre_U'])} y P(Respaldado) = {f(cli['probabilidades']['SUPPORTED'])} "
+              f"(`uafeg/docs/ejemplo_salida/salida_ejemplo_00123.json`, campos `decision`, `incertidumbre_U` y `probabilidades`).")
+    L += ["- **CLI.** `uafeg verify --relato relato.txt --foto foto.jpg --meta meta.json` produce la decisión, las "
+          "probabilidades, U y un reporte HTML. La salida y el reporte del ejemplo `examples/ejemplo_reclamo_00123` están en "
+          "`uafeg/docs/ejemplo_salida/` (`make verify-example`); `tests/test_cli.py` lo ejecuta en cada `make test`." + ej,
+          "- **Demo web.** `make demo` abre una página local en Streamlit con el mismo modelo congelado que la CLI. "
+          "`make demo-capturas` la prueba de punta a punta con el ejemplo y guarda tres capturas en `uafeg/docs/demo/`.",
+          "- **Reproducibilidad.** `requirements-lock.txt` y `environment.yml` con versiones fijas. `make reproduce` "
+          "regenera las tablas LaTeX, este informe, la model card y el diagnóstico desde `results/`, sin reentrenar ni abrir "
+          "el test final. `make test` corre los tests de los dos repositorios. `make posthoc` recalcula los análisis post hoc "
+          "y deja registro de cada lectura del test final. `make figuras` regenera figuras y diagramas.",
+          "- **Revisión humana.** `make hitl-app` y `make hitl` (sección 13).",
+          "- **Documentación.** `uafeg/docs/model_card.md`, `uafeg/docs/data_card.md`, `uafeg/docs/diagnostico_late_fusion.md` "
+          "y los diagramas de `uafeg/docs/diagramas/` (arquitectura, secuencia de un reclamo, despliegue y flujo "
+          "human-in-the-loop).", ""]
+    return L
 
 
 def sec_limitaciones():

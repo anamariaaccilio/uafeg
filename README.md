@@ -55,7 +55,8 @@ Los pesos de los especialistas, los EvidencePackets y los modelos entrenados no 
 
 ```bash
 cd uafeg
-make reproduce   # tablas LaTeX (results/v2/latex/), figuras (presentacion/figuras_v2/), diagramas e informe, desde results/
+make reproduce   # tablas LaTeX (results/v2/latex/), informe, model card y diagnóstico, desde results/
+make figuras     # figuras (presentacion/figuras_v2/) y diagramas (docs/diagramas/)
 make test        # tests de los dos repositorios
 make posthoc     # recalcula los análisis post hoc (cada lectura del test final queda en results/test_access_log.json)
 make latencia    # tiempo y memoria por reclamo de la CLI
