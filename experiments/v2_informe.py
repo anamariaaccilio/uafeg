@@ -357,8 +357,13 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
         for s in ("UAFEG_v2", "LF_v2"):
             o = orc[s]
             L.append(f"| {NAME[s]} | {f(o.get('real'))} | {f(o.get('relato'))} | {f(o.get('imagen_forense'))} | {f(o.get('todo'))} |")
-        L += ["", "La distancia entre la percepción real y el oráculo de imagen y forense es el margen que queda en los "
-              "especialistas visuales; la del relato perfecto es el margen del NLI.", ""]
+        u, l = orc["UAFEG_v2"], orc["LF_v2"]
+        L += ["", f"Con imagen y forense perfectos, UAFEG sube de {f(u['real'])} a {f(u['imagen_forense'])}; con relato "
+              f"perfecto, solo a {f(u['relato'])}. El margen que queda está en el detector de daño y los forenses, no en el "
+              "NLI, que ya acierta casi todo en relatos plantillados. UAFEG aprovecha mejor la percepción visual perfecta que "
+              f"late fusion ({f(l['imagen_forense'])}), porque el grafo cruza cada afirmación con cada observación. Late "
+              f"fusion sube a {f(l['relato'])} con relato perfecto porque el relato oráculo no activa la columna "
+              "circunstancia: es otra confirmación del error descrito en la sección 10.", ""]
     else:
         L += ["NOT_RUN (falta `uafeg/results/v2/oraculo_v2.json`).", ""]
     L += ["### Ablaciones de UAFEG en el test de desarrollo", ""]

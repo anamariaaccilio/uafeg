@@ -399,15 +399,71 @@ def tex_oraculo(orc):
             "\n\\bottomrule\\end{tabular}\\end{table}\n")
 
 
-def completos(rc, dg, orc):
+def tex_lf_diag(rc, dg):
+    S = rc["sistemas"]
+    rows = []
+    for s, n in (("LF_v2", "original (preregistrada)"), ("LF_v2_corregida", "con recorte al rango de train (post hoc)")):
+        c = S[s]["ic95_final"]
+        rows.append(f"{n} & {c['pr_auc_suspicious']['valor']:.3f} [{c['pr_auc_suspicious']['ic95'][0]:.3f}, "
+                    f"{c['pr_auc_suspicious']['ic95'][1]:.3f}] & {c['nll']['valor']:.3f} & {c['ece']['valor']:.3f} & "
+                    f"{c['falsas_acusaciones']['valor']:.3f} \\\\")
+    extra = ""
+    if dg and "unimodales_corregidos" in dg:
+        u, uc = dg["unimodales"]["B1"], dg["unimodales_corregidos"]["B1"]
+        extra = (f"\\midrule\nsolo relato, original & {u['final']['pr_auc_sus']:.3f} & {u['final']['nll']:.3f} & -- & -- \\\\\n"
+                 f"solo relato, con recorte & {uc['final']['pr_auc_sus']:.3f} & {uc['final']['nll']:.3f} & -- & -- \\\\\n")
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{Late fusion en el test final antes y después de corregir la "
+            "estandarización de las entradas planas (diagnóstico post hoc; veredictos sin cambios).}\\label{tab:lf_diag_v2}\n"
+            "\\begin{tabular}{lcccc}\\toprule\nVariante & PR-AUC Sospechoso & NLL & ECE & Falsas acusaciones \\\\\\midrule\n"
+            + "\n".join(rows) + "\n" + extra + "\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def tex_prelim(dev, prelim):
+    rows = [f"{n} & {prelim[n]:.3f} & {dev['sistemas'][s]['evaluada']['global']['pr_auc_suspicious']:.3f} \\\\"
+            for s, n in (("UAFEG_v2", "UAFEG"), ("UAFEG_sin_gate", "UAFEG sin gate"), ("LF_v2", "late fusion"), ("DS_v2", "DeepSets"))
+            if s in dev["sistemas"]]
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{PR-AUC de Sospechoso en el test de desarrollo: versión preliminar "
+            "(5 semillas) frente a versión final (semilla 0).}\\label{tab:preliminar_final}\n\\begin{tabular}{lcc}\\toprule\n"
+            "Sistema & Versión preliminar & Versión final \\\\\\midrule\n" + "\n".join(rows) +
+            "\n\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def tex_latencia(lat):
+    rows = []
+    for k, n in (("cpu_sin_trufor", "CPU sin TruFor"), ("cpu_con_trufor", "CPU con TruFor")):
+        x = lat.get(k)
+        if x:
+            rows.append(f"{n} & {x['n']} & {x['segundos_por_reclamo_media']:.1f} & {x['segundos_por_reclamo_p95']:.1f} & "
+                        f"{x['horas_cpu_por_1000_reclamos']:.1f} \\\\")
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{Latencia de la CLI por reclamo en CPU "
+            f"({lat['maquina']['cpu_nucleos']} núcleos); memoria máxima {lat['memoria_maxima_mb']:.0f} MB.}}\\label{{tab:latencia_v2}}\n"
+            "\\begin{tabular}{lcccc}\\toprule\nModo & Reclamos & Segundos (media) & Percentil 95 & Horas por 1\\,000 reclamos "
+            "\\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def tex_especialistas(esp):
+    v, n, fo = esp["visual"], esp["narrativo"], esp["forense"]
+    rows = [f"Detector de daño & mAP50 de máscara, validación & {v['v1']['validacion']['mask_map50']:.3f} & {v['v2']['validacion']['mask_map50']:.3f} \\\\",
+            f"Detector de daño & mAP50 de máscara, test de desarrollo & {v['v1']['test_desarrollo']['mask_map50']:.3f} & {v['v2']['test_desarrollo']['mask_map50']:.3f} \\\\",
+            f"NLI del relato & tipo exacto (generalización) & {n['v1']['tipo_exacto']:.3f} & {n['v2']['tipo_exacto']:.3f} \\\\",
+            f"NLI del relato & familia de daño & {n['v1']['familia']:.3f} & {n['v2']['familia']:.3f} \\\\",
+            f"TruFor & AUROC de edición local, validación & {fo['auroc_edicion_local_validacion']['v1']:.3f} & {fo['auroc_edicion_local_validacion']['v2']:.3f} \\\\",
+            f"Inpainting v2 & AUROC de inpainting de cajas, validación & -- & {fo['inpainting_v2_validacion']['val_auroc']['CAJA']:.3f} \\\\"]
+    return ("\\begin{table}[t]\\centering\\small\n\\caption{Especialistas de la versión preliminar frente a la final.}"
+            "\\label{tab:especialistas_v2}\n\\begin{tabular}{llcc}\\toprule\nEspecialista & Métrica & Preliminar & Final "
+            "\\\\\\midrule\n" + "\n".join(rows) + "\n\\bottomrule\\end{tabular}\\end{table}\n")
+
+
+def completos(rc, dg, orc, figuras):
     if not rc:
         return
-    ev = as_ev(rc)
-    fig_completa(rc)
-    fig_lf_diag(rc, dg)
-    fig_forense(rc)
-    fig_riesgo(ev, "final")
-    fig_costo(ev)
+    if figuras:
+        ev = as_ev(rc)
+        fig_completa(rc)
+        fig_lf_diag(rc, dg)
+        fig_forense(rc)
+        fig_riesgo(ev, "final")
+        fig_costo(ev)
     (TEX / "tab_completa_final.tex").write_text(tex_completa(rc))
     (TEX / "tab_acierto_condicion_completa.tex").write_text(tex_cond_completa(
         rc, "acierto", "Acierto por condición de todos los sistemas en el test final (post hoc).", "acierto_completa_v2"))
@@ -415,32 +471,41 @@ def completos(rc, dg, orc):
         rc, "delta_M_vs_C0", "$\\Delta M$ respecto de C0 por condición en el test final (post hoc).", "delta_m_v2"))
     (TEX / "tab_costo_final.tex").write_text(tex_costo(rc))
     (TEX / "tab_forense_final.tex").write_text(tex_forense(rc))
+    (TEX / "tab_late_fusion_diagnostico.tex").write_text(tex_lf_diag(rc, dg))
     if orc:
         (TEX / "tab_oraculo_final.tex").write_text(tex_oraculo(orc))
 
 
-def main():
+def main(figuras: bool = False):
+    """Tablas LaTeX siempre; figuras solo con figuras=True (`make figuras`)."""
     TEX.mkdir(parents=True, exist_ok=True)
     fin, dev, orc = load("evaluacion_final.json"), load("evaluacion_desarrollo.json"), load("oraculo_v2.json")
     if dev:
-        fig_principal(dev, "desarrollo")
-        try:
-            fig_preliminar_vs_final(dev, preliminar())
-        except Exception as e:  # la estructura de la v1 se valida en v2_informe
-            print("preliminar vs final: ", e)
+        if figuras:
+            fig_principal(dev, "desarrollo")
+            try:
+                fig_preliminar_vs_final(dev, preliminar())
+            except Exception as e:  # la estructura de la v1 se valida en v2_informe
+                print("preliminar vs final: ", e)
         (TEX / "tab_principal_desarrollo.tex").write_text(tex_main(dev, "principal_desarrollo",
                                                                    "Resultados en el test de desarrollo (v3)."))
+        (TEX / "tab_preliminar_vs_final.tex").write_text(tex_prelim(dev, preliminar()))
     if fin:
-        fig_principal(fin, "final"); fig_condicion(fin, "final"); fig_falsas(fin, "final"); fig_riesgo(fin, "final")
-        fig_hipotesis(fin); fig_costo(fin); fig_oraculo(orc)
+        if figuras:
+            fig_principal(fin, "final"); fig_condicion(fin, "final"); fig_falsas(fin, "final"); fig_riesgo(fin, "final")
+            fig_hipotesis(fin); fig_costo(fin); fig_oraculo(orc)
         (TEX / "tab_principal_final.tex").write_text(tex_main(fin, "principal_final", "Resultados en el test final externo (IC 95\\,\\%)."))
         (TEX / "tab_hipotesis_final.tex").write_text(tex_hyp(fin))
         (TEX / "tab_condicion_final.tex").write_text(tex_cond(fin))
-    completos(load("resultados_completos.json"), load("diagnostico_late_fusion.json"), orc)
+    completos(load("resultados_completos.json"), load("diagnostico_late_fusion.json"), orc, figuras)
     if dev and any(k.startswith("A_") for k in dev["sistemas"]):
         (TEX / "tab_ablaciones_desarrollo.tex").write_text(tex_ablations(dev))
-    print(sorted(p.name for p in FIG.iterdir()) if FIG.exists() else [], sorted(p.name for p in TEX.iterdir()))
-
+    if load("latencia.json"):
+        (TEX / "tab_latencia.tex").write_text(tex_latencia(load("latencia.json")))
+    if load("especialistas_v2.json"):
+        (TEX / "tab_especialistas.tex").write_text(tex_especialistas(load("especialistas_v2.json")))
+    print(sorted(p.name for p in TEX.iterdir()))
 
 if __name__ == "__main__":
-    main()
+    import sys
+    main(figuras="--figuras" in sys.argv)

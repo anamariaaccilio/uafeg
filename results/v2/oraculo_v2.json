@@ -1,0 +1,16 @@
+{
+ "tipo": "ANÁLISIS POST HOC (oracle v2, semilla 0, configuración congelada)",
+ "UAFEG_v2": {
+  "real": 0.8727251297504193,
+  "relato": 0.8815940140041506,
+  "imagen_forense": 0.9750732285980952,
+  "todo": 0.9774706890833187
+ },
+ "LF_v2": {
+  "real": 0.6681188058644841,
+  "relato": 0.8701821491571142,
+  "imagen_forense": 0.7119614157681553,
+  "todo": 0.9423542713187459
+ },
+ "fuente_real": "results/v2/evaluacion_final.json, sistemas.<s>.evaluada.global.pr_auc_suspicious"
+}

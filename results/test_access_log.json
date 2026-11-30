@@ -241,5 +241,43 @@
   "split": "test",
   "nombre": "test de desarrollo (v3)",
   "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T05:04:18Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "diagnóstico post hoc: oracle v2 (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T05:05:18Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T05:07:00Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "diagnóstico post hoc: oracle v2 (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T05:08:16Z",
+  "version": "v2",
+  "split": "test",
+  "nombre": "test de desarrollo (v3)",
+  "proposito": "v2: logits del test de desarrollo"
+ },
+ {
+  "utc": "2026-11-30T05:10:13Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "diagnóstico post hoc: oracle v2 (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
  }
 ]
