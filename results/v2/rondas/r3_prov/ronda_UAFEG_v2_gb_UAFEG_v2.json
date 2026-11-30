@@ -1,0 +1,19 @@
+{
+ "nota": "r3: train + paráfrasis",
+ "inputs": {
+  "packets_manifest_sha256": "73bc04a0f5def470a83c36935669da3e6fbbbbbdaa5504831fd39655b21e0bc3",
+  "files": {
+   "test.jsonl": "6ac91c254ff4648edf22d1097962abbb99611d73815def463eeb2730caffbfad",
+   "train.jsonl": "8d1f2be10a8d9f75f13fb88770d4b271455db0101897b60c7901620481a5ab20",
+   "validation.jsonl": "3006f39fe1b20edfd910b28f3e7ffd4e02692bbda6c89bcc34115fb142730353"
+  }
+ },
+ "pr_auc_sus_validacion": {
+  "UAFEG_v2_gb": 0.8603600719365256,
+  "UAFEG_v2": 0.8547213452649061
+ },
+ "nll_validacion": {
+  "UAFEG_v2_gb": 0.40555675236178884,
+  "UAFEG_v2": 0.39631250500679016
+ }
+}

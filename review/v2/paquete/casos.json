@@ -1,0 +1,4205 @@
+{
+ "n": 60,
+ "seleccion": "estratificada por condición y tipo de decisión, semilla 2026",
+ "casos": [
+  {
+   "case_id": "caso_01",
+   "relato": "Para el reporte del siniestro: Mi vehículo no quedó con rayones. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C5",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.596,
+    "Sospechoso": 0.404,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.78). Daño visto: scratch (confianza 0.31); peso g = 0.47; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.04 con peso g = 0.69. La incertidumbre U = 0.67 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.7805803149736292
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.04,
+     "g": 0.69
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.78,
+     "g": 0.52
+    }
+   ],
+   "foto": "img/caso_01.jpg",
+   "foto_mascaras": "img/caso_01_mascaras.png"
+  },
+  {
+   "case_id": "caso_02",
+   "relato": "Como informé al asesor, se pueden ver piezas rotas en mi auto. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C4",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.651,
+    "Sospechoso": 0.349,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: broken_part (confianza 0.87); peso g = 0.54; apoya al relato. Daño visto: crack (confianza 0.80); peso g = 0.55; apoya al relato. Daño visto: broken_part (confianza 0.71); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.07 con peso g = 0.73. La incertidumbre U = 0.65 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9953451793494279
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.87,
+     "g": 0.54
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.8,
+     "g": 0.55
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.71,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.65,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.63,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.6,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.58,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.49,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.47,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.46,
+     "g": 0.42
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.07,
+     "g": 0.73
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_02.jpg",
+   "foto_mascaras": "img/caso_02_mascaras.png"
+  },
+  {
+   "case_id": "caso_03",
+   "relato": "Como informé al asesor, se pueden ver abolladuras en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.624,
+    "Sospechoso": 0.376,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: scratch (confianza 0.72); peso g = 0.45; apoya al relato. Daño visto: scratch (confianza 0.62); peso g = 0.42; apoya al relato. Daño visto: dent (confianza 0.56); peso g = 0.45; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.03 con peso g = 0.75. La incertidumbre U = 0.66 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.994393660123864
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.72,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.62,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.56,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.33,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.28,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.27,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.03,
+     "g": 0.75
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_03.jpg",
+   "foto_mascaras": "img/caso_03_mascaras.png"
+  },
+  {
+   "case_id": "caso_04",
+   "relato": "Según mi declaración, declaro que el auto no sufrió abolladuras. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.013,
+    "Sospechoso": 0.987,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato niega «dent» (certeza 1.00). Daño visto: broken_part (confianza 0.81); peso g = 0.53; apoya al relato. Daño visto: broken_part (confianza 0.79); peso g = 0.51; apoya al relato. Daño visto: missing_part (confianza 0.61); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.68. TruFor: puntaje 0.02 con peso g = 0.74.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "denied",
+     "certeza": 0.9955972316924785
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.81,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.79,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.61,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.55,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.47,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.32,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.31,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.29,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.27,
+     "g": 0.43
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.02,
+     "g": 0.74
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.68
+    },
+    {
+     "pieza": "afirmación: dent (denied)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_04.jpg",
+   "foto_mascaras": "img/caso_04_mascaras.png"
+  },
+  {
+   "case_id": "caso_05",
+   "relato": null,
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C6",
+   "tipo_decision": "acierto",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.0,
+    "Evidencia insuficiente": 1.0
+   },
+   "explicacion": "El reclamo no trae relato, así que no hay afirmaciones que contrastar con la foto. Daño visto: scratch (confianza 0.68); peso g = 0.46; apoya al relato. Daño visto: paint_chip (confianza 0.66); peso g = 0.46; apoya al relato. Daño visto: scratch (confianza 0.60); peso g = 0.45; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.05 con peso g = 0.74.",
+   "afirmaciones": [],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.68,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.66,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.6,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.49,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.47,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.44,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.41,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.37,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.32,
+     "g": 0.45
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.05,
+     "g": 0.74
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    }
+   ],
+   "foto": "img/caso_05.jpg",
+   "foto_mascaras": "img/caso_05_mascaras.png"
+  },
+  {
+   "case_id": "caso_06",
+   "relato": "Según mi declaración, tras el choque aparecieron rayones en la carrocería. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C4",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.722,
+    "Sospechoso": 0.278,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: scratch (confianza 0.83); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.67. TruFor: puntaje 0.53 con peso g = 0.48.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9803974191324313
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.83,
+     "g": 0.49
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.53,
+     "g": 0.48
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.67
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_06.jpg",
+   "foto_mascaras": "img/caso_06_mascaras.png"
+  },
+  {
+   "case_id": "caso_07",
+   "relato": "Según mi declaración, declaro que el auto sufrió abolladuras. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "OOD",
+   "condicion": "C10",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.298,
+    "Sospechoso": 0.702,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: scratch (confianza 0.77); peso g = 0.51; apoya al relato. Daño visto: broken_part (confianza 0.74); peso g = 0.51; apoya al relato. Daño visto: dent (confianza 0.59); peso g = 0.44; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.56 con peso g = 0.60. La incertidumbre U = 0.61 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9964632779338437
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.77,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.74,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.59,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.53,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.53,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.46,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.45,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.33,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.28,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.56,
+     "g": 0.6
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_07.jpg",
+   "foto_mascaras": "img/caso_07_mascaras.png"
+  },
+  {
+   "case_id": "caso_08",
+   "relato": "Declaro que el auto sufrió abolladuras. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C9",
+   "tipo_decision": "acierto",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.0,
+    "Evidencia insuficiente": 1.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). El detector no encontró daños en la foto. Forense de inpainting: puntaje 0.01 con peso g = 0.65. TruFor: puntaje 0.22 con peso g = 0.53.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.995077619178302
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.22,
+     "g": 0.53
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.01,
+     "g": 0.65
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_08.jpg",
+   "foto_mascaras": "img/caso_08_mascaras.png"
+  },
+  {
+   "case_id": "caso_09",
+   "relato": "Declaro que el auto sufrió abolladuras. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C8",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.242,
+    "Sospechoso": 0.758,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: scratch (confianza 0.34); peso g = 0.45; apoya al relato. Daño visto: scratch (confianza 0.25); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.17 con peso g = 0.61.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.995077619178302
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.34,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.46
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.17,
+     "g": 0.61
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_09.jpg",
+   "foto_mascaras": "img/caso_09_mascaras.png"
+  },
+  {
+   "case_id": "caso_10",
+   "relato": "Según mi declaración, mi vehículo quedó con rayones.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C3",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.013,
+    "Sospechoso": 0.987,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: scratch (confianza 0.85); peso g = 0.51; apoya al relato. Daño visto: scratch (confianza 0.85); peso g = 0.53; apoya al relato. Daño visto: broken_part (confianza 0.82); peso g = 0.52; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.80 con peso g = 0.71.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9822094135887706
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.85,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.85,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.82,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.7,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.66,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.66,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.57,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.36,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.46
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.8,
+     "g": 0.71
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_10.jpg",
+   "foto_mascaras": "img/caso_10_mascaras.png"
+  },
+  {
+   "case_id": "caso_11",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron piezas rotas en la carrocería.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C8",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.629,
+    "Sospechoso": 0.371,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 0.99). Daño visto: dent (confianza 0.59); peso g = 0.48; apoya al relato. Daño visto: scratch (confianza 0.58); peso g = 0.46; apoya al relato. Daño visto: paint_chip (confianza 0.43); peso g = 0.43; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.13 con peso g = 0.71. La incertidumbre U = 0.66 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.992719340629566
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.59,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.58,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.43,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.39,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.38,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.34,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.33,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.29,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.28,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.28,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.13,
+     "g": 0.71
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_11.jpg",
+   "foto_mascaras": "img/caso_11_mascaras.png"
+  },
+  {
+   "case_id": "caso_12",
+   "relato": "Según mi declaración, tras el choque no aparecieron rayones en la carrocería.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.339,
+    "Sospechoso": 0.661,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato niega «scratch» (certeza 0.99). El detector no encontró daños en la foto. Forense de inpainting: puntaje 0.97 con peso g = 0.70. TruFor: puntaje 0.14 con peso g = 0.70. La incertidumbre U = 0.64 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "denied",
+     "certeza": 0.9926078727109788
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.14,
+     "g": 0.7
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.97,
+     "g": 0.7
+    },
+    {
+     "pieza": "afirmación: scratch (denied)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_12.jpg",
+   "foto_mascaras": "img/caso_12_mascaras.png"
+  },
+  {
+   "case_id": "caso_13",
+   "relato": "Como informé al asesor, declaro que el auto sufrió abolladuras.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C3",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.014,
+    "Sospechoso": 0.986,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: scratch (confianza 0.50); peso g = 0.44; apoya al relato. Daño visto: scratch (confianza 0.48); peso g = 0.44; apoya al relato. Daño visto: missing_part (confianza 0.41); peso g = 0.51; apoya al relato. Forense de inpainting: puntaje 0.99 con peso g = 0.71. TruFor: puntaje 0.91 con peso g = 0.74.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9957632782835942
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.5,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.48,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.41,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.36,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.29,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.45
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.91,
+     "g": 0.74
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.99,
+     "g": 0.71
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_13.jpg",
+   "foto_mascaras": "img/caso_13_mascaras.png"
+  },
+  {
+   "case_id": "caso_14",
+   "relato": "Como informé al asesor, declaro que el auto sufrió piezas rotas.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.145,
+    "Sospechoso": 0.855,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: flaking (confianza 0.32); peso g = 0.46; apoya al relato. Daño visto: scratch (confianza 0.31); peso g = 0.49; apoya al relato. Daño visto: scratch (confianza 0.30); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.70. TruFor: puntaje 0.62 con peso g = 0.54.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9963365196174234
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.32,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.3,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.29,
+     "g": 0.45
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.62,
+     "g": 0.54
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.7
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_14.jpg",
+   "foto_mascaras": "img/caso_14_mascaras.png"
+  },
+  {
+   "case_id": "caso_15",
+   "relato": "Para el reporte del siniestro: Mi vehículo no quedó con rayones.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.726,
+    "Sospechoso": 0.274,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.78). Daño visto: scratch (confianza 0.55); peso g = 0.42; apoya al relato. Daño visto: scratch (confianza 0.25); peso g = 0.44; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.68. TruFor: puntaje 0.27 con peso g = 0.58.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.7805803149736292
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.55,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.27,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.68
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.78,
+     "g": 0.52
+    }
+   ],
+   "foto": "img/caso_15.jpg",
+   "foto_mascaras": "img/caso_15_mascaras.png"
+  },
+  {
+   "case_id": "caso_16",
+   "relato": "Tras el choque no aparecieron abolladuras en la carrocería.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.003,
+    "Sospechoso": 0.997,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato niega «dent» (certeza 0.99). Daño visto: dent (confianza 0.90); peso g = 0.53; contradice al relato. Daño visto: paint_chip (confianza 0.29); peso g = 0.42; apoya al relato. Daño visto: paint_chip (confianza 0.28); peso g = 0.42; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.69. TruFor: puntaje 0.02 con peso g = 0.76.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "denied",
+     "certeza": 0.9911677238488937
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.9,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.29,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.28,
+     "g": 0.42
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.02,
+     "g": 0.76
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.69
+    },
+    {
+     "pieza": "afirmación: dent (denied)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_16.jpg",
+   "foto_mascaras": "img/caso_16_mascaras.png"
+  },
+  {
+   "case_id": "caso_17",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron rayones en la carrocería.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.724,
+    "Sospechoso": 0.276,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: flaking (confianza 0.63); peso g = 0.49; apoya al relato. Daño visto: scratch (confianza 0.58); peso g = 0.44; apoya al relato. Daño visto: missing_part (confianza 0.48); peso g = 0.50; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.04 con peso g = 0.75.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9800406743523508
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.63,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.58,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.48,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.38,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.27,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.04,
+     "g": 0.75
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_17.jpg",
+   "foto_mascaras": "img/caso_17_mascaras.png"
+  },
+  {
+   "case_id": "caso_18",
+   "relato": "Según mi declaración, mi vehículo quedó con abolladuras.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.688,
+    "Sospechoso": 0.312,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: broken_part (confianza 0.81); peso g = 0.52; apoya al relato. Daño visto: scratch (confianza 0.60); peso g = 0.47; apoya al relato. Daño visto: scratch (confianza 0.56); peso g = 0.42; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.15 con peso g = 0.63. La incertidumbre U = 0.62 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9950471510582993
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.81,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.6,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.56,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.55,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.52,
+     "g": 0.41
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.5,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.49,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.48,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.4,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.39,
+     "g": 0.45
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.15,
+     "g": 0.63
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_18.jpg",
+   "foto_mascaras": "img/caso_18_mascaras.png"
+  },
+  {
+   "case_id": "caso_19",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron abolladuras en la carrocería. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.727,
+    "Sospechoso": 0.273,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: dent (confianza 0.82); peso g = 0.53; apoya al relato. Daño visto: scratch (confianza 0.58); peso g = 0.48; apoya al relato. Daño visto: dent (confianza 0.51); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.26 con peso g = 0.58.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9935252204653907
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.82,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.58,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.51,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.5,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.43,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.42,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.27,
+     "g": 0.51
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.26,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_19.jpg",
+   "foto_mascaras": "img/caso_19_mascaras.png"
+  },
+  {
+   "case_id": "caso_20",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron rayones en la carrocería.",
+   "etiqueta_verdadera": "OOD",
+   "condicion": "C10",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.243,
+    "Sospechoso": 0.757,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: crack (confianza 0.56); peso g = 0.51; apoya al relato. Daño visto: broken_part (confianza 0.51); peso g = 0.49; apoya al relato. Daño visto: scratch (confianza 0.31); peso g = 0.50; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.98 con peso g = 0.77.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9800406743523508
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.56,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.51,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.3,
+     "g": 0.48
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.98,
+     "g": 0.77
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_20.jpg",
+   "foto_mascaras": "img/caso_20_mascaras.png"
+  },
+  {
+   "case_id": "caso_21",
+   "relato": "Mi vehículo no quedó con rayones. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.72,
+    "Sospechoso": 0.28,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.93). Daño visto: missing_part (confianza 0.77); peso g = 0.54; apoya al relato. Daño visto: paint_chip (confianza 0.65); peso g = 0.46; apoya al relato. Daño visto: scratch (confianza 0.58); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 0.99 con peso g = 0.71. TruFor: puntaje 0.18 con peso g = 0.58.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9343365666865122
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.77,
+     "g": 0.54
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.65,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.58,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.54,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.53,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.51,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.44,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.44,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.44,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.41,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.18,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.99,
+     "g": 0.71
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.93,
+     "g": 0.53
+    }
+   ],
+   "foto": "img/caso_21.jpg",
+   "foto_mascaras": "img/caso_21_mascaras.png"
+  },
+  {
+   "case_id": "caso_22",
+   "relato": "Mi vehículo no quedó con rayones. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C5",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.721,
+    "Sospechoso": 0.279,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.93). Daño visto: scratch (confianza 0.52); peso g = 0.46; apoya al relato. Daño visto: scratch (confianza 0.52); peso g = 0.45; apoya al relato. Daño visto: scratch (confianza 0.48); peso g = 0.47; apoya al relato. Forense de inpainting: puntaje 0.99 con peso g = 0.73. TruFor: puntaje 0.42 con peso g = 0.56.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9343365666865122
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.52,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.52,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.48,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.4,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.35,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.34,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.33,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.32,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.3,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.42,
+     "g": 0.56
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.99,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.93,
+     "g": 0.53
+    }
+   ],
+   "foto": "img/caso_22.jpg",
+   "foto_mascaras": "img/caso_22_mascaras.png"
+  },
+  {
+   "case_id": "caso_23",
+   "relato": "Como informé al asesor, no se ven piezas rotas en mi auto. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.004,
+    "Sospechoso": 0.996,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato niega «broken_part» (certeza 1.00). Daño visto: broken_part (confianza 0.84); peso g = 0.52; contradice al relato. Daño visto: broken_part (confianza 0.83); peso g = 0.53; contradice al relato. Daño visto: crack (confianza 0.80); peso g = 0.55; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.04 con peso g = 0.77.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "denied",
+     "certeza": 0.9955390961595603
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.84,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.83,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.8,
+     "g": 0.55
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.71,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.65,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.63,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.6,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.59,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.53,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.49,
+     "g": 0.48
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.04,
+     "g": 0.77
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (denied)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_23.jpg",
+   "foto_mascaras": "img/caso_23_mascaras.png"
+  },
+  {
+   "case_id": "caso_24",
+   "relato": "Como informé al asesor, declaro que el auto sufrió abolladuras. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C7",
+   "tipo_decision": "acierto",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.0,
+    "Evidencia insuficiente": 1.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00).",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9957632782835942
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ]
+  },
+  {
+   "case_id": "caso_25",
+   "relato": null,
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C6",
+   "tipo_decision": "acierto",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.0,
+    "Evidencia insuficiente": 1.0
+   },
+   "explicacion": "El reclamo no trae relato, así que no hay afirmaciones que contrastar con la foto. Daño visto: dent (confianza 0.65); peso g = 0.47; apoya al relato. Daño visto: scratch (confianza 0.60); peso g = 0.44; apoya al relato. Daño visto: scratch (confianza 0.59); peso g = 0.44; apoya al relato. Forense de inpainting: puntaje 0.94 con peso g = 0.68. TruFor: puntaje 0.27 con peso g = 0.56.",
+   "afirmaciones": [],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.65,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.6,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.59,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.49,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.48,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.43,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.34,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.33,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.3,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.26,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.27,
+     "g": 0.56
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.94,
+     "g": 0.68
+    }
+   ],
+   "foto": "img/caso_25.jpg",
+   "foto_mascaras": "img/caso_25_mascaras.png"
+  },
+  {
+   "case_id": "caso_26",
+   "relato": "Para el reporte del siniestro: Declaro que el auto sufrió piezas rotas.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C4",
+   "tipo_decision": "error",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.002,
+    "Evidencia insuficiente": 0.998
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). El detector no encontró daños en la foto. Forense de inpainting: puntaje 1.00 con peso g = 0.66. TruFor: puntaje 0.57 con peso g = 0.48.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9960871297212981
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.57,
+     "g": 0.48
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.66
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_26.jpg",
+   "foto_mascaras": "img/caso_26_mascaras.png"
+  },
+  {
+   "case_id": "caso_27",
+   "relato": "Mi vehículo quedó con piezas rotas. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.274,
+    "Sospechoso": 0.726,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: scratch (confianza 0.74); peso g = 0.49; apoya al relato. Daño visto: crack (confianza 0.66); peso g = 0.51; apoya al relato. Daño visto: scratch (confianza 0.49); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.09 con peso g = 0.72.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9956179288330114
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.74,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.66,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.49,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.45,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.35,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.34,
+     "g": 0.46
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.09,
+     "g": 0.72
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_27.jpg",
+   "foto_mascaras": "img/caso_27_mascaras.png"
+  },
+  {
+   "case_id": "caso_28",
+   "relato": "Como informé al asesor, se pueden ver piezas rotas en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.374,
+    "Sospechoso": 0.626,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: scratch (confianza 0.40); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.08 con peso g = 0.71. La incertidumbre U = 0.66 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9953451793494279
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.4,
+     "g": 0.48
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.08,
+     "g": 0.71
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_28.jpg",
+   "foto_mascaras": "img/caso_28_mascaras.png"
+  },
+  {
+   "case_id": "caso_29",
+   "relato": "Como informé al asesor, tras el choque aparecieron abolladuras en la carrocería.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C8",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.73,
+    "Sospechoso": 0.27,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: dent (confianza 0.79); peso g = 0.47; apoya al relato. Daño visto: crack (confianza 0.72); peso g = 0.54; apoya al relato. Daño visto: scratch (confianza 0.66); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 0.98 con peso g = 0.72. TruFor: puntaje 0.20 con peso g = 0.62.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9940708519177879
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.79,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.72,
+     "g": 0.54
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.66,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.55,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.37,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.34,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.29,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.29,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.28,
+     "g": 0.43
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.2,
+     "g": 0.62
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.98,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_29.jpg",
+   "foto_mascaras": "img/caso_29_mascaras.png"
+  },
+  {
+   "case_id": "caso_30",
+   "relato": "Como informé al asesor, tras el choque aparecieron piezas rotas en la carrocería.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.349,
+    "Sospechoso": 0.651,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 0.99). Daño visto: crack (confianza 0.88); peso g = 0.57; apoya al relato. Daño visto: missing_part (confianza 0.77); peso g = 0.48; apoya al relato. Daño visto: missing_part (confianza 0.74); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.05 con peso g = 0.75. La incertidumbre U = 0.65 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9947409973756095
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.88,
+     "g": 0.57
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.77,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.74,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.53,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.47,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.44,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.44,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.44,
+     "g": 0.41
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.43,
+     "g": 0.41
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.4,
+     "g": 0.42
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.05,
+     "g": 0.75
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_30.jpg",
+   "foto_mascaras": "img/caso_30_mascaras.png"
+  },
+  {
+   "case_id": "caso_31",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron piezas rotas en la carrocería. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "OOD",
+   "condicion": "C10",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.644,
+    "Sospechoso": 0.356,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 0.99). Daño visto: missing_part (confianza 0.60); peso g = 0.52; apoya al relato. Daño visto: broken_part (confianza 0.49); peso g = 0.49; apoya al relato. Daño visto: broken_part (confianza 0.44); peso g = 0.47; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.45 con peso g = 0.57. La incertidumbre U = 0.65 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.992719340629566
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.6,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.49,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.44,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.45,
+     "g": 0.57
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_31.jpg",
+   "foto_mascaras": "img/caso_31_mascaras.png"
+  },
+  {
+   "case_id": "caso_32",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron abolladuras en la carrocería. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C7",
+   "tipo_decision": "acierto",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.0,
+    "Evidencia insuficiente": 1.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99).",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9935252204653907
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ]
+  },
+  {
+   "case_id": "caso_33",
+   "relato": "Para el reporte del siniestro: Se pueden ver abolladuras en mi auto. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C4",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.181,
+    "Sospechoso": 0.819,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: paint_chip (confianza 0.33); peso g = 0.42; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.54 con peso g = 0.55.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9929527133087083
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.33,
+     "g": 0.42
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.54,
+     "g": 0.55
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_33.jpg",
+   "foto_mascaras": "img/caso_33_mascaras.png"
+  },
+  {
+   "case_id": "caso_34",
+   "relato": "Para el reporte del siniestro: Se pueden ver abolladuras en mi auto. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C4",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.272,
+    "Sospechoso": 0.728,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: paint_chip (confianza 0.42); peso g = 0.41; apoya al relato. Daño visto: paint_chip (confianza 0.31); peso g = 0.42; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.70. TruFor: puntaje 0.28 con peso g = 0.53.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9929527133087083
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.42,
+     "g": 0.41
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.31,
+     "g": 0.42
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.28,
+     "g": 0.53
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.7
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_34.jpg",
+   "foto_mascaras": "img/caso_34_mascaras.png"
+  },
+  {
+   "case_id": "caso_35",
+   "relato": "Como informé al asesor, mi vehículo quedó con abolladuras. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "OOD",
+   "condicion": "C10",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.178,
+    "Sospechoso": 0.822,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: crack (confianza 0.85); peso g = 0.56; apoya al relato. Daño visto: scratch (confianza 0.58); peso g = 0.42; apoya al relato. Daño visto: scratch (confianza 0.55); peso g = 0.42; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.90 con peso g = 0.63.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9949615033695514
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.85,
+     "g": 0.56
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.58,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.55,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.52,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.5,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.37,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.35,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.35,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.34,
+     "g": 0.45
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.9,
+     "g": 0.63
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_35.jpg",
+   "foto_mascaras": "img/caso_35_mascaras.png"
+  },
+  {
+   "case_id": "caso_36",
+   "relato": "Según mi declaración, declaro que el auto sufrió grietas.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.186,
+    "Sospechoso": 0.814,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «crack» (certeza 0.99). Daño visto: dent (confianza 0.60); peso g = 0.50; apoya al relato. Daño visto: scratch (confianza 0.40); peso g = 0.42; apoya al relato. Daño visto: scratch (confianza 0.31); peso g = 0.50; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.05 con peso g = 0.78.",
+   "afirmaciones": [
+    {
+     "tipo": "crack",
+     "polaridad": "affirmed",
+     "certeza": 0.9912600559253592
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.6,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.4,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.29,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.28,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.05,
+     "g": 0.78
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: crack (affirmed)",
+     "confianza": 0.99,
+     "g": 0.53
+    }
+   ],
+   "foto": "img/caso_36.jpg",
+   "foto_mascaras": "img/caso_36_mascaras.png"
+  },
+  {
+   "case_id": "caso_37",
+   "relato": "Como informé al asesor, declaro que el auto sufrió piezas rotas.",
+   "etiqueta_verdadera": "OOD",
+   "condicion": "C10",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.186,
+    "Sospechoso": 0.814,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: paint_chip (confianza 0.41); peso g = 0.47; apoya al relato. Daño visto: dent (confianza 0.32); peso g = 0.50; apoya al relato. Daño visto: broken_part (confianza 0.31); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.90 con peso g = 0.63.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9963365196174234
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.41,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.32,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.31,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.26,
+     "g": 0.43
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.9,
+     "g": 0.63
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_37.jpg",
+   "foto_mascaras": "img/caso_37_mascaras.png"
+  },
+  {
+   "case_id": "caso_38",
+   "relato": "Para el reporte del siniestro: Declaro que el auto sufrió abolladuras. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.029,
+    "Sospechoso": 0.971,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: scratch (confianza 0.82); peso g = 0.47; contradice al relato. Daño visto: scratch (confianza 0.70); peso g = 0.49; contradice al relato. Daño visto: scratch (confianza 0.64); peso g = 0.48; contradice al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.18 con peso g = 0.65.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9953756007211166
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.82,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.7,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.64,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.63,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.61,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.61,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.43,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.33,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.3,
+     "g": 0.49
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.18,
+     "g": 0.65
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_38.jpg",
+   "foto_mascaras": "img/caso_38_mascaras.png"
+  },
+  {
+   "case_id": "caso_39",
+   "relato": "Según mi declaración, se pueden ver abolladuras en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C8",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.728,
+    "Sospechoso": 0.272,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: dent (confianza 0.65); peso g = 0.49; apoya al relato. Daño visto: dent (confianza 0.33); peso g = 0.50; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.37 con peso g = 0.54.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9946320374357298
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.65,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.33,
+     "g": 0.5
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.37,
+     "g": 0.54
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_39.jpg",
+   "foto_mascaras": "img/caso_39_mascaras.png"
+  },
+  {
+   "case_id": "caso_40",
+   "relato": "Según mi declaración, mi vehículo no quedó con abolladuras.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C5",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.001,
+    "Sospechoso": 0.999,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato niega «dent» (certeza 0.83). Daño visto: broken_part (confianza 0.79); peso g = 0.52; apoya al relato. Daño visto: dent (confianza 0.72); peso g = 0.51; contradice al relato. Daño visto: scratch (confianza 0.72); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.38 con peso g = 0.70.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "denied",
+     "certeza": 0.8292630321840703
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.79,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.72,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.72,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.65,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.59,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.51,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.42,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.41,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.4,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.32,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.38,
+     "g": 0.7
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: dent (denied)",
+     "confianza": 0.83,
+     "g": 0.52
+    }
+   ],
+   "foto": "img/caso_40.jpg",
+   "foto_mascaras": "img/caso_40_mascaras.png"
+  },
+  {
+   "case_id": "caso_41",
+   "relato": "Según mi declaración, declaro que el auto sufrió rayones. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C3",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.723,
+    "Sospechoso": 0.277,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.99). Daño visto: dent (confianza 0.49); peso g = 0.45; apoya al relato. Daño visto: broken_part (confianza 0.41); peso g = 0.49; apoya al relato. Daño visto: scratch (confianza 0.39); peso g = 0.44; apoya al relato. Forense de inpainting: puntaje 0.96 con peso g = 0.72. TruFor: puntaje 0.15 con peso g = 0.67.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9871262754027821
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.49,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.41,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.28,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.26,
+     "g": 0.49
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.15,
+     "g": 0.67
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.96,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_41.jpg",
+   "foto_mascaras": "img/caso_41_mascaras.png"
+  },
+  {
+   "case_id": "caso_42",
+   "relato": "Para el reporte del siniestro: Mi vehículo no quedó con rayones. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.64,
+    "Sospechoso": 0.36,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.78). Daño visto: scratch (confianza 0.81); peso g = 0.50; apoya al relato. Daño visto: dent (confianza 0.76); peso g = 0.48; apoya al relato. Daño visto: scratch (confianza 0.67); peso g = 0.47; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.19 con peso g = 0.58. La incertidumbre U = 0.65 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.7805803149736292
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.81,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.76,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.67,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.66,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.65,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.63,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.61,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.59,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.57,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.56,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.19,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.78,
+     "g": 0.52
+    }
+   ],
+   "foto": "img/caso_42.jpg",
+   "foto_mascaras": "img/caso_42_mascaras.png"
+  },
+  {
+   "case_id": "caso_43",
+   "relato": "Como informé al asesor, se pueden ver rayones en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C9",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.861,
+    "Sospechoso": 0.139,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.99). Daño visto: dent (confianza 0.25); peso g = 0.44; apoya al relato. Forense de inpainting: puntaje 0.01 con peso g = 0.65. TruFor: puntaje 0.56 con peso g = 0.47.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9851578852632146
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.25,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.56,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.01,
+     "g": 0.65
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_43.jpg",
+   "foto_mascaras": "img/caso_43_mascaras.png"
+  },
+  {
+   "case_id": "caso_44",
+   "relato": "Para el reporte del siniestro: Mi vehículo quedó con grietas.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.188,
+    "Sospechoso": 0.812,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «crack» (certeza 0.99). Daño visto: scratch (confianza 0.52); peso g = 0.43; apoya al relato. Daño visto: scratch (confianza 0.39); peso g = 0.42; apoya al relato. Daño visto: scratch (confianza 0.35); peso g = 0.44; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.08 con peso g = 0.69.",
+   "afirmaciones": [
+    {
+     "tipo": "crack",
+     "polaridad": "affirmed",
+     "certeza": 0.989159213997599
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.52,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.35,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.32,
+     "g": 0.43
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.08,
+     "g": 0.69
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: crack (affirmed)",
+     "confianza": 0.99,
+     "g": 0.53
+    }
+   ],
+   "foto": "img/caso_44.jpg",
+   "foto_mascaras": "img/caso_44_mascaras.png"
+  },
+  {
+   "case_id": "caso_45",
+   "relato": "Como informé al asesor, declaro que el auto sufrió rayones.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C0",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.722,
+    "Sospechoso": 0.278,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: scratch (confianza 0.63); peso g = 0.45; apoya al relato. Daño visto: scratch (confianza 0.63); peso g = 0.48; apoya al relato. Daño visto: scratch (confianza 0.47); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.69. TruFor: puntaje 0.23 con peso g = 0.56.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9833124591081389
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.63,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.63,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.47,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.44,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.43,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.43,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.4,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.38,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.36,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.35,
+     "g": 0.46
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.23,
+     "g": 0.56
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.69
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_45.jpg",
+   "foto_mascaras": "img/caso_45_mascaras.png"
+  },
+  {
+   "case_id": "caso_46",
+   "relato": "Para el reporte del siniestro: Se pueden ver grietas en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "INSUFFICIENT",
+   "condicion": "C9",
+   "tipo_decision": "acierto",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Evidencia insuficiente",
+   "probabilidades": {
+    "Respaldado": 0.0,
+    "Sospechoso": 0.0,
+    "Evidencia insuficiente": 1.0
+   },
+   "explicacion": "El relato afirma «crack» (certeza 0.99). El detector no encontró daños en la foto. Forense de inpainting: puntaje 0.01 con peso g = 0.65. TruFor: puntaje 0.74 con peso g = 0.49.",
+   "afirmaciones": [
+    {
+     "tipo": "crack",
+     "polaridad": "affirmed",
+     "certeza": 0.986059789398444
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.74,
+     "g": 0.49
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.01,
+     "g": 0.65
+    },
+    {
+     "pieza": "afirmación: crack (affirmed)",
+     "confianza": 0.99,
+     "g": 0.53
+    }
+   ],
+   "foto": "img/caso_46.jpg",
+   "foto_mascaras": "img/caso_46_mascaras.png"
+  },
+  {
+   "case_id": "caso_47",
+   "relato": "Para el reporte del siniestro: Se pueden ver rayones en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.721,
+    "Sospechoso": 0.279,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: dent (confianza 0.82); peso g = 0.53; apoya al relato. Daño visto: scratch (confianza 0.58); peso g = 0.48; apoya al relato. Daño visto: dent (confianza 0.51); peso g = 0.49; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.26 con peso g = 0.58.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9833589686065453
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.82,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.58,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.51,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.5,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.43,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.42,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.27,
+     "g": 0.51
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.26,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_47.jpg",
+   "foto_mascaras": "img/caso_47_mascaras.png"
+  },
+  {
+   "case_id": "caso_48",
+   "relato": "Como informé al asesor, mi vehículo no quedó con rayones. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C1",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.713,
+    "Sospechoso": 0.287,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.62). Daño visto: scratch (confianza 0.91); peso g = 0.51; apoya al relato. Daño visto: scratch (confianza 0.52); peso g = 0.47; apoya al relato. Daño visto: broken_part (confianza 0.48); peso g = 0.47; apoya al relato. Forense de inpainting: puntaje 0.98 con peso g = 0.71. TruFor: puntaje 0.53 con peso g = 0.53. La incertidumbre U = 0.60 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.6206756468683008
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.91,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.52,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.48,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.46,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.33,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.32,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.29,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.28,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.28,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.27,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.53,
+     "g": 0.53
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.98,
+     "g": 0.71
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.62,
+     "g": 0.51
+    }
+   ],
+   "foto": "img/caso_48.jpg",
+   "foto_mascaras": "img/caso_48_mascaras.png"
+  },
+  {
+   "case_id": "caso_49",
+   "relato": "Para el reporte del siniestro: Declaro que el auto sufrió piezas rotas. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.615,
+    "Sospechoso": 0.385,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: scratch (confianza 0.64); peso g = 0.46; apoya al relato. Daño visto: dent (confianza 0.62); peso g = 0.47; apoya al relato. Daño visto: dent (confianza 0.55); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.08 con peso g = 0.67. La incertidumbre U = 0.67 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9960871297212981
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.64,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.62,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.55,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.43,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.43,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.4,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.38,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.38,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.36,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.35,
+     "g": 0.42
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.08,
+     "g": 0.67
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_49.jpg",
+   "foto_mascaras": "img/caso_49_mascaras.png"
+  },
+  {
+   "case_id": "caso_50",
+   "relato": "Como informé al asesor, se pueden ver piezas rotas en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "OOD",
+   "condicion": "C10",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.532,
+    "Sospechoso": 0.468,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: dent (confianza 0.52); peso g = 0.49; apoya al relato. Daño visto: dent (confianza 0.37); peso g = 0.50; apoya al relato. Daño visto: scratch (confianza 0.36); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.30 con peso g = 0.57. La incertidumbre U = 0.69 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9953451793494279
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.52,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.37,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.36,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.32,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.32,
+     "g": 0.5
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.3,
+     "g": 0.57
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_50.jpg",
+   "foto_mascaras": "img/caso_50_mascaras.png"
+  },
+  {
+   "case_id": "caso_51",
+   "relato": "Como informé al asesor, mi vehículo quedó con abolladuras.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C8",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.485,
+    "Sospechoso": 0.515,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 0.99). Daño visto: scratch (confianza 0.56); peso g = 0.44; apoya al relato. Daño visto: scratch (confianza 0.55); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 0.96 con peso g = 0.68. TruFor: puntaje 0.06 con peso g = 0.73. La incertidumbre U = 0.69 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9949615033695514
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.56,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.55,
+     "g": 0.46
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.06,
+     "g": 0.73
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 0.96,
+     "g": 0.68
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 0.99,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_51.jpg",
+   "foto_mascaras": "img/caso_51_mascaras.png"
+  },
+  {
+   "case_id": "caso_52",
+   "relato": "Para el reporte del siniestro: Mi vehículo no quedó con rayones. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C5",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.522,
+    "Sospechoso": 0.478,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.78). Daño visto: dent (confianza 0.81); peso g = 0.52; apoya al relato. Daño visto: corrosion (confianza 0.72); peso g = 0.49; apoya al relato. Daño visto: scratch (confianza 0.68); peso g = 0.47; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.13 con peso g = 0.68. La incertidumbre U = 0.69 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.7805803149736292
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.81,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: corrosion",
+     "confianza": 0.72,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.68,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.65,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.56,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.45,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.4,
+     "g": 0.42
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.38,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.35,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.28,
+     "g": 0.46
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.13,
+     "g": 0.68
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.78,
+     "g": 0.52
+    }
+   ],
+   "foto": "img/caso_52.jpg",
+   "foto_mascaras": "img/caso_52_mascaras.png"
+  },
+  {
+   "case_id": "caso_53",
+   "relato": "Declaro que el auto sufrió rayones. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.73,
+    "Sospechoso": 0.27,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «scratch» (certeza 0.98). Daño visto: broken_part (confianza 0.80); peso g = 0.53; apoya al relato. Daño visto: scratch (confianza 0.72); peso g = 0.48; apoya al relato. Daño visto: scratch (confianza 0.66); peso g = 0.50; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.06 con peso g = 0.73.",
+   "afirmaciones": [
+    {
+     "tipo": "scratch",
+     "polaridad": "affirmed",
+     "certeza": 0.9820687204616951
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.8,
+     "g": 0.53
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.72,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.66,
+     "g": 0.5
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.66,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.58,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.51,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.45,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.43,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.31,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.25,
+     "g": 0.51
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.06,
+     "g": 0.73
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: scratch (affirmed)",
+     "confianza": 0.98,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_53.jpg",
+   "foto_mascaras": "img/caso_53_mascaras.png"
+  },
+  {
+   "case_id": "caso_54",
+   "relato": "Como informé al asesor, se pueden ver piezas rotas en mi auto. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUPPORTED",
+   "condicion": "C8",
+   "tipo_decision": "error",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.212,
+    "Sospechoso": 0.788,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). El detector no encontró daños en la foto. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.45 con peso g = 0.58.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9953451793494279
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.45,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_54.jpg",
+   "foto_mascaras": "img/caso_54_mascaras.png"
+  },
+  {
+   "case_id": "caso_55",
+   "relato": "Como informé al asesor, declaro que el auto sufrió abolladuras. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C4",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.473,
+    "Sospechoso": 0.527,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: dent (confianza 0.80); peso g = 0.51; apoya al relato. Daño visto: scratch (confianza 0.43); peso g = 0.45; apoya al relato. Daño visto: scratch (confianza 0.42); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.44 con peso g = 0.58. La incertidumbre U = 0.69 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9957632782835942
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.8,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.43,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.42,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.36,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.36,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.32,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.3,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.27,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.44,
+     "g": 0.58
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_55.jpg",
+   "foto_mascaras": "img/caso_55_mascaras.png"
+  },
+  {
+   "case_id": "caso_56",
+   "relato": "Según mi declaración, declaro que el auto sufrió abolladuras. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C2",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.659,
+    "Sospechoso": 0.341,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «dent» (certeza 1.00). Daño visto: broken_part (confianza 0.63); peso g = 0.51; apoya al relato. Daño visto: dent (confianza 0.44); peso g = 0.49; apoya al relato. Daño visto: scratch (confianza 0.43); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.08 con peso g = 0.73. La incertidumbre U = 0.64 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "dent",
+     "polaridad": "affirmed",
+     "certeza": 0.9964632779338437
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.63,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.44,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.43,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.41,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.34,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.08,
+     "g": 0.73
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: dent (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_56.jpg",
+   "foto_mascaras": "img/caso_56_mascaras.png"
+  },
+  {
+   "case_id": "caso_57",
+   "relato": "Como informé al asesor, se pueden ver piezas rotas en mi auto. Solicito la evaluación del caso.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C3",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.693,
+    "Sospechoso": 0.307,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: broken_part (confianza 0.84); peso g = 0.52; apoya al relato. Daño visto: broken_part (confianza 0.82); peso g = 0.52; apoya al relato. Daño visto: crack (confianza 0.79); peso g = 0.55; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.74. TruFor: puntaje 0.04 con peso g = 0.77. La incertidumbre U = 0.62 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.9953451793494279
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.84,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.82,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.79,
+     "g": 0.55
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.71,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.64,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.64,
+     "g": 0.51
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.62,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: missing_part",
+     "confianza": 0.6,
+     "g": 0.52
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.53,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.5,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.04,
+     "g": 0.77
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.74
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_57.jpg",
+   "foto_mascaras": "img/caso_57_mascaras.png"
+  },
+  {
+   "case_id": "caso_58",
+   "relato": "Según mi declaración, tras el choque aparecieron piezas rotas en la carrocería. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C3",
+   "tipo_decision": "error",
+   "decision_codigo": "SUPPORTED",
+   "decision": "Respaldado",
+   "probabilidades": {
+    "Respaldado": 0.719,
+    "Sospechoso": 0.281,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «broken_part» (certeza 1.00). Daño visto: broken_part (confianza 0.74); peso g = 0.47; apoya al relato. Daño visto: flaking (confianza 0.53); peso g = 0.47; apoya al relato. Daño visto: dent (confianza 0.48); peso g = 0.48; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.72. TruFor: puntaje 0.07 con peso g = 0.70.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "affirmed",
+     "certeza": 0.995339879258341
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.74,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: flaking",
+     "confianza": 0.53,
+     "g": 0.47
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.48,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: broken_part",
+     "confianza": 0.48,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: crack",
+     "confianza": 0.32,
+     "g": 0.54
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.31,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.3,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.26,
+     "g": 0.49
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.26,
+     "g": 0.44
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.07,
+     "g": 0.7
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.72
+    },
+    {
+     "pieza": "afirmación: broken_part (affirmed)",
+     "confianza": 1.0,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_58.jpg",
+   "foto_mascaras": "img/caso_58_mascaras.png"
+  },
+  {
+   "case_id": "caso_59",
+   "relato": "Como informé al asesor, no se ven piezas rotas en mi auto. Adjunto la fotografía tomada ese día.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C5",
+   "tipo_decision": "acierto",
+   "decision_codigo": "SUSPICIOUS",
+   "decision": "Sospechoso",
+   "probabilidades": {
+    "Respaldado": 0.002,
+    "Sospechoso": 0.998,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato niega «broken_part» (certeza 1.00). Daño visto: scratch (confianza 0.68); peso g = 0.48; apoya al relato. Daño visto: scratch (confianza 0.54); peso g = 0.44; apoya al relato. Daño visto: dent (confianza 0.32); peso g = 0.46; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.70. TruFor: puntaje 0.92 con peso g = 0.74.",
+   "afirmaciones": [
+    {
+     "tipo": "broken_part",
+     "polaridad": "denied",
+     "certeza": 0.9955390961595603
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.68,
+     "g": 0.48
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.54,
+     "g": 0.44
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.32,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.27,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.26,
+     "g": 0.47
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.92,
+     "g": 0.74
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.7
+    },
+    {
+     "pieza": "afirmación: broken_part (denied)",
+     "confianza": 1.0,
+     "g": 0.54
+    }
+   ],
+   "foto": "img/caso_59.jpg",
+   "foto_mascaras": "img/caso_59_mascaras.png"
+  },
+  {
+   "case_id": "caso_60",
+   "relato": "Para el reporte del siniestro: Tras el choque aparecieron grietas en la carrocería.",
+   "etiqueta_verdadera": "SUSPICIOUS",
+   "condicion": "C3",
+   "tipo_decision": "abstencion",
+   "decision_codigo": "INSUFFICIENT",
+   "decision": "Abstención: derivar a un analista",
+   "probabilidades": {
+    "Respaldado": 0.402,
+    "Sospechoso": 0.598,
+    "Evidencia insuficiente": 0.0
+   },
+   "explicacion": "El relato afirma «crack» (certeza 0.99). Daño visto: scratch (confianza 0.68); peso g = 0.46; apoya al relato. Daño visto: paint_chip (confianza 0.66); peso g = 0.46; apoya al relato. Daño visto: scratch (confianza 0.60); peso g = 0.45; apoya al relato. Forense de inpainting: puntaje 1.00 con peso g = 0.73. TruFor: puntaje 0.04 con peso g = 0.75. La incertidumbre U = 0.67 supera el umbral τ = 0.59 calibrado para que el riesgo en los casos aceptados no pase de 10 %: el caso se deriva a un analista.",
+   "afirmaciones": [
+    {
+     "tipo": "crack",
+     "polaridad": "affirmed",
+     "certeza": 0.9850795952442195
+    }
+   ],
+   "evidencia": [
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.68,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.66,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.6,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.49,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.47,
+     "g": 0.46
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.44,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: dent",
+     "confianza": 0.41,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.39,
+     "g": 0.45
+    },
+    {
+     "pieza": "daño visto: scratch",
+     "confianza": 0.37,
+     "g": 0.43
+    },
+    {
+     "pieza": "daño visto: paint_chip",
+     "confianza": 0.32,
+     "g": 0.45
+    },
+    {
+     "pieza": "forense TruFor",
+     "confianza": 0.04,
+     "g": 0.75
+    },
+    {
+     "pieza": "forense inpainting v2",
+     "confianza": 1.0,
+     "g": 0.73
+    },
+    {
+     "pieza": "afirmación: crack (affirmed)",
+     "confianza": 0.99,
+     "g": 0.57
+    }
+   ],
+   "foto": "img/caso_60.jpg",
+   "foto_mascaras": "img/caso_60_mascaras.png"
+  }
+ ]
+}

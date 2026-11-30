@@ -1,7 +1,7 @@
 {
   "benchmark_repository": "vehicle-claim-verification-baselines",
   "benchmark_version": "0.3.0",
-  "git_commit": "11d63dad60f8ad2cd3d416d75ced52adb610bbbb",
+  "git_commit": "530953602b26cc658a179f180eabd5aa3cb11a8f",
   "schema_version": "0.3.0",
   "availability": {
     "manifest": "AVAILABLE",
@@ -61,8 +61,8 @@
     "src/evaluation/stress_slices.py": "c7b60d9fe62b9c9008a71ff865fec52206743be0e13ff592053a2b108e062a63",
     "src/fusion/rules.py": "a45bdccc51347fb3a719a082ef732053c6d4acfc18369dd66633d5b8168c1713",
     "src/schemas/claim.py": "398597b92bc52b432a606ce7b7b7842263e49a8a174f8c6405fe8c8e3e500c86",
-    "src/schemas/evidence.py": "02681bcb47a45b1ccc6278e2d3b3e3aef72f01676ee28151bcf23ad4d293d038",
-    "src/schemas/packet.py": "856201004e559fec88bb30826b7dcaa6f05515e174c57315c6644b6e21d21a88"
+    "src/schemas/evidence.py": "ce90328abcffcbcf19f7dafd5ed0a3c9f000b8d5279ca72f5bdab00fa26c72b0",
+    "src/schemas/packet.py": "0004a58f6dd61a466e460f21bd8e596a9f58fc4326f56f3de194ef08dcd8acd3"
   },
   "manifest_identifier": "data/manifests/benchmark_v3/manifest.jsonl",
   "manifest_sha256": "378e1cdd698cb417720637adcd7da2d85a060a884c73fa3f67755e066f465588",

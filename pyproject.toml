@@ -9,6 +9,9 @@ description = "Minimal EvidenceGraph MVP consuming the canonical baseline contra
 requires-python = ">=3.11"
 dependencies = ["vehicle-claim-verification-baselines==0.1.0"]
 
+[project.scripts]
+uafeg = "uafeg.cli:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

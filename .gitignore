@@ -28,3 +28,8 @@ access_token
 *.tmp
 .cache/
 .env*
+
+# paquete de revisión: imágenes CC BY-NC, no se versionan
+review/v2/paquete/img/
+review/v2/respuestas/
+artifacts/v2/
