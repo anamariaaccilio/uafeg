@@ -77,7 +77,7 @@ def forensic_scores(split):
     return t, i
 
 
-def deletion_test(system, splits, k, prep, seeds=5, rng_seed=0):
+def deletion_test(system, splits, k, prep, seeds=None, rng_seed=0):
     """Fidelidad: quitar la observación visual con mayor g (gate aprendido) frente a quitar una al azar."""
     from experiments.v2_train import load_uafeg, predict_enc, tens
     split = splits[k]
@@ -86,6 +86,8 @@ def deletion_test(system, splits, k, prep, seeds=5, rng_seed=0):
     if len(idx) == 0:
         return {"n": 0}
     rng = np.random.default_rng(rng_seed)
+    from experiments.v2_train import RUNS
+    seeds = seeds or len(list((RUNS / system).glob("seed*/model.pt")))
     models = [load_uafeg(system, s, T["resid"].shape[1]) for s in range(seeds)]
     sub = {kk: v[idx] for kk, v in T.items()}
 
