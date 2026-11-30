@@ -35,7 +35,7 @@ N_BOOT = int(os.environ.get("UAFEG_NBOOT", 2000))
 
 def seed_dicts(system, keys, splits):
     runs = E.seed_logits(system)
-    for s, r in enumerate(runs):
+    for s, r in zip(E.seed_list(system), runs):
         for k in keys:
             if k not in r:
                 r[k] = apply(system, s, splits[k])
@@ -87,8 +87,7 @@ def deletion_test(system, splits, k, prep, seeds=None, rng_seed=0):
         return {"n": 0}
     rng = np.random.default_rng(rng_seed)
     from experiments.v2_train import RUNS
-    seeds = seeds or len(list((RUNS / system).glob("seed*/model.pt")))
-    models = [load_uafeg(system, s, T["resid"].shape[1]) for s in range(seeds)]
+    models = [load_uafeg(system, s, T["resid"].shape[1]) for s in (E.seed_list(system) if seeds is None else range(seeds))]
     sub = {kk: v[idx] for kk, v in T.items()}
 
     def probs(b):

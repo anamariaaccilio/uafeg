@@ -31,8 +31,16 @@ COST_GRID = [{"falsa_acusacion": fa, "fraude_no_detectado": fn, "derivacion": d,
              for fa in (2.0, 5.0, 10.0) for fn in (5.0, 10.0, 20.0) for d in (0.5, 1.0, 2.0)]
 
 
+def seed_list(system):
+    """Semillas usadas. UAFEG_V2_SEEDS="0" reproduce el resultado preregistrado (1 semilla); por defecto, todas."""
+    import os
+    want = os.environ.get("UAFEG_V2_SEEDS")
+    seeds = sorted(int(p.parent.name[4:]) for p in (RUNS / system).glob("seed*/logits.npz"))
+    return [s for s in seeds if want is None or str(s) in want.split(",")]
+
+
 def seed_logits(system):
-    return [dict(np.load(p)) for p in sorted((RUNS / system).glob("seed*/logits.npz"))]
+    return [dict(np.load(RUNS / system / f"seed{s}" / "logits.npz")) for s in seed_list(system)]
 
 
 def ensemble_logits(system, keys=("val", "test"), extra: dict | None = None):

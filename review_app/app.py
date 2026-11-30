@@ -1,13 +1,16 @@
-"""Herramienta local de revisión human-in-the-loop (Fase G1).
+"""Herramienta local de revisión human-in-the-loop.
 
-    streamlit run review_app/app.py
+    streamlit run review_app/app.py        (o: make hitl-app)
 
-Lee el paquete de casos `review/v2/paquete/casos.json` (generado por experiments.v2_review_package) y, por caso,
-muestra la foto con las máscaras del detector, el mapa forense, el relato con sus afirmaciones, el grafo con el
-peso g de cada pieza de evidencia, las probabilidades, la decisión o abstención y su explicación.
-El revisor marca su etiqueta, la utilidad de la explicación (1 a 5), si está de acuerdo con derivar el caso y un
-comentario; el tiempo por caso se mide solo. Cada revisor tiene su CSV en `review/v2/respuestas/<revisor>.csv`.
-Ningún modelo cuenta como revisor humano.
+Lee el paquete `review/v2/paquete/casos.json` (60 casos del test final, estratificados por condición y por acierto,
+error o abstención de UAFEG-v2). Cada caso tiene dos pasos:
+  1. El revisor ve solo la foto y el relato, y marca su etiqueta y su confianza (1 a 5). No ve la etiqueta verdadera
+     ni la decisión de UAFEG.
+  2. Recién entonces ve el reporte del sistema (máscaras, zonas forenses, afirmaciones, peso g de cada pieza,
+     probabilidades, decisión y explicación) y marca la utilidad de la explicación (1 a 5), si derivaría el caso y un
+     comentario.
+El tiempo se mide solo (paso 1 y total). Cada revisor tiene su CSV en `review/v2/respuestas/<revisor>.csv`; al volver
+con el mismo nombre, sigue donde se quedó. Ningún modelo cuenta como revisor humano.
 """
 from __future__ import annotations
 
@@ -22,8 +25,8 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 PKG = ROOT / "review/v2/paquete"
 OUT = ROOT / "review/v2/respuestas"
-FIELDS = ["revisor", "case_id", "etiqueta_revisor", "utilidad_explicacion", "acuerdo_derivar", "segundos",
-          "comentario", "con_reporte", "utc"]
+FIELDS = ["revisor", "case_id", "etiqueta_revisor", "confianza", "utilidad_explicacion", "derivaria", "segundos_etiqueta",
+          "segundos_total", "comentario", "utc"]
 LABELS = {"SUPPORTED": "Respaldado (Supported)", "SUSPICIOUS": "Sospechoso (Suspicious)",
           "INSUFFICIENT": "Evidencia insuficiente (Insufficient)"}
 
@@ -33,9 +36,7 @@ st.set_page_config(page_title="Revisión de reclamos", layout="wide")
 @st.cache_data
 def load_cases():
     p = PKG / "casos.json"
-    if not p.exists():
-        return None
-    return json.loads(p.read_text())
+    return json.loads(p.read_text()) if p.exists() else None
 
 
 def done_ids(path: Path) -> set:
@@ -58,16 +59,13 @@ def save(path: Path, row: dict):
 cases = load_cases()
 st.title("Revisión de reclamos vehiculares")
 if cases is None:
-    st.error("No existe review/v2/paquete/casos.json. Genere el paquete con `python -m experiments.v2_review_package`.")
+    st.error("No existe review/v2/paquete/casos.json. Genérelo con `python -m experiments.v2_review_package`.")
     st.stop()
-
 with st.sidebar:
-    name = st.text_input("Su identificador de revisor (sin espacios)", key="rev")
-    con_reporte = st.checkbox("Mostrar el reporte del sistema", value=True,
-                              help="Las instrucciones indican cuándo desactivarlo (primera mitad sin reporte, si se pide).")
-    st.caption("Las respuestas se guardan en review/v2/respuestas/<revisor>.csv")
+    name = st.text_input("Su nombre de revisor (sin espacios)", key="rev")
+    st.caption("Las respuestas se guardan en review/v2/respuestas/<nombre>.csv")
 if not name or not re.fullmatch(r"[A-Za-z0-9_\-]{2,32}", name):
-    st.info("Escriba su identificador de revisor para empezar (letras, números, guion o guion bajo).")
+    st.info("Escriba su nombre de revisor para empezar (letras, números, guion o guion bajo).")
     st.stop()
 path = OUT / f"{name}.csv"
 done = done_ids(path)
@@ -77,46 +75,56 @@ if not pending:
     st.success("Terminó todos los casos. Gracias.")
     st.stop()
 case = pending[0]
-if st.session_state.get("case") != case["case_id"]:
-    st.session_state["case"], st.session_state["t0"] = case["case_id"], time.time()
+ss = st.session_state
+if ss.get("case") != case["case_id"]:
+    ss.update(case=case["case_id"], t0=time.time(), paso=1, etiqueta=None, confianza=None, t_etiqueta=None)
 
 st.subheader(f"Caso {case['case_id']}")
 left, right = st.columns([3, 2])
 with left:
     if case.get("foto"):
-        st.image(str(PKG / case["foto"]), caption="Foto del reclamo" + (" con las máscaras del detector" if con_reporte else ""))
-        if con_reporte and case.get("foto_mascaras"):
-            st.image(str(PKG / case["foto_mascaras"]), caption="Daños detectados (máscaras)")
-        if con_reporte and case.get("mapa_forense"):
-            st.image(str(PKG / case["mapa_forense"]), caption="Mapa forense (zonas posiblemente editadas)")
+        st.image(str(PKG / case["foto"]), caption="Foto del reclamo")
     else:
         st.warning("El reclamo no trae foto.")
 with right:
     st.markdown("**Relato del asegurado**")
     st.write(case.get("relato") or "_El reclamo no trae relato._")
-    if con_reporte:
-        st.markdown("**Afirmaciones extraídas del relato**")
-        for a in case.get("afirmaciones", []):
-            st.write(f"- {a['tipo']} ({a['polaridad']}), certeza {a['certeza']:.2f}")
-        st.markdown("**Evidencia y su peso g en la decisión**")
-        st.dataframe(case.get("evidencia", []), hide_index=True)
-        if case.get("grafo"):
-            st.image(str(PKG / case["grafo"]), caption="Grafo de evidencia (grosor = peso g)")
-        st.markdown("**Probabilidades**")
-        st.bar_chart(case["probabilidades"])
-        st.markdown(f"**Decisión del sistema:** {case['decision']}")
-        st.info(case["explicacion"])
+
+if ss.paso == 1:
+    st.divider()
+    with st.form("paso1"):
+        etiqueta = st.radio("Paso 1. Su decisión sobre el reclamo", list(LABELS), format_func=LABELS.get, horizontal=True)
+        confianza = st.slider("¿Qué tan seguro está? (1 = nada, 5 = totalmente)", 1, 5, 3)
+        if st.form_submit_button("Guardar mi decisión y ver el reporte del sistema"):
+            ss.update(paso=2, etiqueta=etiqueta, confianza=confianza, t_etiqueta=round(time.time() - ss.t0, 1))
+            st.rerun()
+    st.stop()
 
 st.divider()
-with st.form("respuesta", clear_on_submit=True):
-    etiqueta = st.radio("Su decisión sobre el reclamo", list(LABELS), format_func=LABELS.get, horizontal=True)
-    utilidad = st.slider("¿Qué tan útil fue la explicación del sistema? (1 = nada, 5 = mucho)", 1, 5, 3,
-                         disabled=not con_reporte)
-    derivar = st.radio("¿Estaría de acuerdo con derivar este caso a un analista?", ["sí", "no"], horizontal=True)
+st.markdown(f"Su decisión: **{LABELS[ss.etiqueta]}** (confianza {ss.confianza}). Ahora puede ver el reporte del sistema.")
+c1, c2 = st.columns([3, 2])
+with c1:
+    if case.get("foto_mascaras"):
+        st.image(str(PKG / case["foto_mascaras"]),
+                 caption="Naranja: daños detectados. Violeta y azul: zonas que los forenses marcan como posiblemente editadas.")
+with c2:
+    st.markdown("**Afirmaciones extraídas del relato**")
+    for a in case.get("afirmaciones", []):
+        st.write(f"- {a['tipo']} ({a['polaridad']}), certeza {a['certeza']:.2f}")
+    st.markdown("**Evidencia y su peso g en la decisión**")
+    st.dataframe(case.get("evidencia", []), hide_index=True)
+    st.markdown("**Probabilidades**")
+    st.bar_chart(case["probabilidades"])
+    st.markdown(f"**Decisión del sistema:** {case['decision']}")
+    st.info(case["explicacion"])
+with st.form("paso2", clear_on_submit=True):
+    utilidad = st.slider("Paso 2. ¿Qué tan útil fue la explicación del sistema? (1 = nada, 5 = mucho)", 1, 5, 3)
+    derivar = st.radio("¿Derivaría este caso a un analista antes de pagar o rechazar?", ["sí", "no"], horizontal=True)
     comentario = st.text_area("Comentario (opcional)")
-    if st.form_submit_button("Guardar y pasar al siguiente"):
-        save(path, {"revisor": name, "case_id": case["case_id"], "etiqueta_revisor": etiqueta,
-                    "utilidad_explicacion": utilidad if con_reporte else "", "acuerdo_derivar": derivar,
-                    "segundos": round(time.time() - st.session_state["t0"], 1), "comentario": comentario.replace("\n", " "),
-                    "con_reporte": int(con_reporte), "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+    if st.form_submit_button("Guardar y pasar al siguiente caso"):
+        save(path, {"revisor": name, "case_id": case["case_id"], "etiqueta_revisor": ss.etiqueta, "confianza": ss.confianza,
+                    "utilidad_explicacion": utilidad, "derivaria": derivar, "segundos_etiqueta": ss.t_etiqueta,
+                    "segundos_total": round(time.time() - ss.t0, 1), "comentario": comentario.replace("\n", " "),
+                    "utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
+        ss.case = None
         st.rerun()

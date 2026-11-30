@@ -103,13 +103,15 @@ def data(use_inpaint=True, with_test=False):
     if key not in _CACHE:
         import os
         from experiments.v2_data import concat
-        tr = load_split("train", use_inpaint=use_inpaint)
+        o = os.environ.get("UAFEG_V2_ORACLE", "00")  # post hoc: percepción oráculo (relato, imagen+forense)
+        orc = (o[0] == "1", o[1] == "1")
+        tr = load_split("train", use_inpaint=use_inpaint, oracle=orc)
         if os.environ.get("UAFEG_V2_AUG"):
             tr = concat(tr, load_split("train_aug", use_inpaint=use_inpaint))
         d = {"train": supervised(tr),
-             "val": supervised(load_split("validation", use_inpaint=use_inpaint))}
+             "val": supervised(load_split("validation", use_inpaint=use_inpaint, oracle=orc))}
         if with_test:
-            d["test"] = load_split("test", use_inpaint=use_inpaint, purpose="v2: logits del test de desarrollo")
+            d["test"] = load_split("test", use_inpaint=use_inpaint, oracle=orc, purpose="v2: logits del test de desarrollo")
         _CACHE[key] = d
     return _CACHE[key]
 
@@ -344,6 +346,17 @@ def predict_enc(loaded, T: dict) -> np.ndarray:
             return np.log(np.clip(p, 1e-12, 1))
 
 
+_RANGE: dict = {}
+
+
+def train_range(part: str):
+    """Mínimo y máximo de cada entrada plana en train (para el recorte post hoc de late fusion)."""
+    if part not in _RANGE:
+        x = flat(data(True, False)["train"], part)
+        _RANGE[part] = (x.min(0), x.max(0))
+    return _RANGE[part]
+
+
 def apply(system: str, seed: int, split) -> np.ndarray:
     """Logits de un modelo ya entrenado (artifacts/v2/runs) sobre una partición cargada con v2_data.load_split.
     No reentrena nada; lo usan experiments.v2_final (test final) y la CLI."""
@@ -355,7 +368,11 @@ def apply(system: str, seed: int, split) -> np.ndarray:
     if system in FLAT_PARTS:
         from uafeg.models.batched import MLP
         st = rec["training"]["standardization"]
-        X = (torch.tensor(flat(split, FLAT_PARTS[system])) - torch.tensor(st["mu"])) / torch.tensor(st["sd"])
+        raw = flat(split, FLAT_PARTS[system])
+        if os.environ.get("UAFEG_FLAT_CLIP"):  # corrección post hoc: recorte al rango visto en train
+            lo, hi = train_range(FLAT_PARTS[system])
+            raw = np.clip(raw, lo, hi)
+        X = (torch.tensor(raw) - torch.tensor(st["mu"])) / torch.tensor(st["sd"])
         model = MLP(X.shape[1], cfg["hidden"], cfg["dropout"])
         model.load_state_dict(state)
         model.eval()
