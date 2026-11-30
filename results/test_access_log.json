@@ -138,5 +138,13 @@
   "nombre": "test final externo",
   "proposito": "Fase F: evaluación confirmatoria única de H1-H5 (preregistro 00d6a94)",
   "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T03:43:20Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "G1: paquete de 60 casos para revisión humana, después de la Fase F (sin evaluación)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
  }
 ]
