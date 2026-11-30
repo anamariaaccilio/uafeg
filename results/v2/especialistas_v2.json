@@ -1,0 +1,88 @@
+{
+ "tipo": "métricas de especialistas en validación y test de desarrollo (HITL); no lee el test final",
+ "visual": {
+  "v1": {
+   "modelo": "YOLOv8n-seg, 640 px",
+   "validacion": {
+    "mask_map50": 0.11768628024915676,
+    "mask_map50_95": 0.05537932290268273,
+    "box_map50": 0.12768567937986403,
+    "box_map50_95": 0.0709140856018715
+   },
+   "test_desarrollo": {
+    "mask_map50": 0.09647396367226625,
+    "mask_map50_95": 0.04089117944068099,
+    "box_map50": 0.11155325223038454,
+    "box_map50_95": 0.05648877854025195
+   },
+   "fuente": "artifacts/specialists/visual.provenance.json, train_record.hitl_eval.<val|test>"
+  },
+  "v2": {
+   "modelo": "YOLO11l-seg, 640 px, con aumentos",
+   "validacion": {
+    "mask_map50": 0.1527908114302401,
+    "mask_map50_95": 0.07779364968397445,
+    "box_map50": 0.1779780114738671,
+    "box_map50_95": 0.10143035123390265
+   },
+   "test_desarrollo": {
+    "mask_map50": 0.09333915668052449,
+    "mask_map50_95": 0.039517075462751426,
+    "box_map50": 0.12202793719611715,
+    "box_map50_95": 0.06657188806299619
+   },
+   "epocas": 185,
+   "fuente": "artifacts/specialists_v2/sweep_b/sweep_record.json, runs.y11l_640_aug.hitl_eval.<val|test>"
+  }
+ },
+ "narrativo": {
+  "criterio": "validación de generalización (relatos de validación reescritos con frases nuevas, n = 198)",
+  "v1": {
+   "modelo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+   "tipo_exacto": 0.3383838383838384,
+   "familia": 0.5909090909090909,
+   "polaridad": 1.0
+  },
+  "v2": {
+   "modelo": "joeddav/xlm-roberta-large-xnli + ajuste en train",
+   "tipo_exacto": 1.0,
+   "familia": 1.0,
+   "polaridad": 1.0
+  },
+  "fuente": "artifacts/specialists_v2/nli/generalizacion.json, candidatos.<modelo>",
+  "nota": "el 1.000 de la v2 se mide con frases nuevas, pero con el mismo vocabulario de daños que train"
+ },
+ "forense": {
+  "trufor_v1_y_v2": "mismos pesos y mismas imágenes en la v3 (artifacts/specialists/forensic.jsonl)",
+  "auroc_edicion_local_validacion": {
+   "v1": 0.7093995510662179,
+   "v2": 0.7112062271915522,
+   "fuente": "data/specialists/reliability_v3.json y artifacts/packets/v2/reliability_v2.json, forensic.validation_auroc_*"
+  },
+  "inpainting_v2_validacion": {
+   "learning_rate": 0.1,
+   "max_leaf_nodes": 31,
+   "val_auroc": {
+    "C3": 0.5025206611570248,
+    "C4": 0.5289256198347106,
+    "CAJA": 0.8115745079662604
+   },
+   "fuente": "artifacts/specialists_v2/forensic_inpaint/record.json, busqueda[elegida].val_auroc"
+  },
+  "validacion_por_condicion": {
+   "C3": {
+    "trufor": 0.890860768175583,
+    "inpainting_v2": 0.5026577503429355
+   },
+   "C4": {
+    "trufor": 0.5447530864197531,
+    "inpainting_v2": 0.5295781893004116
+   },
+   "C5": {
+    "trufor": 0.890860768175583,
+    "inpainting_v2": 0.5026577503429355
+   },
+   "fuente": "results/v2/evaluacion_final.json, forense_validacion"
+  }
+ }
+}
