@@ -1,0 +1,11 @@
+\begin{table}[t]\centering\small
+\caption{Ablaciones de UAFEG en el test de desarrollo (semilla 0, análisis post hoc).}\label{tab:ablaciones_v2}
+\begin{tabular}{lcccc}\toprule
+Variante & PR-AUC Sospechoso & Brier & Falsas acusaciones & AUROC $U$ (C10) \\\midrule
+UAFEG completo & 0.893 & 0.246 & 0.048 & 0.592 \\
+gate fijo (versión preliminar) & 0.887 & 0.250 & 0.054 & 0.581 \\
+gate sin monotonía & 0.890 & 0.247 & 0.058 & 0.577 \\
+sin forense de inpainting & 0.888 & 0.250 & 0.066 & 0.581 \\
+sin rasgos del grafo & 0.894 & 0.246 & 0.068 & 0.598 \\
+UAFEG sin gate & 0.890 & 0.248 & 0.066 & 0.584 \\
+\bottomrule\end{tabular}\end{table}

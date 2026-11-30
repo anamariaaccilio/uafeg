@@ -151,7 +151,17 @@ Quitar la evidencia con mayor g cambia algo más la decisión que quitar una al 
 
 ## 9. Latencia y costo de cómputo
 
-NOT_RUN (falta `uafeg/results/v2/latencia.json`).
+Fuente `uafeg/results/v2/latencia.json`. CLI `uafeg verify` en esta máquina (4 núcleos, sin GPU), sobre 20 reclamos del test de desarrollo.
+
+| Modo | Reclamos medidos | Segundos por reclamo (media) | Percentil 95 | Horas de CPU por 1 000 reclamos |
+|---|---|---|---|---|
+| CPU sin TruFor | 20 | 31.3 | 39.6 | 8.7 |
+| CPU con TruFor | 5 | 51.0 | 66.1 | 14.2 |
+
+Memoria máxima del proceso: 4490 MB (`memoria_maxima_mb`).
+Desglose medio sin TruFor (`cpu_sin_trufor.desglose_medio_s`): relato 20.83 s, visual 4.87 s, inpainting 0.35 s, agregador 0.32 s.
+En GPU T4 (Kaggle, procedencia de los especialistas; `gpu_T4_kaggle`): visual 0.24 s por imagen, trufor 0.93 s por imagen.
+El costo en dinero depende del proveedor; se reporta en horas de cómputo para que cada lector aplique su tarifa.
 
 ## 10. Diagnóstico de late fusion en el test final
 
@@ -239,7 +249,7 @@ Auditoría automática, no revisión humana. Qwen/Qwen2.5-VL-7B-Instruct etiquet
 ## 13. Revisión humana
 
 <!-- REVISION_HUMANA_INICIO -->
-Pendiente de revisión humana. Correr `make hitl`.
+Pendiente de revisión humana. La revisión con personas queda como trabajo futuro y esta tesis no reporta ningún resultado de ella. Están listos la herramienta (`make hitl-app`), las instrucciones (`uafeg/review/v2/INSTRUCCIONES_REVISORES.md`), el paquete de 60 casos del test final y el análisis (`make hitl`). Cuando dos personas completen la revisión, `make hitl` llenará esta sección con el acuerdo, el kappa de Cohen, la utilidad de la explicación y el tiempo por caso. La auditoría automática con MLLM (`results/v2/auditoria_mllm.json`) no reemplaza a esta revisión.
 <!-- REVISION_HUMANA_FIN -->
 
 ## 14. Limitaciones

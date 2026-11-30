@@ -1,0 +1,45 @@
+{
+ "maquina": {
+  "cpu_nucleos": 4,
+  "python": "3.11.9",
+  "sistema": "Linux"
+ },
+ "n_reclamos": 20,
+ "origen": "test de desarrollo (v3), primeros 20 por claim_id con relato y foto",
+ "cpu_sin_trufor": {
+  "n": 20,
+  "segundos_por_reclamo_media": 31.269445526599885,
+  "segundos_por_reclamo_p95": 39.63140301704407,
+  "desglose_medio_s": {
+   "relato_s": 20.829,
+   "visual_s": 4.8740000000000006,
+   "inpainting_s": 0.34900000000000003,
+   "agregador_s": 0.3225905418395996
+  },
+  "horas_cpu_por_1000_reclamos": 8.68595709072219
+ },
+ "cpu_con_trufor": {
+  "n": 5,
+  "segundos_por_reclamo_media": 50.97913784980774,
+  "segundos_por_reclamo_p95": 66.14890828132629,
+  "desglose_medio_s": {
+   "relato_s": 22.008000000000003,
+   "visual_s": 6.944,
+   "inpainting_s": 0.27,
+   "trufor_s": 14.584,
+   "agregador_s": 1.0130393981933594
+  },
+  "horas_cpu_por_1000_reclamos": 14.160871624946594
+ },
+ "memoria_maxima_mb": 4490.3359375,
+ "gpu_T4_kaggle": {
+  "visual": {
+   "segundos_por_imagen_T4": 0.24391866449102548,
+   "fuente": "artifacts/specialists_v2/visual/visual.provenance.json"
+  },
+  "trufor": {
+   "segundos_por_imagen_T4": 0.9293362669600294,
+   "fuente": "artifacts/specialists_v2/test_final/forensic.provenance.json"
+  }
+ }
+}
