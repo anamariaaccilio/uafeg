@@ -53,8 +53,7 @@ def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor
         from src.narrative.assertions import SentenceNLI
         nli_name = frozen["especialistas"].get("narrativo") or "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
         local = A / "artifacts/specialists_v2/nli/nli_model"
-        nli = SentenceNLI(str(local) if local.exists() and "ajuste" in str(nli_name) else
-                          "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", threads=2)
+        nli = SentenceNLI(str(local) if local.exists() else "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", threads=2)
         asr = nli.extract(relato)
         raw = {k: max([a.class_nli[k][0] for a in asr] or [0.0]) for k in CANONICAL_DAMAGE_CLASSES}
         tot = sum(raw.values())

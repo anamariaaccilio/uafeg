@@ -23,14 +23,14 @@ Esas observaciones fueron exploratorias, porque ese test ya se había consultado
 
 ## Sistemas
 
-Todos los sistemas usan los mismos EvidencePackets v2, con los mismos especialistas y 3 semillas.
+Todos los sistemas usan los mismos EvidencePackets v2, con los mismos especialistas y 1 semilla.
 
 - **Candidato UAFEG-v2.** Definido en `configs/uafeg_v2_frozen.yaml`:
   - gate aprendido monótono por tipo de especialista;
   - agregación residual (puntajes con gate, puntajes sin gate y vectores planos por modalidad);
   - rasgos del grafo;
   - cabeza de gradient boosting;
-  - ensemble de 3 semillas;
+  - 1 semilla (modo ultra rápido);
   - calibración elegida en validación.
   - Especialistas: yolo11l-seg a 640 px, xlm-roberta-large ajustado, TruFor y detector de inpainting v2.
 - **Rivales:**
