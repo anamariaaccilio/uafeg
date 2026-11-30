@@ -1,0 +1,17 @@
+{
+ "decision": "ABSTENCION",
+ "probabilidades": {
+  "SUPPORTED": 0.7176785561591573,
+  "SUSPICIOUS": 0.2823214438408426,
+  "INSUFFICIENT": 1.264389390042671e-280
+ },
+ "incertidumbre_U": 0.5951324886621739,
+ "reporte_html": "../../docs/ejemplo_salida/reporte_ejemplo_00123.html",
+ "tiempos_s": {
+  "relato_s": 38.79,
+  "visual_s": 6.36,
+  "inpainting_s": 1.15,
+  "agregador_s": 0.175,
+  "total_s": 53.25
+ }
+}

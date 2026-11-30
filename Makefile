@@ -1,16 +1,24 @@
-# Pipeline completo de la tesis (escala reducida, CPU). Cada paso falla con un mensaje
+# Versión final (v2):
+#   make reproduce   regenera tablas LaTeX, figuras, diagramas y PARA_INFORME_V2.md desde results/ (sin reentrenar
+#                    y sin volver a abrir el test final); verifica antes los locks del benchmark y del test final
+#   make test        tests de ambos repositorios
+#   make demo        demo web local (Streamlit)
+#   make hitl-app    herramienta de revisión humana (Streamlit)
+#   make hitl        analiza las respuestas de review/v2/respuestas/ (o escribe «pendiente de revisión humana»)
+#   make verify-example  ejecuta la CLI con examples/ejemplo_reclamo_00123
+# Pipeline completo de la versión preliminar (escala reducida, CPU). Cada paso falla con un mensaje
 # claro si falta su prerrequisito. Ejecutar desde uafeg/.
 #   make all     verify-lock -> packets -> train -> calibrate/evaluate -> hypotheses -> tables
 #   make smoke   versión rápida con fixtures (tests + smoke run sintético)
 SHELL := /bin/bash
 A := ../vehicle-claim-verification-baselines
-PY := env -u PYTHONPATH OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 $(abspath .venv/bin/python)
+PY := env -u PYTHONPATH OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 "$(CURDIR)/.venv/bin/python"
 PACKETS := $(A)/artifacts/packets/v3/packets_manifest.json
 SEEDS := 0 1 2 3 4
 MAIN := B1 B2 B3 B4 B7 B6
 AGG := G1 G0 A2 A4 A5 G1_oracleN G1_oracleVF G1_oracleNVF G0_oracleNVF
 
-.PHONY: all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
+.PHONY: reproduce demo hitl hitl-app verify-example all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
 
 all: verify-lock packets train evaluate tables
 
@@ -65,3 +73,24 @@ smoke:
 	  --checkpoint-out artifacts/checkpoints/p2-smoke.pt
 	$(PY) -m experiments.evaluate --system P2 --config configs/p2_uafeg.yaml --data smoke \
 	  --checkpoint artifacts/checkpoints/p2-smoke.pt
+
+# ------------------------------------------------------------------ versión final (v2)
+reproduce:
+	$(PY) scripts/pin_benchmark.py --check
+	cd $(A) && $(PY) scripts/build_test_final_externo.py check
+	UAFEG_ENCODE_VERSION=3 $(PY) -m experiments.v2_reproduce
+
+demo:
+	env -u PYTHONPATH UAFEG_ENCODE_VERSION=3 "$(CURDIR)/.venv/bin/python" -m streamlit run demo_app/app.py
+
+hitl-app:
+	env -u PYTHONPATH "$(CURDIR)/.venv/bin/python" -m streamlit run review_app/app.py
+
+hitl:
+	$(PY) -m experiments.analizar_revision
+
+verify-example:
+	mkdir -p docs/ejemplo_salida
+	cd examples/ejemplo_reclamo_00123 && UAFEG_ENCODE_VERSION=3 $(PY) -m uafeg.cli verify --relato relato.txt --foto foto.jpg \
+	  --meta meta.json --salida ../../docs/ejemplo_salida/reporte_ejemplo_00123.html --sin-trufor \
+	  | tee ../../docs/ejemplo_salida/salida_ejemplo_00123.json
