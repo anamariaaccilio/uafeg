@@ -28,9 +28,9 @@ NAME = {"UAFEG_v2": "UAFEG", "LF_v2": "late fusion", "UAFEG_sin_gate": "UAFEG si
         "A_sin_residual": "sin agregación residual"}
 COLOR = {"UAFEG_v2": "#2a78d6", "LF_v2": "#eb6834", "UAFEG_sin_gate": "#1baf7a", "DS_v2": "#eda100"}
 INK, MUTED, GRID = "#0b0b0b", "#52514e", "#e4e3df"
-COND = {"C0": "C0 control", "C1": "C1 relato\ncontradice", "C2": "C2 otra foto", "C3": "C3 copy-move",
-        "C4": "C4 inpainting", "C5": "C5 combinada", "C6": "C6 sin relato", "C7": "C7 sin foto",
-        "C8": "C8 control\nbenigno", "C9": "C9 borrosa", "C10": "C10 no vista"}
+COND = {"C0": "C0\ncontrol", "C1": "C1 relato\ncontradice", "C2": "C2\notra foto", "C3": "C3\ncopy-move",
+        "C4": "C4\ninpainting", "C5": "C5\ncombinada", "C6": "C6\nsin relato", "C7": "C7\nsin foto",
+        "C8": "C8 control\nbenigno", "C9": "C9\nborrosa", "C10": "C10 no vista"}
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.edgecolor": MUTED, "axes.labelcolor": INK,
                      "xtick.color": MUTED, "ytick.color": MUTED, "axes.grid": True, "grid.color": GRID,
                      "axes.spines.top": False, "axes.spines.right": False, "axes.axisbelow": True})
