@@ -1,6 +1,7 @@
 # Versión final (v2):
-#   make reproduce   regenera tablas LaTeX, figuras, diagramas y PARA_INFORME_V2.md desde results/ (sin reentrenar
+#   make reproduce   regenera tablas LaTeX, PARA_INFORME_V2.md, model card y diagnóstico desde results/ (sin reentrenar
 #                    y sin volver a abrir el test final); verifica antes los locks del benchmark y del test final
+#   make figuras     figuras (presentacion/figuras_v2/) y diagramas (docs/diagramas/) desde results/
 #   make test        tests de ambos repositorios
 #   make demo        demo web local (Streamlit)
 #   make hitl-app    herramienta de revisión humana (Streamlit)
@@ -21,7 +22,7 @@ SEEDS := 0 1 2 3 4
 MAIN := B1 B2 B3 B4 B7 B6
 AGG := G1 G0 A2 A4 A5 G1_oracleN G1_oracleVF G1_oracleNVF G0_oracleNVF
 
-.PHONY: demo-capturas reproduce demo hitl hitl-app verify-example latencia posthoc all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
+.PHONY: figuras demo-capturas reproduce demo hitl hitl-app verify-example latencia posthoc all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
 
 all: verify-lock packets train evaluate tables
 
@@ -82,6 +83,10 @@ reproduce:
 	$(PY) scripts/pin_benchmark.py --check
 	cd $(A) && $(PY) scripts/build_test_final_externo.py check
 	UAFEG_ENCODE_VERSION=3 $(PY) -m experiments.v2_reproduce
+
+figuras:
+	$(PY) -m experiments.v2_figures --figuras
+	$(PY) -m experiments.v2_diagrams
 
 demo:
 	env -u PYTHONPATH UAFEG_ENCODE_VERSION=3 "$(CURDIR)/.venv/bin/python" -m streamlit run demo_app/app.py

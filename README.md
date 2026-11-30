@@ -45,8 +45,8 @@ UAFEG logra el mejor PR-AUC de Sospechoso, buena calibración y menos falsas acu
 # desde la carpeta que contiene los dos repositorios
 python3.11 -m venv vehicle-claim-verification-baselines/.venv
 ln -s ../vehicle-claim-verification-baselines/.venv uafeg/.venv     # un solo entorno para los dos
-vehicle-claim-verification-baselines/.venv/bin/pip install -r uafeg/requirements-lock.txt
-vehicle-claim-verification-baselines/.venv/bin/pip install -e vehicle-claim-verification-baselines -e uafeg --no-deps
+vehicle-claim-verification-baselines/.venv/bin/python -m pip install -r uafeg/requirements-lock.txt   # o: conda env create -f uafeg/environment.yml
+vehicle-claim-verification-baselines/.venv/bin/python -m pip install -e vehicle-claim-verification-baselines -e uafeg --no-deps
 ```
 
 Los pesos de los especialistas, los EvidencePackets y los modelos entrenados no están en git (`artifacts/`). Se generan con los kernels de Kaggle de `../vehicle-claim-verification-baselines/scripts/kaggle/` y con `scripts/v2_final_pipeline.sh`. Cada archivo se verifica por SHA-256 contra `configs/uafeg_v2_frozen.yaml` y los locks del benchmark.

@@ -1,0 +1,12 @@
+# Entorno de la versión final (v2). Las versiones exactas de cada paquete están en requirements-lock.txt
+# (las mismas para los dos repositorios). Uso:
+#   conda env create -f environment.yml && conda activate uafeg
+#   pip install --no-deps -e ../vehicle-claim-verification-baselines -e ../uafeg
+name: uafeg
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11.9
+  - pip=26.2.1
+  - pip:
+      - -r requirements-lock.txt
