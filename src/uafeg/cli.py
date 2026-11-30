@@ -52,6 +52,8 @@ def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor
         t0 = time.time()
         from src.narrative.assertions import SentenceNLI
         nli_name = frozen["especialistas"].get("narrativo") or "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
+        if Path(nli_name).is_absolute():  # el YAML congelado guarda una ruta local; nunca se expone en la salida
+            nli_name = "artifacts/specialists_v2/nli (NLI v2 ajustado)"
         local = A / "artifacts/specialists_v2/nli/nli_model"
         nli = SentenceNLI(str(local) if local.exists() else "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", threads=2)
         asr = nli.extract(relato)
