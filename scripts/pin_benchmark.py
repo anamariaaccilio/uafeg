@@ -4,7 +4,6 @@ import hashlib
 import json
 from pathlib import Path
 import subprocess
-import sys
 
 import src.schemas.packet as canonical
 
@@ -16,8 +15,8 @@ def digest(path):
 
 
 OFFICIAL_ARTIFACT_DIR = Path('data/manifests/benchmark_v3')
-"""v3 is the official frozen benchmark since 2026-11-13 (aprobado por la asesora);
-v2 stays historical and its files remain hashed in the contract."""
+"""v3 is the official frozen benchmark since 2026-11-13; the files of the earlier data
+versions stay hashed in the contract."""
 V3_EXTRA = ('validity_criteria.json', 'exclusions_criteria.json', 'freeze.json')
 
 
@@ -84,7 +83,8 @@ def main():
     if args.check:
         expected = json.loads(target.read_text())
         # git_commit is informative provenance only; the contract is the hashes.
-        actual.pop('git_commit', None); expected.pop('git_commit', None)
+        actual.pop('git_commit', None)
+        expected.pop('git_commit', None)
         if actual != expected:
             raise ValueError('Lock differs from actual canonical committed artifacts')
         print('PASS: lock matches actual canonical artifacts')

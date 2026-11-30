@@ -294,5 +294,21 @@
   "nombre": "test final externo",
   "proposito": "diagnóstico post hoc: late fusion, rango de train y unimodales corregidos (no elige nada)",
   "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T08:04:10Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "descriptivo para figuras de la presentación (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
+ },
+ {
+  "utc": "2026-11-30T08:05:18Z",
+  "version": "v2",
+  "split": "test_final",
+  "nombre": "test final externo",
+  "proposito": "descriptivo para figuras de la presentación (no elige nada)",
+  "lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db"
  }
 ]

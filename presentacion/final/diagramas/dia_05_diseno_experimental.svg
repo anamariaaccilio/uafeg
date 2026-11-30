@@ -1,0 +1,426 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="259.2pt" viewBox="0 0 460.8 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T03:37:16.492692</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.2 
+L 460.8 259.2 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #faf8f4"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 21.9456 89.424 
+L 123.690266 89.424 
+L 123.690266 79.056 
+L 21.9456 79.056 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #8a949e"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 21.9456 100.0512 
+L 26.27712 100.0512 
+L 26.27712 95.904 
+L 21.9456 95.904 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #8a949e"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 125.314586 89.424 
+L 143.502119 89.424 
+L 143.502119 79.056 
+L 125.314586 79.056 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #b4bbc2"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 21.9456 107.0496 
+L 26.27712 107.0496 
+L 26.27712 102.9024 
+L 21.9456 102.9024 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #b4bbc2"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 145.126439 89.424 
+L 215.23968 89.424 
+L 215.23968 79.056 
+L 145.126439 79.056 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #e8590c"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 21.9456 114.048 
+L 26.27712 114.048 
+L 26.27712 109.9008 
+L 21.9456 109.9008 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #e8590c"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 27.36 160.4448 
+L 80.1504 160.4448 
+Q 85.5648 160.4448 85.5648 155.2608 
+L 85.5648 155.7792 
+Q 85.5648 150.5952 80.1504 150.5952 
+L 27.36 150.5952 
+Q 21.9456 150.5952 21.9456 155.7792 
+L 21.9456 155.2608 
+Q 21.9456 160.4448 27.36 160.4448 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #2f9e44; opacity: 0.9"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 93.6864 160.4448 
+L 146.4768 160.4448 
+Q 151.8912 160.4448 151.8912 155.2608 
+L 151.8912 155.7792 
+Q 151.8912 150.5952 146.4768 150.5952 
+L 93.6864 150.5952 
+Q 88.272 150.5952 88.272 155.7792 
+L 88.272 155.2608 
+Q 88.272 160.4448 93.6864 160.4448 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #d6336c; opacity: 0.9"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 160.0128 160.4448 
+L 212.8032 160.4448 
+Q 218.2176 160.4448 218.2176 155.2608 
+L 218.2176 155.7792 
+Q 218.2176 150.5952 212.8032 150.5952 
+L 160.0128 150.5952 
+Q 154.5984 150.5952 154.5984 155.7792 
+L 154.5984 155.2608 
+Q 154.5984 160.4448 160.0128 160.4448 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #d6336c; opacity: 0.9"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 27.36 172.1088 
+L 80.1504 172.1088 
+Q 85.5648 172.1088 85.5648 166.9248 
+L 85.5648 167.4432 
+Q 85.5648 162.2592 80.1504 162.2592 
+L 27.36 162.2592 
+Q 21.9456 162.2592 21.9456 167.4432 
+L 21.9456 166.9248 
+Q 21.9456 172.1088 27.36 172.1088 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #d6336c; opacity: 0.9"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 93.6864 172.1088 
+L 146.4768 172.1088 
+Q 151.8912 172.1088 151.8912 166.9248 
+L 151.8912 167.4432 
+Q 151.8912 162.2592 146.4768 162.2592 
+L 93.6864 162.2592 
+Q 88.272 162.2592 88.272 167.4432 
+L 88.272 166.9248 
+Q 88.272 172.1088 93.6864 172.1088 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #d6336c; opacity: 0.9"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 160.0128 172.1088 
+L 212.8032 172.1088 
+Q 218.2176 172.1088 218.2176 166.9248 
+L 218.2176 167.4432 
+Q 218.2176 162.2592 212.8032 162.2592 
+L 160.0128 162.2592 
+Q 154.5984 162.2592 154.5984 167.4432 
+L 154.5984 166.9248 
+Q 154.5984 172.1088 160.0128 172.1088 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #d6336c; opacity: 0.9"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 27.36 183.7728 
+L 80.1504 183.7728 
+Q 85.5648 183.7728 85.5648 178.5888 
+L 85.5648 179.1072 
+Q 85.5648 173.9232 80.1504 173.9232 
+L 27.36 173.9232 
+Q 21.9456 173.9232 21.9456 179.1072 
+L 21.9456 178.5888 
+Q 21.9456 183.7728 27.36 183.7728 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #f2a100; opacity: 0.9"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 93.6864 183.7728 
+L 146.4768 183.7728 
+Q 151.8912 183.7728 151.8912 178.5888 
+L 151.8912 179.1072 
+Q 151.8912 173.9232 146.4768 173.9232 
+L 93.6864 173.9232 
+Q 88.272 173.9232 88.272 179.1072 
+L 88.272 178.5888 
+Q 88.272 183.7728 93.6864 183.7728 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #f2a100; opacity: 0.9"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 160.0128 183.7728 
+L 212.8032 183.7728 
+Q 218.2176 183.7728 218.2176 178.5888 
+L 218.2176 179.1072 
+Q 218.2176 173.9232 212.8032 173.9232 
+L 160.0128 173.9232 
+Q 154.5984 173.9232 154.5984 179.1072 
+L 154.5984 178.5888 
+Q 154.5984 183.7728 160.0128 183.7728 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #2f9e44; opacity: 0.9"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 27.36 195.4368 
+L 80.1504 195.4368 
+Q 85.5648 195.4368 85.5648 190.2528 
+L 85.5648 190.7712 
+Q 85.5648 185.5872 80.1504 185.5872 
+L 27.36 185.5872 
+Q 21.9456 185.5872 21.9456 190.7712 
+L 21.9456 190.2528 
+Q 21.9456 195.4368 27.36 195.4368 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #f2a100; opacity: 0.9"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 93.6864 195.4368 
+L 146.4768 195.4368 
+Q 151.8912 195.4368 151.8912 190.2528 
+L 151.8912 190.7712 
+Q 151.8912 185.5872 146.4768 185.5872 
+L 93.6864 185.5872 
+Q 88.272 185.5872 88.272 190.7712 
+L 88.272 190.2528 
+Q 88.272 195.4368 93.6864 195.4368 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #8a949e; opacity: 0.9"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 26.0064 205.8048 
+C 26.652562 205.8048 27.272346 205.559001 27.729252 205.121539 
+C 28.186157 204.684076 28.44288 204.090666 28.44288 203.472 
+C 28.44288 202.853334 28.186157 202.259924 27.729252 201.822461 
+C 27.272346 201.384999 26.652562 201.1392 26.0064 201.1392 
+C 25.360238 201.1392 24.740454 201.384999 24.283548 201.822461 
+C 23.826643 202.259924 23.56992 202.853334 23.56992 203.472 
+C 23.56992 204.090666 23.826643 204.684076 24.283548 205.121539 
+C 24.740454 205.559001 25.360238 205.8048 26.0064 205.8048 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #2f9e44"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 107.2224 205.8048 
+C 107.868562 205.8048 108.488346 205.559001 108.945252 205.121539 
+C 109.402157 204.684076 109.65888 204.090666 109.65888 203.472 
+C 109.65888 202.853334 109.402157 202.259924 108.945252 201.822461 
+C 108.488346 201.384999 107.868562 201.1392 107.2224 201.1392 
+C 106.576238 201.1392 105.956454 201.384999 105.499548 201.822461 
+C 105.042643 202.259924 104.78592 202.853334 104.78592 203.472 
+C 104.78592 204.090666 105.042643 204.684076 105.499548 205.121539 
+C 105.956454 205.559001 106.576238 205.8048 107.2224 205.8048 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #d6336c"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 26.0064 214.0992 
+C 26.652562 214.0992 27.272346 213.853401 27.729252 213.415939 
+C 28.186157 212.978476 28.44288 212.385066 28.44288 211.7664 
+C 28.44288 211.147734 28.186157 210.554324 27.729252 210.116861 
+C 27.272346 209.679399 26.652562 209.4336 26.0064 209.4336 
+C 25.360238 209.4336 24.740454 209.679399 24.283548 210.116861 
+C 23.826643 210.554324 23.56992 211.147734 23.56992 211.7664 
+C 23.56992 212.385066 23.826643 212.978476 24.283548 213.415939 
+C 24.740454 213.853401 25.360238 214.0992 26.0064 214.0992 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #f2a100"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 107.2224 214.0992 
+C 107.868562 214.0992 108.488346 213.853401 108.945252 213.415939 
+C 109.402157 212.978476 109.65888 212.385066 109.65888 211.7664 
+C 109.65888 211.147734 109.402157 210.554324 108.945252 210.116861 
+C 108.488346 209.679399 107.868562 209.4336 107.2224 209.4336 
+C 106.576238 209.4336 105.956454 209.679399 105.499548 210.116861 
+C 105.042643 210.554324 104.78592 211.147734 104.78592 211.7664 
+C 104.78592 212.385066 105.042643 212.978476 105.499548 213.415939 
+C 105.956454 213.853401 106.576238 214.0992 107.2224 214.0992 
+z
+" clip-path="url(#p133f4b4343)" style="fill: #8a949e"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a949e" x="21.9456" y="69.984" transform="rotate(-0 21.9456 69.984)">PARTICIÓN POR IMAGEN FUENTE</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="30.0672" y="99.869202" transform="rotate(-0 30.0672 99.869202)">train: 6 428 reclamos de 568 fotos fuente</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="30.0672" y="106.867602" transform="rotate(-0 30.0672 106.867602)">validación: 1 232 reclamos de 108 fotos fuente</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="30.0672" y="113.866002" transform="rotate(-0 30.0672 113.866002)">test final: 4 461 reclamos de 349 fotos fuente</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 4.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(21.9456 121.953034)">train y validación vienen de un benchmark propio (CC0), sin fotos fuente repetidas entre</text>
+    <text style="font-size: 4.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(21.9456 129.170631)">particiones. El test final usa fotos de CarDD (Wang et al., 2023) con relatos de plantillas</text>
+    <text style="font-size: 4.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(21.9456 136.292635)">nuevas y está sellado con hash.</text>
+   </g>
+   <g id="text_6">
+    <text style="font-weight: 700; font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a949e" x="21.9456" y="146.1888" transform="rotate(-0 21.9456 146.1888)">11 CONDICIONES POR FOTO FUENTE</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="53.7552" y="157.266094" transform="rotate(-0 53.7552 157.266094)">original</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="120.0816" y="157.266094" transform="rotate(-0 120.0816 157.266094)">relato contradice</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="186.408" y="157.266094" transform="rotate(-0 186.408 157.266094)">foto de otro vehículo</text>
+   </g>
+   <g id="text_10">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="53.7552" y="168.930094" transform="rotate(-0 53.7552 168.930094)">copiar y pegar</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="120.0816" y="168.930094" transform="rotate(-0 120.0816 168.930094)">inpainting</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="186.408" y="168.930094" transform="rotate(-0 186.408 168.930094)">edición combinada</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="53.7552" y="180.594094" transform="rotate(-0 53.7552 180.594094)">sin relato</text>
+   </g>
+   <g id="text_14">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="120.0816" y="180.594094" transform="rotate(-0 120.0816 180.594094)">sin foto</text>
+   </g>
+   <g id="text_15">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="186.408" y="180.594094" transform="rotate(-0 186.408 180.594094)">control benigno</text>
+   </g>
+   <g id="text_16">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="53.7552" y="192.258094" transform="rotate(-0 53.7552 192.258094)">foto borrosa</text>
+   </g>
+   <g id="text_17">
+    <text style="font-weight: 700; font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="120.0816" y="192.258094" transform="rotate(-0 120.0816 192.258094)">edición nunca vista</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5560" x="30.60864" y="205.218094" transform="rotate(-0 30.60864 205.218094)">Respaldado</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5560" x="111.82464" y="205.218094" transform="rotate(-0 111.82464 205.218094)">Sospechoso</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5560" x="30.60864" y="213.512494" transform="rotate(-0 30.60864 213.512494)">Evidencia insuficiente</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #4a5560" x="111.82464" y="213.512494" transform="rotate(-0 111.82464 213.512494)">sin etiqueta (solo para U)</text>
+   </g>
+   <g id="text_22">
+    <text style="font-weight: 700; font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a949e" x="241.2288" y="69.984" transform="rotate(-0 241.2288 69.984)">SISTEMAS COMPARADOS</text>
+   </g>
+   <g id="text_23">
+    <text style="font-weight: 700; font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="241.2288" y="82.944" transform="rotate(-0 241.2288 82.944)">UAFEG</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="308.9088" y="82.944" transform="rotate(-0 308.9088 82.944)">UAFEG sin gate</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="376.5888" y="82.944" transform="rotate(-0 376.5888 82.944)">late fusion</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="241.2288" y="93.8304" transform="rotate(-0 241.2288 93.8304)">late fusion corregida</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="308.9088" y="93.8304" transform="rotate(-0 308.9088 93.8304)">DeepSets</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="376.5888" y="93.8304" transform="rotate(-0 376.5888 93.8304)">solo texto</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="241.2288" y="104.7168" transform="rotate(-0 241.2288 104.7168)">solo imagen</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="308.9088" y="104.7168" transform="rotate(-0 308.9088 104.7168)">solo forense</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="376.5888" y="104.7168" transform="rotate(-0 376.5888 104.7168)">reglas fijas</text>
+   </g>
+   <g id="text_32">
+    <text style="font-weight: 700; font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a949e" x="241.2288" y="121.824" transform="rotate(-0 241.2288 121.824)">MÉTRICAS E HIPÓTESIS</text>
+   </g>
+   <g id="text_33">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="241.2288" y="134.784" transform="rotate(-0 241.2288 134.784)">H1</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="257.472" y="134.784" transform="rotate(-0 257.472 134.784)">PR-AUC de Sospechoso frente a late fusion</text>
+   </g>
+   <g id="text_35">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="241.2288" y="145.6704" transform="rotate(-0 241.2288 145.6704)">H2</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="257.472" y="145.6704" transform="rotate(-0 257.472 145.6704)">falsas acusaciones en legítimos</text>
+   </g>
+   <g id="text_37">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="241.2288" y="156.5568" transform="rotate(-0 241.2288 156.5568)">H3</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="257.472" y="156.5568" transform="rotate(-0 257.472 156.5568)">AUROC de U para la edición nunca vista</text>
+   </g>
+   <g id="text_39">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="241.2288" y="167.4432" transform="rotate(-0 241.2288 167.4432)">H4</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="257.472" y="167.4432" transform="rotate(-0 257.472 167.4432)">riesgo ≤ 0.10 con cobertura ≥ 0.80</text>
+   </g>
+   <g id="text_41">
+    <text style="font-weight: 700; font-size: 5.8px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #e8590c" x="241.2288" y="178.3296" transform="rotate(-0 241.2288 178.3296)">H5</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 5.6px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="257.472" y="178.3296" transform="rotate(-0 257.472 178.3296)">forense combinado frente a TruFor en inpainting</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(241.2288 192.238195)">Holm sobre H1 a H5 (α = 0.05); IC 95 % por bootstrap</text>
+    <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(241.2288 198.288)">agrupado por foto fuente (1 000 réplicas).</text>
+   </g>
+   <g id="text_44">
+    <text style="font-style: italic; font-size: 6.8px; font-family: 'Source Serif 4'; text-anchor: start; fill: #1f2328" x="21.9456" y="233.0714" transform="rotate(-0 21.9456 233.0714)">Todo se ajustó en validación; el test final se abrió una vez y cada lectura queda registrada.</text>
+   </g>
+  </g>
+  <g id="text_45">
+   <text style="font-weight: 600; font-size: 6.2px; font-family: 'Inter'; text-anchor: start; fill: #e8590c" x="20.736" y="21.695371" transform="rotate(-0 20.736 21.695371)">DISEÑO EXPERIMENTAL</text>
+  </g>
+  <g id="text_46">
+   <text style="font-weight: 600; font-size: 15px; font-family: 'Source Serif 4'; text-anchor: start; fill: #1f2328" x="20.736" y="42.8415" transform="rotate(-0 20.736 42.8415)">Un test externo sellado y abierto una sola vez</text>
+  </g>
+  <g id="text_47">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a949e" x="20.736" y="252.019602" transform="rotate(-0 20.736 252.019602)">04 · Diseño experimental</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p133f4b4343">
+   <rect x="13.824" y="57.024" width="433.152" height="181.44"/>
+  </clipPath>
+ </defs>
+</svg>

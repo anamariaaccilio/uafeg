@@ -1,15 +1,20 @@
-# Ejecutores de experimentos
+# Experimentos
 
-[Instalación y ejemplo completo](../README.md) · [Preparación de datos reales](../docs/TRAINING.md)
+Se ejecutan como módulos desde la raíz de `uafeg` (`.venv/bin/python -m experiments.<módulo>`) o con los objetivos del `Makefile`.
 
-| Archivo | Función |
+| Módulo | Función |
 |---|---|
-| `train.py` | CLI B6/P1/P2; guarda checkpoint y registro. Solo carga `--data smoke`. |
-| `evaluate.py` | Carga checkpoint y calcula métricas sobre datos sintéticos; carga real pendiente. |
-| `common.py` | Configuraciones, registro de modelos y manifiesto de corrida. |
-| `smoke_data.py` | Paquetes sintéticos para comprobar ejecución. |
-| `ablations.py` | Modificaciones controladas; A4/A5 no implementadas fallan explícitamente. |
-
-Ejecutar como módulos desde la raíz de `uafeg`, con `.venv/bin/python -m experiments.train` o `experiments.evaluate`. No lanzar los archivos directamente. Consultar `--help` para argumentos. `artifacts/checkpoints/` y `artifacts/runs/` son salidas locales fuera de Git.
-
-La CLI de evaluación actual no reconstruye automáticamente una ablación desde metadatos del checkpoint. Para una corrida con ablación se necesita garantizar una configuración de evaluación equivalente antes de interpretar sus cifras.
+| `datos` | Carga los EvidencePackets, construye y codifica los grafos y mantiene sellado el test final (cada lectura se registra). |
+| `entrenamiento` | Entrena UAFEG, UAFEG sin gate, DeepSets y los modelos de una sola fuente con varias semillas. |
+| `congelar` | Congela la configuración de UAFEG en `configs/uafeg_congelado.yaml` (solo validación). |
+| `metricas` | Calibración, incertidumbre, abstención Learn then Test, métricas, costo y bootstrap agrupado. |
+| `evaluacion` | Evaluación confirmatoria de H1 a H5 en el test final y late fusion. |
+| `resultados_completos` | Todos los sistemas en el test final con ensemble de 3 semillas, fidelidad y forenses por edición. |
+| `diagnostico_late_fusion` | Diagnóstico de las entradas de late fusion y corrección por recorte al rango de train. |
+| `oraculo` | Percepción perfecta: techo de UAFEG y de late fusion. |
+| `figuras_datos` | Datos por caso para las figuras y animaciones (fiabilidad, gate, casos reales). |
+| `especialistas` | Resumen versionado de los especialistas. |
+| `latencia` | Tiempo y memoria por reclamo de la CLI. |
+| `tablas_latex`, `informe`, `reproducir` | Tablas, `RESULTADOS_FINALES.md`, model card y diagnóstico (`make reproduce`). |
+| `paquete_revision`, `analizar_revision` | Paquete de 60 casos y análisis de la revisión humana. |
+| `presentacion/` | Diapositivas, diagramas, tablas y animaciones de `presentacion/final/` (`make figuras`). |

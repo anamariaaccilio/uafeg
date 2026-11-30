@@ -1,0 +1,10 @@
+\begin{table}[t]\centering\small
+\caption{Hipótesis en el test final (Holm, $\alpha = 0.05$).}\label{tab:hipotesis}
+\begin{tabular}{llcccc}\toprule
+ & Contraste & Diferencia & IC 95 % & p de Holm & Veredicto \\\midrule
+H1 & PR-AUC de Sospechoso, UAFEG menos late fusion & +0.2046 & [+0.1920, +0.2152] & < 0.001 & se cumple \\
+H2 & falsas acusaciones, late fusion menos UAFEG & +0.2466 & [+0.1899, +0.2973] & < 0.001 & se cumple \\
+H3 & AUROC de U para la edición nunca vista, UAFEG menos late fusion & −0.0004 & [−0.0206, +0.0224] & 0.968 & no se cumple \\
+H4 & riesgo ≤ 0.10 con cobertura ≥ 0.80 (Learn then Test) & riesgo 0.070; cobertura 0.587 & [0.059, 0.081]; [0.575, 0.599] & 1.000 & no se cumple \\
+H5 & AUROC de inpainting, forense combinado menos TruFor & +0.0165 & [+0.0093, +0.0248] & < 0.001 & se cumple \\
+\bottomrule\end{tabular}\end{table}

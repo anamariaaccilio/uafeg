@@ -10,7 +10,7 @@ Abstención (D5, H4): Learn then Test (Angelopoulos et al., 2021), de la familia
 Se acepta un caso si su incertidumbre U = H(p) es <= τ. Para cada τ de una rejilla, de más estricto a menos
 estricto, se contrasta H0: riesgo_aceptados(τ) > α con la cola binomial exacta y se avanza en secuencia fija
 mientras p <= δ. El τ elegido controla P(riesgo en lo aceptado > α) <= δ bajo intercambiabilidad. Se compara con el
-umbral τU de la v1 (cobertura objetivo 0.80 en validación).
+umbral τU que deja el 80 % de validación.
 """
 from __future__ import annotations
 

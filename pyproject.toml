@@ -18,3 +18,16 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.ruff]
+line-length = 150
+extend-exclude = ["review/paquete"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.ruff.lint.per-file-ignores]
+# textos largos del informe, de las figuras y del reporte HTML
+"experiments/informe.py" = ["E501"]
+"experiments/presentacion/*.py" = ["E501"]
+"src/uafeg/cli.py" = ["E501"]

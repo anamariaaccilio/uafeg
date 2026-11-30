@@ -1,0 +1,4478 @@
+{
+ "tipo": "Resultados completos en el test final; los veredictos de H1 a H5 son los de la evaluación confirmatoria",
+ "recall_objetivo_val": 0.6111111111111112,
+ "sistemas": {
+  "UAFEG_v2": {
+   "nombre": "UAFEG",
+   "calibracion": "dirichlet",
+   "tau_ltt": 0.5946565230687434,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.8688701312909851,
+     "macro_f1": 0.6563363365054743,
+     "brier": 0.2724175153737798,
+     "nll": 0.4123269308885278,
+     "ece": 0.04404621867734428,
+     "aurc": 0.07032932248182701,
+     "falsas_acusaciones": 0.22807017543859645,
+     "cobertura_ltt": 0.6078145265888457
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.0019422813844570625,
+     "macro_f1": 0.0015887245626344639,
+     "brier": 0.0012114098739397176,
+     "nll": 0.008697070034712241,
+     "ece": 0.0069655052428471845,
+     "aurc": 0.0006867836530551016,
+     "falsas_acusaciones": 0.018628043619395435,
+     "cobertura_ltt": 0.009916958817711928
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.8729753862802888,
+     "macro_f1": 0.654450567744253,
+     "brier": 0.2664026215325187,
+     "nll": 0.39381156411845725,
+     "ece": 0.036911512197968975,
+     "aurc": 0.06759058496510381
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.5931232091690545,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9455587392550143,
+      "pr_auc_vs_legitimos": 0.9485120040422791,
+      "delta_M_vs_C0": 0.35243553008595985
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.41260744985673353,
+      "pr_auc_vs_legitimos": 0.25966427203060527,
+      "delta_M_vs_C0": -0.18051575931232094
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.7662721893491125,
+      "pr_auc_vs_legitimos": 0.6790997012471552,
+      "delta_M_vs_C0": 0.17314898018005798
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.5395894428152492,
+      "pr_auc_vs_legitimos": 0.34695041599070303,
+      "delta_M_vs_C0": -0.053533766353805246
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9792899408284024,
+      "pr_auc_vs_legitimos": 0.972622882883273,
+      "delta_M_vs_C0": 0.3861667316593479
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.4068767908309455
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.4068767908309455
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.7321772639691715,
+      "delta_M_vs_C0": 0.139054054800117
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.9967948717948718,
+      "delta_M_vs_C0": 0.40367166262581733
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.21773612112472962,
+    "recall_sus_umbral_igual_recall": 0.689795918367347,
+    "costo_esperado": 0.7008754863813229,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.3329280155642023
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.5299124513618677
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.9238813229571985
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.3973735408560311
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.5943579766536965
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.9883268482490273
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5262645914396887
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.7232490272373541
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1172178988326849
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.4394455252918288
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.6364299610894941
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0303988326848248
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5038910505836576
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.7008754863813229
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0948443579766538
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.6327821011673151
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8297665369649806
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.2237354085603114
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.6169747081712063
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8139591439688716
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.2079280155642023
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.681420233463035
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8784046692607004
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.272373540856031
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.8103112840466926
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.007295719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.4012645914396886
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": 0.5946565230687434,
+     "cobertura": 0.6060311284046692,
+     "riesgo_aceptados": 0.08025682182985554
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.6493347350549363,
+     "cobertura": 0.7665369649805448,
+     "riesgo_aceptados": 0.1351522842639594
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.0016220600162206002
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.0020847810979847115
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.0024330900243309003
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.015675675675675675
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.047665369649805445
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.07032286598850067
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.0790433725172274
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.0875748502994012
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.1063238359972203
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.1261348897535668
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.15262997871693523
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.16738197424892703
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.1827027027027027
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.1984126984126984
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.21595330739299612
+     }
+    ],
+    "auroc_U_C10": 0.5763576867760025
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.8729753862802888,
+     "ic95": [
+      0.8650852315873542,
+      0.8810896079734895
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.654450567744253,
+     "ic95": [
+      0.6408511360367788,
+      0.6689190929194054
+     ]
+    },
+    "brier": {
+     "valor": 0.2664026215325187,
+     "ic95": [
+      0.25668440907072776,
+      0.2755813549585301
+     ]
+    },
+    "nll": {
+     "valor": 0.39381156411845725,
+     "ic95": [
+      0.3755943179675483,
+      0.41317913820413166
+     ]
+    },
+    "ece": {
+     "valor": 0.036911512197968975,
+     "ic95": [
+      0.02713433856289048,
+      0.04741444018843102
+     ]
+    },
+    "aurc": {
+     "valor": 0.06759058496510381,
+     "ic95": [
+      0.062154631576830634,
+      0.07266045163932154
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.21773612112472962,
+     "ic95": [
+      0.18803247797001632,
+      0.24730078361116573
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.6060311284046692,
+     "ic95": [
+      0.5927793060656841,
+      0.6199058257144744
+     ]
+    }
+   }
+  },
+  "UAFEG_sin_gate": {
+   "nombre": "UAFEG sin gate",
+   "calibracion": "dirichlet",
+   "tau_ltt": 0.5966192778991725,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.8715843957602107,
+     "macro_f1": 0.6530719867995188,
+     "brier": 0.26693181178446773,
+     "nll": 0.40121456716374765,
+     "ece": 0.03928891333337999,
+     "aurc": 0.06766940716217867,
+     "falsas_acusaciones": 0.22134102379235757,
+     "cobertura_ltt": 0.5883592736705577
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.003541682426196832,
+     "macro_f1": 0.004270050249168857,
+     "brier": 0.0026961974013478213,
+     "nll": 0.01144257261908907,
+     "ece": 0.003444118207808436,
+     "aurc": 0.001369901586539944,
+     "falsas_acusaciones": 0.007919854387543418,
+     "cobertura_ltt": 0.02114718027999098
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.8714928781367419,
+     "macro_f1": 0.6502487635717865,
+     "brier": 0.267048871766795,
+     "nll": 0.39867642683779675,
+     "ece": 0.04304843612507197,
+     "aurc": 0.06768127920848356
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.6246418338108882,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9455587392550143,
+      "pr_auc_vs_legitimos": 0.9522166693250913,
+      "delta_M_vs_C0": 0.3209169054441261
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.40974212034383956,
+      "pr_auc_vs_legitimos": 0.25639428166484046,
+      "delta_M_vs_C0": -0.21489971346704867
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.7189349112426036,
+      "pr_auc_vs_legitimos": 0.6782716424995345,
+      "delta_M_vs_C0": 0.09429307743171533
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.49853372434017595,
+      "pr_auc_vs_legitimos": 0.34991999978544885,
+      "delta_M_vs_C0": -0.12610810947071227
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9733727810650887,
+      "pr_auc_vs_legitimos": 0.9732802215468059,
+      "delta_M_vs_C0": 0.3487309472542005
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.3753581661891118
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.3753581661891118
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.7485549132947977,
+      "delta_M_vs_C0": 0.1239130794839095
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.9967948717948718,
+      "delta_M_vs_C0": 0.3721530379839836
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.2198990627253064,
+    "recall_sus_umbral_igual_recall": 0.6775510204081633,
+    "costo_esperado": 0.6875,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.32952334630350194
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.5362354085603113
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.9496595330739299
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.3939688715953307
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.60068093385214
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0141050583657587
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5228599221789884
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.7295719844357976
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1429961089494163
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.4163424124513619
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.6230544747081712
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.03647859922179
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.4807879377431907
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.6875
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1009241245136188
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.6096789883268483
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8163910505836576
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.2298151750972763
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5610408560311284
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.7677529182879378
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1811770428015564
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.6254863813229572
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8321984435797666
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.2456225680933852
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.7543774319066148
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.9610894941634242
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.3745136186770428
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": 0.5966192778991725,
+     "cobertura": 0.5865758754863813,
+     "riesgo_aceptados": 0.07172470978441128
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.6486912499777593,
+     "cobertura": 0.7619163424124513,
+     "riesgo_aceptados": 0.13724864347270987
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.0029182879377431907
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.0032441200324412004
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.002779708130646282
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.004257907542579075
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.014594594594594595
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.04717898832684825
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.06324635117204777
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.07458451560599919
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.08495508982035928
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.10701876302988186
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.130674448767834
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.15171784737002128
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.1688125894134478
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.18513513513513513
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.20378904249871993
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.2171692607003891
+     }
+    ],
+    "auroc_U_C10": 0.5773966474529785
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.8714928781367419,
+     "ic95": [
+      0.8638156611156619,
+      0.8794238425761667
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.6502487635717865,
+     "ic95": [
+      0.6367130157105315,
+      0.6640715945612029
+     ]
+    },
+    "brier": {
+     "valor": 0.267048871766795,
+     "ic95": [
+      0.2578996043567354,
+      0.2761104265048001
+     ]
+    },
+    "nll": {
+     "valor": 0.39867642683779675,
+     "ic95": [
+      0.3805099825645491,
+      0.41815512359636237
+     ]
+    },
+    "ece": {
+     "valor": 0.04304843612507197,
+     "ic95": [
+      0.03269140233094149,
+      0.05305939440128777
+     ]
+    },
+    "aurc": {
+     "valor": 0.06768127920848356,
+     "ic95": [
+      0.06251961100963431,
+      0.07281651685227504
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.2198990627253064,
+     "ic95": [
+      0.19005455425634915,
+      0.2505415162454874
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.5865758754863813,
+     "ic95": [
+      0.574090437598439,
+      0.5997132086609647
+     ]
+    }
+   }
+  },
+  "DS_v2": {
+   "nombre": "DeepSets",
+   "calibracion": "temperature",
+   "tau_ltt": 0.6275041221206513,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.8343726244356374,
+     "macro_f1": 0.7019229855929421,
+     "brier": 0.2897716215717587,
+     "nll": 0.4270992176619442,
+     "ece": 0.048473738622342444,
+     "aurc": 0.0816436075511889,
+     "falsas_acusaciones": 0.083633741888969,
+     "cobertura_ltt": 0.7670233463035019
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.001358390905312697,
+     "macro_f1": 0.00421401675730523,
+     "brier": 0.0024248942692209757,
+     "nll": 0.0015913198996876637,
+     "ece": 0.0034354114549992897,
+     "aurc": 0.0005388506210054349,
+     "falsas_acusaciones": 0.019806198296598427,
+     "cobertura_ltt": 0.01884479189517004
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.8348633755274593,
+     "macro_f1": 0.7005926701360794,
+     "brier": 0.28869478897588685,
+     "nll": 0.4215960101057299,
+     "ece": 0.049139005086494304,
+     "aurc": 0.08086299247590373
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.9799426934097422,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9369627507163324,
+      "pr_auc_vs_legitimos": 0.9563271201861251,
+      "delta_M_vs_C0": -0.04297994269340977
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.017191977077363897,
+      "pr_auc_vs_legitimos": 0.18400258417685147,
+      "delta_M_vs_C0": -0.9627507163323783
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.5059171597633136,
+      "pr_auc_vs_legitimos": 0.6564156379766731,
+      "delta_M_vs_C0": -0.4740255336464285
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.10557184750733138,
+      "pr_auc_vs_legitimos": 0.23811768032810177,
+      "delta_M_vs_C0": -0.8743708459024108
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9526627218934911,
+      "pr_auc_vs_legitimos": 0.9725615480264759,
+      "delta_M_vs_C0": -0.027279971516251056
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.02005730659025784
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.02005730659025784
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.9441233140655106,
+      "delta_M_vs_C0": -0.03581937934423152
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.02005730659025784
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.0821917808219178,
+    "recall_sus_umbral_igual_recall": 0.5288629737609329,
+    "costo_esperado": 1.4615758754863812,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.7284776264591439
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8421692607003891
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0695525291828794
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.334022373540856
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.4477140077821011
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6750972762645915
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 2.5451118677042803
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.6588035019455254
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.8861867704280155
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.7423394941634242
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8560311284046692
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0834143968871595
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.3478842412451362
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.4615758754863812
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6889591439688716
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 2.55897373540856
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.6726653696498053
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.900048638132296
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.765442607003891
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8791342412451362
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1065175097276265
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.370987354085603
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.4846789883268483
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.7120622568093384
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 2.5820768482490273
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.6957684824902723
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.9231517509727625
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": 0.6275041221206513,
+     "cobertura": 0.7726167315175098,
+     "riesgo_aceptados": 0.16273213723638652
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.6558659616510603,
+     "cobertura": 0.8633268482490273,
+     "riesgo_aceptados": 0.18929577464788733
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.0024330900243309003
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.02702702702702703
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.06420233463035019
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.09022556390977443
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.11430887717875962
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.13622754491017963
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.14975677553856845
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.15953307392996108
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.17148069321982365
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.186552217453505
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.19972972972972974
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.20916538658474143
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.2232490272373541
+     }
+    ],
+    "auroc_U_C10": 0.641137686330037
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.8348633755274593,
+     "ic95": [
+      0.8262715228824002,
+      0.8430895546542253
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.7005926701360794,
+     "ic95": [
+      0.6883171130932743,
+      0.712236811194346
+     ]
+    },
+    "brier": {
+     "valor": 0.28869478897588685,
+     "ic95": [
+      0.2817971261937786,
+      0.2969229252208569
+     ]
+    },
+    "nll": {
+     "valor": 0.4215960101057299,
+     "ic95": [
+      0.40993047745132505,
+      0.43653472104772234
+     ]
+    },
+    "ece": {
+     "valor": 0.049139005086494304,
+     "ic95": [
+      0.04325826852575895,
+      0.057556331735786864
+     ]
+    },
+    "aurc": {
+     "valor": 0.08086299247590373,
+     "ic95": [
+      0.07687476895301842,
+      0.08514819438226129
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.0821917808219178,
+     "ic95": [
+      0.06498077734539828,
+      0.10151920842722473
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.7726167315175098,
+     "ic95": [
+      0.7563312589383062,
+      0.7896280951631541
+     ]
+    }
+   }
+  },
+  "B1": {
+   "nombre": "solo relato",
+   "calibracion": "vector",
+   "tau_ltt": 1.0082854871762168,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.5141794113641022,
+     "macro_f1": 0.5017125046981058,
+     "brier": 0.6164780437044785,
+     "nll": 4.054392827007903,
+     "ece": 0.14351418941896368,
+     "aurc": 0.4228813812500283,
+     "falsas_acusaciones": 0.48690218697428495,
+     "cobertura_ltt": 0.42971789883268485
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.000855887106627898,
+     "macro_f1": 0.004308136913077391,
+     "brier": 9.183966191977679e-05,
+     "nll": 0.00021014136224851407,
+     "ece": 0.002005690838812189,
+     "aurc": 0.0037952497766548087,
+     "falsas_acusaciones": 0.14956286988344156,
+     "cobertura_ltt": 0.0
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.5134693839173432,
+     "macro_f1": 0.50471021118466,
+     "brier": 0.6165602825709803,
+     "nll": 4.054614883826049,
+     "ece": 0.14429542772967432,
+     "aurc": 0.42436757831473454
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.7478510028653295,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9369627507163324,
+      "pr_auc_vs_legitimos": 0.3183935098227102,
+      "delta_M_vs_C0": 0.18911174785100293
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.2521489971346705,
+      "pr_auc_vs_legitimos": 0.2009581853078512,
+      "delta_M_vs_C0": -0.495702005730659
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.257396449704142,
+      "pr_auc_vs_legitimos": 0.19752323016374868,
+      "delta_M_vs_C0": -0.49045455316118747
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.25513196480938416,
+      "pr_auc_vs_legitimos": 0.19821001017119977,
+      "delta_M_vs_C0": -0.4927190380559453
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9349112426035503,
+      "pr_auc_vs_legitimos": 0.3121399740719472,
+      "delta_M_vs_C0": 0.18706023973822083
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.25214899713467054
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 0.0,
+      "delta_M_vs_C0": -0.7478510028653295
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.7475915221579962,
+      "delta_M_vs_C0": -0.00025948070733328166
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.0,
+      "delta_M_vs_C0": -0.7478510028653295
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.5118961788031723,
+    "recall_sus_umbral_igual_recall": 0.685131195335277,
+    "costo_esperado": 1.0751459143968871,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5346546692607004
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.819795719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.390077821011673
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5346546692607004
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.819795719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.390077821011673
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5346546692607004
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.819795719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.390077821011673
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.7900048638132295
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0751459143968871
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6454280155642023
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.7900048638132295
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0751459143968871
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6454280155642023
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.7900048638132295
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0751459143968871
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6454280155642023
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.2155885214007782
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.5007295719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.071011673151751
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.2155885214007782
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.5007295719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.071011673151751
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.2155885214007782
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.5007295719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.071011673151751
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": 1.0082854871762168,
+     "cobertura": 0.42971789883268485,
+     "riesgo_aceptados": 0.2903225806451613
+    },
+    "abstencion_cobertura80": {
+     "tau": 1.0289292606714535,
+     "cobertura": 0.7910992217898832,
+     "riesgo_aceptados": 0.40885336612357825
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.5523114355231143
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.5503246753246753
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.5498783454987834
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.4990272373540856
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.41605839416058393
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.35649756775538566
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.31204379562043794
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.3021621621621622
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.32733463035019456
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.3471915081822203
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.363599513579246
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.3783682634730539
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.39020152883947185
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.40077821011673154
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.41045910611128
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.4183118741058655
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.4251351351351351
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.43189964157706096
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.44285019455252916
+     }
+    ],
+    "auroc_U_C10": 0.5598325677589109
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.5134693839173432,
+     "ic95": [
+      0.5026740574022758,
+      0.5261929814656567
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.50471021118466,
+     "ic95": [
+      0.4940869655450647,
+      0.5143340327225393
+     ]
+    },
+    "brier": {
+     "valor": 0.6165602825709803,
+     "ic95": [
+      0.5951420133589604,
+      0.6393077940870726
+     ]
+    },
+    "nll": {
+     "valor": 4.054614883826049,
+     "ic95": [
+      3.5033950687471895,
+      4.64912563861329
+     ]
+    },
+    "ece": {
+     "valor": 0.14429542772967432,
+     "ic95": [
+      0.12432482243646238,
+      0.16525410229371534
+     ]
+    },
+    "aurc": {
+     "valor": 0.42436757831473454,
+     "ic95": [
+      0.4034192438610597,
+      0.43825839700246744
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.5118961788031723,
+     "ic95": [
+      0.4624138146130494,
+      0.5643118933657288
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.42971789883268485,
+     "ic95": [
+      0.39625166034100945,
+      0.4647887323943662
+     ]
+    }
+   }
+  },
+  "B2": {
+   "nombre": "solo imagen",
+   "calibracion": "temperature",
+   "tau_ltt": null,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.5142312864207388,
+     "macro_f1": 0.5083505911552942,
+     "brier": 0.5349989874724178,
+     "nll": 1.0224511050362388,
+     "ece": 0.08064617465743609,
+     "aurc": 0.2994834865908945,
+     "falsas_acusaciones": 0.32684450853160296,
+     "cobertura_ltt": 0.0
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.004994071692510172,
+     "macro_f1": 0.013077866999916522,
+     "brier": 0.00355496628796245,
+     "nll": 0.07184151420923067,
+     "ece": 0.004833665400450629,
+     "aurc": 0.009319582000527791,
+     "falsas_acusaciones": 0.014908014822658806,
+     "cobertura_ltt": 0.0
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.5150068354669199,
+     "macro_f1": 0.5128066059020134,
+     "brier": 0.5305369468475386,
+     "nll": 0.9669701359073583,
+     "ece": 0.07465565794763837,
+     "aurc": 0.2908400316848078
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.3839541547277937,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.6131805157593123,
+      "pr_auc_vs_legitimos": 0.21032125053184372,
+      "delta_M_vs_C0": 0.2292263610315186
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.5472779369627507,
+      "pr_auc_vs_legitimos": 0.1923383675554855,
+      "delta_M_vs_C0": 0.16332378223495703
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.7100591715976331,
+      "pr_auc_vs_legitimos": 0.23858959693715986,
+      "delta_M_vs_C0": 0.3261050168698394
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.5073313782991202,
+      "pr_auc_vs_legitimos": 0.19415537429799115,
+      "delta_M_vs_C0": 0.12337722357132652
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.7100591715976331,
+      "pr_auc_vs_legitimos": 0.23858959693715986,
+      "delta_M_vs_C0": 0.3261050168698394
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 0.0028653295128939827,
+      "delta_M_vs_C0": -0.38108882521489973
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.6160458452722063
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.4238921001926782,
+      "delta_M_vs_C0": 0.039937945464884494
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.9967948717948718,
+      "delta_M_vs_C0": 0.6128407170670781
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.3323720259552992,
+    "recall_sus_umbral_igual_recall": 0.3807580174927114,
+    "costo_esperado": 1.0,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": null,
+     "cobertura": 0.0,
+     "riesgo_aceptados": 0.0
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.9522661131779937,
+     "cobertura": 0.8601653696498055,
+     "riesgo_aceptados": 0.4297427198190557
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0024330900243309003
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.006493506493506494
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.10948905109489052
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.19747081712062256
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.24736415247364152
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.28561501042390547
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.3193430656934307
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.34378378378378377
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.3638132295719844
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.3772666961521451
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.3895419537900284
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.3997005988023952
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.406184850590688
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.4150453955901427
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.42231681362116147
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.42947067238912734
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.4362162162162162
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.4388120839733743
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.44236381322957197
+     }
+    ],
+    "auroc_U_C10": 0.5955418761776281
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.5150068354669199,
+     "ic95": [
+      0.505310517888684,
+      0.5285298865724515
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.5128066059020134,
+     "ic95": [
+      0.5000276203686704,
+      0.5247827476123831
+     ]
+    },
+    "brier": {
+     "valor": 0.5305369468475386,
+     "ic95": [
+      0.5210643866506119,
+      0.5412777731763471
+     ]
+    },
+    "nll": {
+     "valor": 0.9669701359073583,
+     "ic95": [
+      0.9266635120434853,
+      1.0162104217009094
+     ]
+    },
+    "ece": {
+     "valor": 0.07465565794763837,
+     "ic95": [
+      0.061973243977288095,
+      0.08815199742082779
+     ]
+    },
+    "aurc": {
+     "valor": 0.2908400316848078,
+     "ic95": [
+      0.28373141935275564,
+      0.29797938883291847
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.3323720259552992,
+     "ic95": [
+      0.29487895445320084,
+      0.3701325543615263
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "B3": {
+   "nombre": "solo forense",
+   "calibracion": "temperature",
+   "tau_ltt": null,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.741379708105974,
+     "macro_f1": 0.6280872990170442,
+     "brier": 0.4440247671306576,
+     "nll": 0.735441552504021,
+     "ece": 0.045909819185992705,
+     "aurc": 0.17265766088506918,
+     "falsas_acusaciones": 0.601297764960346,
+     "cobertura_ltt": 0.33998054474708167
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.007066998975450062,
+     "macro_f1": 0.008916710620384483,
+     "brier": 0.003670405691764559,
+     "nll": 0.006063278422458435,
+     "ece": 0.0055881365948432845,
+     "aurc": 0.003650022160023321,
+     "falsas_acusaciones": 0.020603734918868327,
+     "cobertura_ltt": 0.24071756450434034
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.742942506028789,
+     "macro_f1": 0.6302582891894807,
+     "brier": 0.4425286876048682,
+     "nll": 0.7329229195603253,
+     "ece": 0.04338854571167568,
+     "aurc": 0.17171527256252656
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.3467048710601719,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.6532951289398281,
+      "pr_auc_vs_legitimos": 0.24549421261321788,
+      "delta_M_vs_C0": 0.3065902578796562
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.673352435530086,
+      "pr_auc_vs_legitimos": 0.267928484408786,
+      "delta_M_vs_C0": 0.32664756446991405
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.9053254437869822,
+      "pr_auc_vs_legitimos": 0.7406542838490737,
+      "delta_M_vs_C0": 0.5586205727268103
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.7683284457478006,
+      "pr_auc_vs_legitimos": 0.41758362764835266,
+      "delta_M_vs_C0": 0.4216235746876287
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9053254437869822,
+      "pr_auc_vs_legitimos": 0.7406542838490737,
+      "delta_M_vs_C0": 0.5586205727268103
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 0.0,
+      "delta_M_vs_C0": -0.3467048710601719
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.6532951289398281
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.5327552986512524,
+      "delta_M_vs_C0": 0.18605042759108048
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.9935897435897436,
+      "delta_M_vs_C0": 0.6468848725295717
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.5847152126892574,
+    "recall_sus_umbral_igual_recall": 0.8285714285714286,
+    "costo_esperado": 1.0,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": null,
+     "cobertura": 0.0,
+     "riesgo_aceptados": 0.0
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.988202174133461,
+     "cobertura": 0.9280155642023347,
+     "riesgo_aceptados": 0.3338574423480084
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.0012165450121654502
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.010700389105058366
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.06082725060827251
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.10979847116052814
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.145985401459854
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.17405405405405405
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.1930933852140078
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.21804511278195488
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.23672476692338873
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.25449101796407186
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.2710215427380125
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.28761348897535666
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.3046518698692612
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.31673819742489273
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.32837837837837835
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.33947772657450076
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.35068093385214005
+     }
+    ],
+    "auroc_U_C10": 0.3982619881150146
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.742942506028789,
+     "ic95": [
+      0.7286989889662345,
+      0.7569536541859666
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.6302582891894807,
+     "ic95": [
+      0.6192219922409086,
+      0.6418482576942514
+     ]
+    },
+    "brier": {
+     "valor": 0.4425286876048682,
+     "ic95": [
+      0.43398119260133705,
+      0.45119217203162654
+     ]
+    },
+    "nll": {
+     "valor": 0.7329229195603253,
+     "ic95": [
+      0.7205384329570979,
+      0.7458035298477504
+     ]
+    },
+    "ece": {
+     "valor": 0.04338854571167568,
+     "ic95": [
+      0.03183601179949636,
+      0.056831901821475454
+     ]
+    },
+    "aurc": {
+     "valor": 0.17171527256252656,
+     "ic95": [
+      0.1633856537451026,
+      0.1799789704205096
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.5847152126892574,
+     "ic95": [
+      0.5443961024394315,
+      0.6214009417044098
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "LF_v2": {
+   "nombre": "late fusion",
+   "calibracion": "vector",
+   "tau_ltt": 0.6319042684379972,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.6495345321529599,
+     "macro_f1": 0.6683293923321854,
+     "brier": 0.41570001700315107,
+     "nll": 2.6794599883315446,
+     "ece": 0.14388828829578018,
+     "aurc": 0.18784285344293197,
+     "falsas_acusaciones": 0.4513338139870224,
+     "cobertura_ltt": 0.8135538261997405
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.016872611834422242,
+     "macro_f1": 0.020436720459108576,
+     "brier": 0.014416185907624628,
+     "nll": 0.1906314346839111,
+     "ece": 0.010945150437191981,
+     "aurc": 0.012495614504331645,
+     "falsas_acusaciones": 0.01005933647510519,
+     "cobertura_ltt": 0.015673172224806315
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.6690231398866961,
+     "macro_f1": 0.6381656254768749,
+     "brier": 0.41690807426594007,
+     "nll": 2.6947004087250472,
+     "ece": 0.13118303838856282,
+     "aurc": 0.17877366932696828
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.44412607449856734,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9656160458452722,
+      "pr_auc_vs_legitimos": 0.3365291871764812,
+      "delta_M_vs_C0": 0.5214899713467048
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.5358166189111748,
+      "pr_auc_vs_legitimos": 0.24524579005020142,
+      "delta_M_vs_C0": 0.09169054441260749
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.8609467455621301,
+      "pr_auc_vs_legitimos": 0.41016061590997294,
+      "delta_M_vs_C0": 0.4168206710635628
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.5777126099706745,
+      "pr_auc_vs_legitimos": 0.26412405521137483,
+      "delta_M_vs_C0": 0.1335865354721072
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9822485207100592,
+      "pr_auc_vs_legitimos": 0.4519830740466917,
+      "delta_M_vs_C0": 0.5381224462114919
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 0.994269340974212,
+      "delta_M_vs_C0": 0.5501432664756447
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.5558739255014327
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.5751445086705202,
+      "delta_M_vs_C0": 0.1310184341719529
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.7564102564102564,
+      "delta_M_vs_C0": 0.31228418191168905
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.4563806777217015,
+    "recall_sus_umbral_igual_recall": 0.7836734693877551,
+    "costo_esperado": 1.2405155642023347,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5859678988326849
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.6930933852140078
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.9073443579766537
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.8109192607003891
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.918044747081712
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.132295719844358
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.2608219844357977
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.3679474708171206
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.5821984435797665
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.9084387159533074
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0155642023346303
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.2298151750972763
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.1333900778210118
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.2405155642023347
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.4547665369649805
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.5832928015564203
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6904182879377432
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.904669260700389
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.4458900778210118
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.5530155642023347
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.7672665369649805
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.670841439688716
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.7779669260700388
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.9922178988326849
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 2.1207441634241246
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.2278696498054473
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.4421206225680936
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": 0.6319042684379972,
+     "cobertura": 0.7857490272373541,
+     "riesgo_aceptados": 0.21881770349736923
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.6655779343465975,
+     "cobertura": 0.8472762645914397,
+     "riesgo_aceptados": 0.23105625717566017
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.02922077922077922
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.11435523114355231
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.14396887159533073
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.22465531224655313
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.2904794996525365
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.25547445255474455
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.23135135135135135
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.21254863813229571
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.19548872180451127
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.19416295095257396
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.1998502994011976
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.20639332870048646
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.2127107652399481
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.2198236546062633
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.2311874105865522
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.24297297297297296
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.25320020481310807
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.26361867704280156
+     }
+    ],
+    "auroc_U_C10": 0.5874712909591606
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.6690231398866961,
+     "ic95": [
+      0.6612551559541576,
+      0.6790284514532516
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.6381656254768749,
+     "ic95": [
+      0.6241568151274983,
+      0.6548706269603621
+     ]
+    },
+    "brier": {
+     "valor": 0.41690807426594007,
+     "ic95": [
+      0.3923086000491198,
+      0.44178757044087685
+     ]
+    },
+    "nll": {
+     "valor": 2.6947004087250472,
+     "ic95": [
+      2.3180541301326087,
+      3.0941671114862523
+     ]
+    },
+    "ece": {
+     "valor": 0.13118303838856282,
+     "ic95": [
+      0.11534366903005171,
+      0.1529194834979822
+     ]
+    },
+    "aurc": {
+     "valor": 0.17877366932696828,
+     "ic95": [
+      0.1651020823088782,
+      0.1916955323262654
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.4563806777217015,
+     "ic95": [
+      0.4123997515932012,
+      0.49533150789044217
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.7857490272373541,
+     "ic95": [
+      0.7670957866441627,
+      0.8055830342466563
+     ]
+    }
+   }
+  },
+  "LF_v2_corregida": {
+   "nombre": "late fusion (corrección de rango, posterior a la evaluación confirmatoria)",
+   "calibracion": "vector",
+   "tau_ltt": 0.6318991438208464,
+   "por_semilla": {
+    "n_semillas": 3,
+    "media": {
+     "pr_auc_suspicious": 0.8641783609385109,
+     "macro_f1": 0.7033017481737737,
+     "brier": 0.29993831902460594,
+     "nll": 0.5240508637401551,
+     "ece": 0.06897824090739366,
+     "aurc": 0.0788004134562266,
+     "falsas_acusaciones": 0.2477769766882961,
+     "cobertura_ltt": 0.7615110246433203
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.002277731432096593,
+     "macro_f1": 0.009170016782209273,
+     "brier": 0.0003170314307820499,
+     "nll": 0.04212535015435844,
+     "ece": 0.0053080343650095,
+     "aurc": 0.0012850525852088981,
+     "falsas_acusaciones": 0.012712358717075887,
+     "cobertura_ltt": 0.00774485791990676
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.8660293425710706,
+     "macro_f1": 0.6668263811186187,
+     "brier": 0.27806407456900345,
+     "nll": 0.4837678360446359,
+     "ece": 0.03540284564587979,
+     "aurc": 0.07280448661873987
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.6275071633237822,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9598853868194842,
+      "pr_auc_vs_legitimos": 0.9638657467162761,
+      "delta_M_vs_C0": 0.332378223495702
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.38968481375358166,
+      "pr_auc_vs_legitimos": 0.25642165270190354,
+      "delta_M_vs_C0": -0.23782234957020054
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.7751479289940828,
+      "pr_auc_vs_legitimos": 0.735042863435644,
+      "delta_M_vs_C0": 0.1476407656703006
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.36656891495601174,
+      "pr_auc_vs_legitimos": 0.2916039885493914,
+      "delta_M_vs_C0": -0.26093824836777046
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9792899408284024,
+      "pr_auc_vs_legitimos": 0.9802968223394397,
+      "delta_M_vs_C0": 0.35178277750462017
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 0.9914040114613181,
+      "delta_M_vs_C0": 0.36389684813753587
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.3724928366762178
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.7880539499036608,
+      "delta_M_vs_C0": 0.16054678657987864
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 0.9967948717948718,
+      "delta_M_vs_C0": 0.3692877084710896
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.250901225666907,
+    "recall_sus_umbral_igual_recall": 0.6932944606413994,
+    "costo_esperado": 1.031614785992218,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5058365758754864
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.6517509727626459
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.943579766536965
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.8171206225680934
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.9630350194552529
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.254863813229572
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.4396887159533074
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.5856031128404668
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.877431906614786
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5744163424124513
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.7203307392996109
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.01215953307393
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.8857003891050583
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.031614785992218
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.323443579766537
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.5082684824902723
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.6541828793774318
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.946011673151751
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.688715953307393
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 0.8346303501945526
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1264591439688716
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.1459143968871595
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.4377431906614786
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 1.622568093385214
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.7684824902723735
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0603112840466924
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": 0.6318991438208464,
+     "cobertura": 0.708171206225681,
+     "riesgo_aceptados": 0.12225274725274725
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.6655772754361772,
+     "cobertura": 0.7903696498054474,
+     "riesgo_aceptados": 0.152
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.0029182879377431907
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.010543390105433901
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.0118137595552467
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.015206812652068127
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.034594594594594595
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.04717898832684825
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.0659000442282176
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.08796108633968383
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.10479041916167664
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.11883252258512857
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.13586251621271075
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.15567041653998176
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.16967095851216024
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.18567567567567567
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.2019969278033794
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.2140077821011673
+     }
+    ],
+    "auroc_U_C10": 0.6285684222849051
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.8660293425710706,
+     "ic95": [
+      0.8588892653217682,
+      0.8734183776292274
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.6668263811186187,
+     "ic95": [
+      0.654167919108292,
+      0.6815071553079787
+     ]
+    },
+    "brier": {
+     "valor": 0.27806407456900345,
+     "ic95": [
+      0.2683761902881646,
+      0.28831016697902906
+     ]
+    },
+    "nll": {
+     "valor": 0.4837678360446359,
+     "ic95": [
+      0.45120403037062146,
+      0.5227335941671264
+     ]
+    },
+    "ece": {
+     "valor": 0.03540284564587979,
+     "ic95": [
+      0.02786742832638254,
+      0.047315672538870084
+     ]
+    },
+    "aurc": {
+     "valor": 0.07280448661873987,
+     "ic95": [
+      0.06819410999660122,
+      0.07754668151665435
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.250901225666907,
+     "ic95": [
+      0.21876467663892932,
+      0.28119535507771837
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.708171206225681,
+     "ic95": [
+      0.6929800147755644,
+      0.7239461205458502
+     ]
+    }
+   }
+  },
+  "B0": {
+   "nombre": "reglas fijas",
+   "calibracion": "vector",
+   "tau_ltt": null,
+   "por_semilla": {
+    "n_semillas": 1,
+    "media": {
+     "pr_auc_suspicious": 0.5579504751039279,
+     "macro_f1": 0.6064581792468452,
+     "brier": 0.3859123316616007,
+     "nll": 0.6070392097232254,
+     "ece": 0.021294102930380435,
+     "aurc": 0.18905316034942526,
+     "falsas_acusaciones": 0.912761355443403,
+     "cobertura_ltt": 0.0
+    },
+    "desv": {
+     "pr_auc_suspicious": 0.0,
+     "macro_f1": 0.0,
+     "brier": 0.0,
+     "nll": 0.0,
+     "ece": 0.0,
+     "aurc": 0.0,
+     "falsas_acusaciones": 0.0,
+     "cobertura_ltt": 0.0
+    }
+   },
+   "ensemble_final": {
+    "global": {
+     "pr_auc_suspicious": 0.5579504751039279,
+     "macro_f1": 0.6064581792468452,
+     "brier": 0.3859122288271637,
+     "nll": 0.607064988811858,
+     "ece": 0.02129361660476627,
+     "aurc": 0.18905316034942526
+    },
+    "por_condicion": {
+     "C0": {
+      "n": 349,
+      "acierto": 0.0830945558739255,
+      "delta_M_vs_C0": 0.0
+     },
+     "C1": {
+      "n": 349,
+      "acierto": 0.9598853868194842,
+      "pr_auc_vs_legitimos": 0.20897583406016204,
+      "delta_M_vs_C0": 0.8767908309455588
+     },
+     "C2": {
+      "n": 349,
+      "acierto": 0.9627507163323782,
+      "pr_auc_vs_legitimos": 0.20947022356154887,
+      "delta_M_vs_C0": 0.8796561604584527
+     },
+     "C3": {
+      "n": 338,
+      "acierto": 0.9260355029585798,
+      "pr_auc_vs_legitimos": 0.19816778944195013,
+      "delta_M_vs_C0": 0.8429409470846543
+     },
+     "C4": {
+      "n": 341,
+      "acierto": 0.8680351906158358,
+      "pr_auc_vs_legitimos": 0.1899335829837582,
+      "delta_M_vs_C0": 0.7849406347419103
+     },
+     "C5": {
+      "n": 338,
+      "acierto": 0.9615384615384616,
+      "pr_auc_vs_legitimos": 0.2040108055240635,
+      "delta_M_vs_C0": 0.8784439056645361
+     },
+     "C6": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.9169054441260744
+     },
+     "C7": {
+      "n": 349,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.9169054441260744
+     },
+     "C8": {
+      "n": 1038,
+      "acierto": 0.07610789980732177,
+      "delta_M_vs_C0": -0.00698665606660373
+     },
+     "C9": {
+      "n": 312,
+      "acierto": 1.0,
+      "delta_M_vs_C0": 0.9169054441260744
+     },
+     "C10": {
+      "n": 349
+     }
+    },
+    "falsas_acusaciones_legitimos": 0.912761355443403,
+    "recall_sus_umbral_igual_recall": 0.9358600583090378,
+    "costo_esperado": 1.0,
+    "costo_sensibilidad": [
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 2.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 5.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 5.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 10.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 0.5,
+       "otro_error": 2.0
+      },
+      "costo": 0.5
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 1.0,
+       "otro_error": 2.0
+      },
+      "costo": 1.0
+     },
+     {
+      "costos": {
+       "falsa_acusacion": 10.0,
+       "fraude_no_detectado": 20.0,
+       "derivacion": 2.0,
+       "otro_error": 2.0
+      },
+      "costo": 2.0
+     }
+    ],
+    "abstencion_ltt": {
+     "tau": null,
+     "cobertura": 0.0,
+     "riesgo_aceptados": 0.0
+    },
+    "abstencion_cobertura80": {
+     "tau": 0.6830892200304982,
+     "cobertura": 1.0,
+     "riesgo_aceptados": 0.33779182879377434
+    },
+    "curva_riesgo_cobertura": [
+     {
+      "cobertura": 0.1,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.15000000000000002,
+      "riesgo": 0.0
+     },
+     {
+      "cobertura": 0.2,
+      "riesgo": 0.012165450121654502
+     },
+     {
+      "cobertura": 0.25,
+      "riesgo": 0.0311284046692607
+     },
+     {
+      "cobertura": 0.30000000000000004,
+      "riesgo": 0.09732360097323602
+     },
+     {
+      "cobertura": 0.35,
+      "riesgo": 0.14940931202223767
+     },
+     {
+      "cobertura": 0.4,
+      "riesgo": 0.18248175182481752
+     },
+     {
+      "cobertura": 0.45000000000000007,
+      "riesgo": 0.2091891891891892
+     },
+     {
+      "cobertura": 0.5,
+      "riesgo": 0.23735408560311283
+     },
+     {
+      "cobertura": 0.55,
+      "riesgo": 0.2547545333923043
+     },
+     {
+      "cobertura": 0.6,
+      "riesgo": 0.27239562221321445
+     },
+     {
+      "cobertura": 0.65,
+      "riesgo": 0.2844311377245509
+     },
+     {
+      "cobertura": 0.7000000000000001,
+      "riesgo": 0.2939541348158443
+     },
+     {
+      "cobertura": 0.75,
+      "riesgo": 0.3005836575875486
+     },
+     {
+      "cobertura": 0.8,
+      "riesgo": 0.30678017634539373
+     },
+     {
+      "cobertura": 0.85,
+      "riesgo": 0.315307582260372
+     },
+     {
+      "cobertura": 0.9,
+      "riesgo": 0.3218918918918919
+     },
+     {
+      "cobertura": 0.9500000000000001,
+      "riesgo": 0.3294930875576037
+     },
+     {
+      "cobertura": 1.0,
+      "riesgo": 0.33779182879377434
+     }
+    ],
+    "auroc_U_C10": 0.6263225669784711
+   },
+   "ic95_final": {
+    "pr_auc_suspicious": {
+     "valor": 0.5579504751039279,
+     "ic95": [
+      0.5525059354750447,
+      0.563359095066033
+     ]
+    },
+    "macro_f1": {
+     "valor": 0.6064581792468452,
+     "ic95": [
+      0.5936489213409494,
+      0.6194021485137275
+     ]
+    },
+    "brier": {
+     "valor": 0.3859122288271637,
+     "ic95": [
+      0.3804892204134,
+      0.3921109808684429
+     ]
+    },
+    "nll": {
+     "valor": 0.607064988811858,
+     "ic95": [
+      0.5756213237208071,
+      0.6427038752296782
+     ]
+    },
+    "ece": {
+     "valor": 0.02129361660476627,
+     "ic95": [
+      0.014446967533075917,
+      0.029026486958339138
+     ]
+    },
+    "aurc": {
+     "valor": 0.18905316034942526,
+     "ic95": [
+      0.18314358340363746,
+      0.1961828189808053
+     ]
+    },
+    "falsas_acusaciones": {
+     "valor": 0.912761355443403,
+     "ic95": [
+      0.8855914534031523,
+      0.9368801050401669
+     ]
+    },
+    "cobertura_ltt": {
+     "valor": 0.0,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ },
+ "fidelidad_final": {
+  "n": 3517,
+  "cambio_decision_top_g": 0.05857264714245095,
+  "cambio_decision_azar": 0.048052317315894225,
+  "delta_p_sus_top_g": 0.03032254440413542,
+  "delta_p_sus_azar": 0.026632282026476183,
+  "nota": "la observación se quita del grafo y el caso se vuelve a codificar (rama con gate, rasgos sin gate y del grafo)"
+ },
+ "forense_por_condicion_final": {
+  "C3": {
+   "trufor": 0.81549142944338,
+   "inpainting_v2": 0.4963759515776267,
+   "combinado": 0.8040258727386785,
+   "n": 338
+  },
+  "C4": {
+   "trufor": 0.8063675856447832,
+   "inpainting_v2": 0.93624851901957,
+   "combinado": 0.8228705392029174,
+   "n": 341
+  },
+  "C5": {
+   "trufor": 0.81549142944338,
+   "inpainting_v2": 0.4963759515776267,
+   "combinado": 0.8040258727386785,
+   "n": 338
+  },
+  "C10": {
+   "trufor": 0.945181074047011,
+   "inpainting_v2": 0.49430628648369057,
+   "combinado": 0.9260063546276303,
+   "n": 349
+  }
+ },
+ "segundos": 747.3
+}

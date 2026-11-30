@@ -1,5 +1,4 @@
 """La CLI `uafeg verify` corre de punta a punta con el ejemplo 00123 (se omite si faltan los artefactos congelados)."""
-import json
 from pathlib import Path
 
 import pytest

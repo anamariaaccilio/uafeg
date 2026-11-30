@@ -1,0 +1,13 @@
+\begin{table}[t]\centering\small
+\caption{Especialistas finales.}\label{tab:especialistas}
+\begin{tabular}{lllc}\toprule
+Especialista & Modelo & Métrica & Valor \\\midrule
+Detector de daño & YOLO11l-seg, 640 px, con aumentos & mAP50 de máscara, validación & 0.153 \\
+ &  & mAP50 de caja, validación & 0.178 \\
+ &  & mAP50-95 de máscara, validación & 0.078 \\
+NLI del relato & XLM-R ajustado & tipo de daño exacto, relatos nuevos (n = 198) & 1.000 \\
+ &  & familia de daño & 1.000 \\
+ &  & polaridad & 1.000 \\
+TruFor & pesos públicos, solo inferencia & AUROC de edición local, validación & 0.711 \\
+Detector de inpainting & boosting sobre ruido local & AUROC, inpainting de regiones frente al original, validación & 0.812 \\
+\bottomrule\end{tabular}\end{table}

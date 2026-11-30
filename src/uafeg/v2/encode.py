@@ -1,4 +1,4 @@
-"""Codificación de un GraphV2 en tensores de tamaño fijo para el agregador UAFEG-v2.
+"""Codificación de un GraphV2 en tensores de tamaño fijo para el agregador UAFEG.
 
 Por reclamo:
   claim_in   (A, 4)   c, q, r, 1-u de cada afirmación (A <= 4)        claim_mask (A,)
@@ -6,27 +6,28 @@ Por reclamo:
   edge       (A, V, 6) p_support, p_contradiction, p_unknown, sim_sem, IoU con TruFor, IoU con inpainting
   for_in     (2, 4)   c, q, r, 1-u de TruFor y del detector de inpainting  for_mask (2,)
   for_score  (2,)     puntaje global de cada forense
-  resid      (R,)     rasgos SIN gate (los 26 del agregador v1 con g = 1) + 3 del forense v2
+  resid      (R,)     rasgos SIN gate (los 26 del agregador base con g = 1) + 3 del detector de inpainting
   graph      (G,)     rasgos del grafo: conteos y pesos de aristas apoya/contradice/descalifica por afirmación,
                       consistencia entre especialistas e incertidumbre agregada U
 Todo sale del grafo, que solo ve la evidencia.
 """
 from __future__ import annotations
 
+import os
+
 import numpy as np
 
 from uafeg.aggregator import claim_features
 from uafeg.models.p1_graph import THESIS_RELATION_INDEX as R
-from uafeg.v2.graph import CLAIM, FORENSIC, SOURCE, VISUAL, GraphV2
+from uafeg.v2.graph import CLAIM, SOURCE, VISUAL, GraphV2
 
 A_MAX, V_MAX = 4, 10
-import os as _os
-ENCODE_VERSION = int(_os.environ.get("UAFEG_ENCODE_VERSION", 3))
+ENCODE_VERSION = int(os.environ.get("UAFEG_ENCODE_VERSION", 3))
 GRAPH_FEATURES = ("n_apoya", "n_contradice", "n_desconoce", "w_apoya_max", "w_contradice_max", "w_descalifica_max",
                   "frac_afirm_sin_apoyo", "afirmada_x_apoyo", "negada_x_apoyo", "negada_x_contradice",
                   "acuerdo_forenses", "max_forense", "iou_vis_forense_max", "U_media", "U_max", "u_relato",
                   "cobertura", "q_fuente", "sin_imagen", "sin_relato",
-                  # v2 (ronda 2): coincidencia de clase y familia afirmada con lo visto, márgenes y estadísticos visuales
+                  # coincidencia de clase y familia afirmada con lo visto, márgenes y estadísticos visuales
                   "clase_afirmada_vista", "familia_afirmada_vista", "margen_apoyo_contra", "p_contra_principal",
                   "p_apoyo_principal", "n_visual", "conf_visual_max", "conf_visual_media", "q_visual_min",
                   "area_trufor", "area_inpainting")
@@ -48,9 +49,11 @@ def encode(g: GraphV2) -> dict:
     claim_mask = np.zeros(A_MAX, np.float32)
     vis_mask = np.zeros(V_MAX, np.float32)
     for a, i in enumerate(cl):
-        claim_in[a] = _one_minus_u(g.gate[i]); claim_mask[a] = 1
+        claim_in[a] = _one_minus_u(g.gate[i])
+        claim_mask[a] = 1
     for v, j in enumerate(vis):
-        vis_in[v] = _one_minus_u(g.gate[j]); vis_mask[v] = 1
+        vis_in[v] = _one_minus_u(g.gate[j])
+        vis_mask[v] = 1
     a_of = {int(i): a for a, i in enumerate(cl)}
     v_of = {int(j): v for v, j in enumerate(vis)}
     iou_t, iou_i = {}, {}
@@ -73,8 +76,10 @@ def encode(g: GraphV2) -> dict:
     for_score = np.zeros(2, np.float32)
     for k, idx in enumerate((g.trufor_idx, g.inpaint_idx)):
         if idx is not None:
-            for_in[k] = _one_minus_u(g.gate[idx]); for_mask[k] = 1; for_score[k] = g.x[idx, 0]
-    # residual: v1 aggregator features with g = 1 (TruFor only), plus the v2 forensic node, ungated
+            for_in[k] = _one_minus_u(g.gate[idx])
+            for_mask[k] = 1
+            for_score[k] = g.x[idx, 0]
+    # residual: rasgos del agregador base con g = 1 (solo TruFor) y el nodo del detector de inpainting, sin gate
     resid = np.concatenate([claim_features(g, gate=False), [for_score[1], g.x[g.inpaint_idx, 2] if g.inpaint_idx is not None else 0.0,
                                                            for_mask[1]], _flat(g) if ENCODE_VERSION >= 3 else []]).astype(np.float32)
     # graph features (ungated weights; the gate acts only in the gated branch)
@@ -104,7 +109,7 @@ def encode(g: GraphV2) -> dict:
 
 
 def _flat(g: GraphV2) -> np.ndarray:
-    """v3 (ronda r8): los mismos vectores por modalidad que usa late fusion (relato, visual + fuente, forense)."""
+    """Codificación 3: los mismos vectores por modalidad que usa late fusion (relato, visual + fuente, forense)."""
     from uafeg.thesis_graph import KIND_INDEX
     x, kind = g.x, g.kind
     c = x[kind == KIND_INDEX["claim"]]
@@ -112,7 +117,8 @@ def _flat(g: GraphV2) -> np.ndarray:
     v, s = x[kind == KIND_INDEX["visual"]], x[kind == KIND_INDEX["source"]]
     best = np.zeros(8)
     for r in v:
-        k = int(np.argmax(r[:8])); best[k] = max(best[k], r[8])
+        k = int(np.argmax(r[:8]))
+        best[k] = max(best[k], r[8])
     vis = np.concatenate([[1.0, len(v) / 10.0], best, [v[:, 9].mean()], v[:, 14:17].mean(0)]) if len(v) else np.zeros(14)
     src = np.concatenate([[float(len(s) > 0)], s[0, :6] if len(s) else np.zeros(6)])
     fo = []

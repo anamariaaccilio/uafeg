@@ -1,7 +1,6 @@
 """The batched path must compute exactly the thesis GATv2 layer, and the thesis
 taxonomy graph must never read the ClaimRecord."""
 import numpy as np
-import pytest
 import torch
 
 from uafeg.models.batched import DenseThesisGATv2, EvidenceModel, collate

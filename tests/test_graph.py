@@ -113,12 +113,18 @@ def test_available_forensic_is_retained():
 @pytest.mark.parametrize("change", ["duplicate_node", "no_claim", "dangling_edge", "self_edge", "missing_edge", "duplicate_edge"])
 def test_graph_rejects_invalid_nodes_and_edges(change):
     data = build_graph(packet()).model_dump()
-    if change == "duplicate_node": data["nodes"] += (data["nodes"][0],)
-    if change == "no_claim": data["nodes"] = data["nodes"][1:]
-    if change == "dangling_edge": data["edges"][0]["target"] = "absent"
-    if change == "self_edge": data["edges"][0]["target"] = "narrative"
-    if change == "missing_edge": data["edges"] = ()
-    if change == "duplicate_edge": data["edges"] += (data["edges"][0],)
+    if change == "duplicate_node":
+        data["nodes"] += (data["nodes"][0],)
+    if change == "no_claim":
+        data["nodes"] = data["nodes"][1:]
+    if change == "dangling_edge":
+        data["edges"][0]["target"] = "absent"
+    if change == "self_edge":
+        data["edges"][0]["target"] = "narrative"
+    if change == "missing_edge":
+        data["edges"] = ()
+    if change == "duplicate_edge":
+        data["edges"] += (data["edges"][0],)
     with pytest.raises(ValidationError):
         EvidenceGraph.model_validate(data)
 

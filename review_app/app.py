@@ -2,14 +2,14 @@
 
     streamlit run review_app/app.py        (o: make hitl-app)
 
-Lee el paquete `review/v2/paquete/casos.json` (60 casos del test final, estratificados por condición y por acierto,
-error o abstención de UAFEG-v2). Cada caso tiene dos pasos:
+Lee el paquete `review/paquete/casos.json` (60 casos del test final, estratificados por condición y por acierto,
+error o abstención de UAFEG). Cada caso tiene dos pasos:
   1. El revisor ve solo la foto y el relato, y marca su etiqueta y su confianza (1 a 5). No ve la etiqueta verdadera
      ni la decisión de UAFEG.
   2. Recién entonces ve el reporte del sistema (máscaras, zonas forenses, afirmaciones, peso g de cada pieza,
      probabilidades, decisión y explicación) y marca la utilidad de la explicación (1 a 5), si derivaría el caso y un
      comentario.
-El tiempo se mide solo (paso 1 y total). Cada revisor tiene su CSV en `review/v2/respuestas/<revisor>.csv`; al volver
+El tiempo se mide solo (paso 1 y total). Cada revisor tiene su CSV en `review/respuestas/<revisor>.csv`; al volver
 con el mismo nombre, sigue donde se quedó. Ningún modelo cuenta como revisor humano.
 """
 from __future__ import annotations
@@ -23,8 +23,8 @@ from pathlib import Path
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "review/v2/paquete"
-OUT = ROOT / "review/v2/respuestas"
+PKG = ROOT / "review/paquete"
+OUT = ROOT / "review/respuestas"
 FIELDS = ["revisor", "case_id", "etiqueta_revisor", "confianza", "utilidad_explicacion", "derivaria", "segundos_etiqueta",
           "segundos_total", "comentario", "utc"]
 LABELS = {"SUPPORTED": "Respaldado (Supported)", "SUSPICIOUS": "Sospechoso (Suspicious)",
@@ -59,11 +59,11 @@ def save(path: Path, row: dict):
 cases = load_cases()
 st.title("Revisión de reclamos vehiculares")
 if cases is None:
-    st.error("No existe review/v2/paquete/casos.json. Genérelo con `python -m experiments.v2_review_package`.")
+    st.error("No existe review/paquete/casos.json. Genérelo con `python -m experiments.paquete_revision`.")
     st.stop()
 with st.sidebar:
     name = st.text_input("Su nombre de revisor (sin espacios)", key="rev")
-    st.caption("Las respuestas se guardan en review/v2/respuestas/<nombre>.csv")
+    st.caption("Las respuestas se guardan en review/respuestas/<nombre>.csv")
 if not name or not re.fullmatch(r"[A-Za-z0-9_\-]{2,32}", name):
     st.info("Escriba su nombre de revisor para empezar (letras, números, guion o guion bajo).")
     st.stop()

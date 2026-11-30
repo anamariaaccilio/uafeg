@@ -8,10 +8,10 @@
  "incertidumbre_U": 0.5951324886621739,
  "reporte_html": "../../docs/ejemplo_salida/reporte_ejemplo_00123.html",
  "tiempos_s": {
-  "relato_s": 16.17,
-  "visual_s": 2.31,
-  "inpainting_s": 0.43,
-  "agregador_s": 0.24,
-  "total_s": 19.74
+  "relato_s": 23.32,
+  "visual_s": 3.21,
+  "inpainting_s": 0.71,
+  "agregador_s": 0.208,
+  "total_s": 32.16
  }
 }

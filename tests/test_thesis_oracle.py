@@ -3,7 +3,7 @@ from src.schemas.claim import ClaimTransformation
 from src.schemas.evidence import DecisionLabel
 from uafeg import thesis_oracle
 from uafeg.thesis_graph import build_thesis_graph, evidence_view
-from tests.test_thesis_loader import thesis_packet
+from tests.test_thesis_graph import thesis_packet
 
 
 def with_transformation(op, params=None, denied=None):

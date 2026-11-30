@@ -1,4 +1,4 @@
-"""UAFEG-v2: gate aprendido por tipo de especialista + agregación residual + rasgos del grafo.
+"""UAFEG: gate aprendido por tipo de especialista + agregación residual + rasgos del grafo.
 
 Gate (D1): g_j = σ(w_tᵀ [c, q, r, 1-u] + b_t), un (w_t, b_t) por tipo de especialista t ∈ {afirmación,
 visual, TruFor, inpainting}. Con ``monotone=True`` se usa w_t = softplus(ω_t) >= 0, de modo que más
@@ -12,7 +12,7 @@ Rama con gate, por afirmación i y observaciones visuales j:
 Agregación residual (D2): el clasificador recibe [rama con gate, rasgos sin gate, rasgos del grafo], así
 que el gate solo puede sumar información (si g no ayuda, el clasificador usa la rama sin gate).
 
-Variantes (ablaciones): gate="learned" | "fixed" (g = clip(c q r (1-u)), el de la v1) | "none" (sin rama
+Variantes (ablaciones): gate="learned" | "fixed" (g = clip(c q r (1-u)), sin aprender) | "none" (sin rama
 con gate); residual on/off; graph on/off; inpaint on/off (se apaga en los datos).
 """
 from __future__ import annotations

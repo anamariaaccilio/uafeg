@@ -1,0 +1,37 @@
+{
+ "tipo": "especialistas finales",
+ "visual": {
+  "modelo": "YOLO11l-seg, 640 px, con aumentos",
+  "validacion": {
+   "mask_map50": 0.1527908114302401,
+   "mask_map50_95": 0.07779364968397445,
+   "box_map50": 0.1779780114738671,
+   "box_map50_95": 0.10143035123390265
+  },
+  "epocas": 185,
+  "fuente": "artifacts/specialists_v2/sweep_b/sweep_record.json, runs.y11l_640_aug.hitl_eval.<val|test>"
+ },
+ "narrativo": {
+  "criterio": "validación de generalización (relatos de validación reescritos con frases nuevas, n = 198)",
+  "modelo": "joeddav/xlm-roberta-large-xnli + ajuste en train",
+  "tipo_exacto": 1.0,
+  "familia": 1.0,
+  "polaridad": 1.0,
+  "fuente": "artifacts/specialists_v2/nli/generalizacion.json, candidatos.<modelo>",
+  "nota": "se mide con frases nuevas, pero con el mismo vocabulario de daños que train"
+ },
+ "forense": {
+  "trufor_auroc_edicion_local_validacion": 0.7112062271915522,
+  "fuente_trufor": "artifacts/packets/v2/reliability_v2.json, forensic.validation_auroc_local_edit",
+  "inpainting_validacion": {
+   "learning_rate": 0.1,
+   "max_leaf_nodes": 31,
+   "val_auroc": {
+    "C3": 0.5025206611570248,
+    "C4": 0.5289256198347106,
+    "CAJA": 0.8115745079662604
+   },
+   "fuente": "artifacts/specialists_v2/forensic_inpaint/record.json, busqueda[elegida].val_auroc"
+  }
+ }
+}

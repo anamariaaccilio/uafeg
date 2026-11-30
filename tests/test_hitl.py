@@ -1,7 +1,7 @@
 """Revisión humana: el análisis (`make hitl`) y la app de revisión.
 
 Los CSV de prueba se generan al azar en una carpeta temporal de pytest y se borran solos. Nunca se escriben en
-review/v2/respuestas/.
+review/respuestas/.
 """
 import csv
 import json
@@ -13,9 +13,9 @@ import pytest
 from experiments import analizar_revision as A
 
 ROOT = Path(__file__).resolve().parents[1]
-RESP = ROOT / "review/v2/respuestas"
+RESP = ROOT / "review/respuestas"
 LABELS = ["SUPPORTED", "SUSPICIOUS", "INSUFFICIENT"]
-needs_pkg = pytest.mark.skipif(not A.PKG.exists(), reason="falta review/v2/paquete/casos.json")
+needs_pkg = pytest.mark.skipif(not A.PKG.exists(), reason="falta review/paquete/casos.json")
 
 
 def _snapshot():
@@ -73,9 +73,9 @@ def test_csv_al_azar_en_carpeta_temporal(tmp_path):
     assert -1 <= res["entre_revisores"]["prueba_a y prueba_b"]["kappa_cohen"] <= 1
     assert res["discrepancias_con_uafeg"]
     assert (tmp_path / "out/latex/tab_revision_humana.tex").exists()
-    assert (tmp_path / "fig/09_revision_humana.png").exists() and (tmp_path / "fig/09_revision_humana.svg").exists()
+    assert (tmp_path / "fig/revision_humana.png").exists() and (tmp_path / "fig/revision_humana.svg").exists()
     assert "Kappa de Cohen" in informe.read_text()
-    assert _snapshot() == antes  # nada se escribió en review/v2/respuestas/
+    assert _snapshot() == antes  # nada se escribió en review/respuestas/
 
 
 @needs_pkg

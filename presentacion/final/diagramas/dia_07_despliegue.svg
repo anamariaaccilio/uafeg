@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="460.8pt" height="259.2pt" viewBox="0 0 460.8 259.2" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T03:37:17.043795</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 259.2 
+L 460.8 259.2 
+L 460.8 0 
+L 0 0 
+z
+" style="fill: #faf8f4"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 174.09024 171.072 
+L 286.70976 171.072 
+Q 289.9584 171.072 289.9584 167.9616 
+L 289.9584 127.5264 
+Q 289.9584 124.416 286.70976 124.416 
+L 174.09024 124.416 
+Q 170.8416 124.416 170.8416 127.5264 
+L 170.8416 167.9616 
+Q 170.8416 171.072 174.09024 171.072 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #ffffff; stroke: #e8590c; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 27.90144 119.232 
+L 135.10656 119.232 
+Q 138.3552 119.232 138.3552 116.1216 
+L 138.3552 83.4624 
+Q 138.3552 80.352 135.10656 80.352 
+L 27.90144 80.352 
+Q 24.6528 80.352 24.6528 83.4624 
+L 24.6528 116.1216 
+Q 24.6528 119.232 27.90144 119.232 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #ffffff; stroke: #4a5560; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 27.90144 212.544 
+L 135.10656 212.544 
+Q 138.3552 212.544 138.3552 209.4336 
+L 138.3552 176.7744 
+Q 138.3552 173.664 135.10656 173.664 
+L 27.90144 173.664 
+Q 24.6528 173.664 24.6528 176.7744 
+L 24.6528 209.4336 
+Q 24.6528 212.544 27.90144 212.544 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #ffffff; stroke: #4a5560; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 325.69344 119.232 
+L 432.89856 119.232 
+Q 436.1472 119.232 436.1472 116.1216 
+L 436.1472 83.4624 
+Q 436.1472 80.352 432.89856 80.352 
+L 325.69344 80.352 
+Q 322.4448 80.352 322.4448 83.4624 
+L 322.4448 116.1216 
+Q 322.4448 119.232 325.69344 119.232 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #ffffff; stroke: #4a5560; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 325.69344 212.544 
+L 432.89856 212.544 
+Q 436.1472 212.544 436.1472 209.4336 
+L 436.1472 176.7744 
+Q 436.1472 173.664 432.89856 173.664 
+L 325.69344 173.664 
+Q 322.4448 173.664 322.4448 176.7744 
+L 322.4448 209.4336 
+Q 322.4448 212.544 325.69344 212.544 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #ffffff; stroke: #4a5560; stroke-width: 0.7; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 139.565575 100.537374 
+Q 154.598021 117.287578 169.107741 133.455323 
+" clip-path="url(#p8bc62c19c7)" style="fill: none; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 168.39783 130.867655 
+L 169.107741 133.455323 
+L 166.61166 132.470651 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #8a949e; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 139.592409 192.386153 
+Q 154.598611 176.903783 169.060123 161.983385 
+" clip-path="url(#p8bc62c19c7)" style="fill: none; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 166.5281 162.871562 
+L 169.060123 161.983385 
+L 168.25145 164.54191 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #8a949e; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 291.168775 134.038626 
+Q 306.201221 117.288422 320.710941 101.120677 
+" clip-path="url(#p8bc62c19c7)" style="fill: none; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 318.21486 102.105349 
+L 320.710941 101.120677 
+L 320.00103 103.708345 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #8a949e; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 291.195609 161.421847 
+Q 306.201811 176.904217 320.663323 191.824615 
+" clip-path="url(#p8bc62c19c7)" style="fill: none; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+    <path d="M 319.85465 189.26609 
+L 320.663323 191.824615 
+L 318.1313 190.936438 
+z
+" clip-path="url(#p8bc62c19c7)" style="fill: #8a949e; stroke: #8a949e; stroke-width: 0.7; stroke-linecap: round"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 600; font-size: 6.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="230.4" y="145.3904" transform="rotate(-0 230.4 145.3904)">modelo congelado</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(191.0325 152.214853)">especialistas + UAFEG (3 semillas)</text>
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(198.12825 159.618384)">calibración y τ de validación</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 600; font-size: 6.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="81.504" y="97.4384" transform="rotate(-0 81.504 97.4384)">CLI</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(47.96325 104.099728)">uafeg verify --relato relato.txt</text>
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(45.242625 111.649884)">--foto foto.jpg --meta meta.json</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 600; font-size: 6.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="81.504" y="190.7504" transform="rotate(-0 81.504 190.7504)">demo web</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(49.8795 197.627353)">Streamlit local (make demo)</text>
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(43.86225 204.980634)">subir relato y foto, ver la decisión</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 600; font-size: 6.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="379.296" y="97.4384" transform="rotate(-0 379.296 97.4384)">salida JSON</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(348.471 104.125603)">decisión, probabilidades, U</text>
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(355.474875 111.643884)">y evidencia por nodo</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 600; font-size: 6.4px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="379.296" y="190.7504" transform="rotate(-0 379.296 190.7504)">reporte HTML</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(339.32175 197.430478)">foto con máscaras y mapa forense,</text>
+    <text style="font-size: 4.8px; font-family: 'Inter', 'DejaVu Sans'; fill: #4a5560" transform="translate(354.7695 204.959634)">pesos g y explicación</text>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 5px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #4a5560" x="230.4" y="69.984" transform="rotate(-0 230.4 69.984)">CPU de 4 núcleos: 31 s por reclamo sin TruFor; memoria máxima 4.4 GB</text>
+   </g>
+   <g id="text_12">
+    <text style="font-style: italic; font-size: 6.6px; font-family: 'Source Serif 4'; text-anchor: start; fill: #1f2328" x="24.6528" y="231.7053" transform="rotate(-0 24.6528 231.7053)">make reproduce, make test, make demo y make verify-example reconstruyen todo desde el repositorio.</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 600; font-size: 6.2px; font-family: 'Inter'; text-anchor: start; fill: #e8590c" x="20.736" y="21.695371" transform="rotate(-0 20.736 21.695371)">PRODUCTO · DESPLIEGUE</text>
+  </g>
+  <g id="text_14">
+   <text style="font-weight: 600; font-size: 15px; font-family: 'Source Serif 4'; text-anchor: start; fill: #1f2328" x="20.736" y="42.8415" transform="rotate(-0 20.736 42.8415)">El mismo modelo congelado en la terminal y en la web</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #8a949e" x="20.736" y="252.019602" transform="rotate(-0 20.736 252.019602)">16 · Producto</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8bc62c19c7">
+   <rect x="13.824" y="57.024" width="433.152" height="181.44"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,11 +1,11 @@
-"""CLI de UAFEG-v2 (Fase G4): verifica un reclamo de punta a punta y escribe un reporte HTML para el analista.
+"""CLI de UAFEG: verifica un reclamo de punta a punta y escribe un reporte HTML para el analista.
 
     uafeg verify --relato relato.txt --foto foto.jpg [--meta meta.json] [--salida reporte.html] [--sin-trufor]
 
 Pipeline: relato -> NLI por afirmación; foto -> calidad q, detector de daño (YOLO-seg), TruFor (opcional en CPU,
-lento) y detector de inpainting v2 -> EvidencePacket -> grafo de evidencia v2 -> UAFEG-v2 (1 semilla congelada, gate
+lento) y detector de inpainting -> EvidencePacket -> grafo de evidencia -> UAFEG (1 semilla congelada, gate
 aprendido) -> calibración -> abstención (Learn then Test) -> decisión, probabilidades, incertidumbre y explicación.
-Todo lo congelado se lee de configs/uafeg_v2_frozen.yaml. Los metadatos (--meta) solo se muestran en el reporte.
+Todo lo congelado se lee de configs/uafeg_congelado.yaml. Los metadatos (--meta) solo se muestran en el reporte.
 """
 from __future__ import annotations
 
@@ -34,7 +34,7 @@ def _repo_a():
 
 def load_frozen():
     import yaml
-    return yaml.safe_load((REPO_B / "configs/uafeg_v2_frozen.yaml").read_text())
+    return yaml.safe_load((REPO_B / "configs/uafeg_congelado.yaml").read_text())
 
 
 def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor: bool, timings: dict):
@@ -53,7 +53,7 @@ def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor
         from src.narrative.assertions import SentenceNLI
         nli_name = frozen["especialistas"].get("narrativo") or "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli"
         if Path(nli_name).is_absolute():  # el YAML congelado guarda una ruta local; nunca se expone en la salida
-            nli_name = "artifacts/specialists_v2/nli (NLI v2 ajustado)"
+            nli_name = "artifacts/specialists_v2/nli (NLI ajustado)"
         local = A / "artifacts/specialists_v2/nli/nli_model"
         nli = SentenceNLI(str(local) if local.exists() else "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli", threads=2)
         asr = nli.extract(relato)
@@ -104,7 +104,7 @@ def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor
                                              region_quality=rq["q"] if rq else None,
                                              region_quality_factors={k: rq[k] for k in ("resolution", "sharpness", "exposure")} if rq else None,
                                              coverage=1.0, mask_64x48=ms))
-        visual = VisualEvidence(detections=dets, model_name="detector v2", image_width=w, image_height=h)
+        visual = VisualEvidence(detections=dets, model_name="detector de daño YOLO11l-seg", image_width=w, image_height=h)
         timings["visual_s"] = round(time.time() - t0, 2)
         t0 = time.time()
         import joblib
@@ -114,7 +114,7 @@ def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor
         pr = clf.predict_proba(f)[:, 1]
         sc = image_score(pr)
         enc, area = mask_64x48(pr, grid)
-        inpaint = ForensicResult(available=True, method="detector de inpainting v2", score=sc,
+        inpaint = ForensicResult(available=True, method="detector de inpainting", score=sc,
                                  reliability=rel["forensic_inpaint"]["r"], uncertainty=binary_entropy(sc),
                                  localization_area=area, mask_64x48=enc, status="MEASURED")
         timings["inpainting_s"] = round(time.time() - t0, 2)
@@ -145,13 +145,13 @@ def build_packet(relato: str | None, foto: Path | None, frozen: dict, use_trufor
 
 def decide(packet, frozen):
     import torch
-    from uafeg.v2.encode import GRAPH_FEATURES, encode, stack
+    from uafeg.v2.encode import encode, stack
     from uafeg.v2.graph import build_graph_v2
     from uafeg.v2.selective import Calibrator, entropy, softmax
     g = build_graph_v2(packet)
     e = {k: torch.tensor(v) for k, v in stack([encode(g)]).items()}
     sys.path.insert(0, str(REPO_B))
-    from experiments.v2_train import load_uafeg, predict_enc
+    from experiments.entrenamiento import load_uafeg, predict_enc
     probs, gates = [], []
     runs_dir = REPO_B / frozen["runs_dir"]
     for m in frozen["modelos"]:

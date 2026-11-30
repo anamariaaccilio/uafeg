@@ -1,7 +1,7 @@
 """Grafo de evidencia v2: la taxonomía de la tesis más un segundo nodo forense (detector de inpainting).
 
 Se reutiliza ``uafeg.thesis_graph.build_thesis_graph`` sin cambios (claim, visual, forensic = TruFor,
-source) y se agrega, si existe, un nodo ``forensic`` más para el especialista forense v2, con aristas
+source) y se agrega, si existe, un nodo ``forensic`` más para el especialista detector de inpainting, con aristas
 ``overlap`` (IoU de máscaras) hacia los nodos visuales y hacia TruFor, y ``evidence_for`` desde la fuente.
 Ninguna etiqueta, condición ni identificador entra aquí: solo la evidencia del paquete.
 """

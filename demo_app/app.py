@@ -1,9 +1,9 @@
-"""Demo web local de UAFEG, versión final (Fase G4).
+"""Demo web local de UAFEG.
 
     streamlit run demo_app/app.py
 
 Sube un relato y una foto, muestra el pipeline paso a paso (especialistas, grafo, gate, decisión) y permite
-descargar el reporte HTML. Usa exactamente el modelo congelado (configs/uafeg_v2_frozen.yaml) y la misma lógica que la
+descargar el reporte HTML. Usa exactamente el modelo congelado (configs/uafeg_congelado.yaml) y la misma lógica que la
 CLI (`uafeg verify`).
 """
 from __future__ import annotations

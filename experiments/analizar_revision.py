@@ -2,14 +2,14 @@
 
     python -m experiments.analizar_revision [--respuestas DIR] [--salida DIR]
 
-Lee los CSV de revisores humanos (por defecto review/v2/respuestas/*.csv) y el paquete review/v2/paquete/casos.json.
-Calcula, por revisor: acuerdo y kappa con la etiqueta verdadera, acuerdo con UAFEG-v2, confianza media, utilidad
+Lee los CSV de revisores humanos (por defecto review/respuestas/*.csv) y el paquete review/paquete/casos.json.
+Calcula, por revisor: acuerdo y kappa con la etiqueta verdadera, acuerdo con UAFEG, confianza media, utilidad
 media de la explicación, tiempo por caso (hasta la etiqueta y total) y fracción de casos que derivaría; entre
 revisores: kappa de Cohen (si hay 2 o más); y la lista de casos en que humanos y sistema discrepan.
-Escribe results/v2/revision_humana.json, results/v2/latex/tab_revision_humana.tex,
-presentacion/figuras_v2/09_revision_humana.{png,svg} y actualiza la sección «Revisión humana» de PARA_INFORME_V2.md
+Escribe results/final/revision_humana.json, results/final/latex/tab_revision_humana.tex,
+presentacion/final/graficos/revision_humana.{png,svg} y actualiza la sección «Revisión humana» de RESULTADOS_FINALES.md
 (carpeta padre y uafeg/docs). Sin CSV humanos escribe «pendiente de revisión humana» y no genera números.
-La auditoría automática con MLLM vive aparte (results/v2/auditoria_mllm.json) y nunca se lee aquí.
+La auditoría automática con MLLM vive aparte (results/final/auditoria_mllm.json) y nunca se lee aquí.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from itertools import combinations
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PKG = ROOT / "review/v2/paquete/casos.json"
+PKG = ROOT / "review/paquete/casos.json"
 BEGIN, END = "<!-- REVISION_HUMANA_INICIO -->", "<!-- REVISION_HUMANA_FIN -->"
 ES = {"SUPPORTED": "Respaldado", "SUSPICIOUS": "Sospechoso", "INSUFFICIENT": "Insuficiente"}
 
@@ -58,10 +58,10 @@ def analyze(resp_dir: Path, out_dir: Path, fig_dir: Path, informes: list[Path]) 
         (out_dir / "revision_humana.json").write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n")
         update_report("Pendiente de revisión humana. La revisión con personas queda como trabajo futuro y esta tesis no "
                       "reporta ningún resultado de ella. Están listos la herramienta (`make hitl-app`), las "
-                      "instrucciones (`uafeg/review/v2/INSTRUCCIONES_REVISORES.md`), el paquete de 60 casos del test "
+                      "instrucciones (`uafeg/review/INSTRUCCIONES_REVISORES.md`), el paquete de 60 casos del test "
                       "final y el análisis (`make hitl`). Cuando dos personas completen la revisión, `make hitl` "
                       "llenará esta sección con el acuerdo, el kappa de Cohen, la utilidad de la explicación y el "
-                      "tiempo por caso. La auditoría automática con MLLM (`results/v2/auditoria_mllm.json`) no "
+                      "tiempo por caso. La auditoría automática con MLLM (`results/final/auditoria_mllm.json`) no "
                       "reemplaza a esta revisión.", informes)
         print("pendiente de revisión humana")
         return res
@@ -124,10 +124,10 @@ def analyze(resp_dir: Path, out_dir: Path, fig_dir: Path, informes: list[Path]) 
     ax.set_xlabel("Acuerdo del revisor")
     ax.legend(frameon=False, fontsize=8)
     fig_dir.mkdir(parents=True, exist_ok=True)
-    fig.savefig(fig_dir / "09_revision_humana.png", dpi=300, bbox_inches="tight")
-    fig.savefig(fig_dir / "09_revision_humana.svg", bbox_inches="tight")
+    fig.savefig(fig_dir / "revision_humana.png", dpi=300, bbox_inches="tight")
+    fig.savefig(fig_dir / "revision_humana.svg", bbox_inches="tight")
     plt.close(fig)
-    lines = ["Fuente: `uafeg/results/v2/revision_humana.json`.", "",
+    lines = ["Fuente: `uafeg/results/final/revision_humana.json`.", "",
              "| Revisor | Casos | Acuerdo con la verdad | Kappa con la verdad | Acuerdo con UAFEG | Utilidad media (1 a 5) | Segundos por caso |",
              "|---|---|---|---|---|---|---|"]
     for r, v in res["por_revisor"].items():
@@ -144,12 +144,12 @@ def analyze(resp_dir: Path, out_dir: Path, fig_dir: Path, informes: list[Path]) 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--respuestas", default=str(ROOT / "review/v2/respuestas"))
-    ap.add_argument("--salida", default=str(ROOT / "results/v2"))
-    ap.add_argument("--figuras", default=str(ROOT / "presentacion/figuras_v2"))
-    ap.add_argument("--sin-informe", action="store_true", help="no toca PARA_INFORME_V2.md (para pruebas)")
+    ap.add_argument("--respuestas", default=str(ROOT / "review/respuestas"))
+    ap.add_argument("--salida", default=str(ROOT / "results/final"))
+    ap.add_argument("--figuras", default=str(ROOT / "presentacion/final/graficos"))
+    ap.add_argument("--sin-informe", action="store_true", help="no toca RESULTADOS_FINALES.md (para pruebas)")
     a = ap.parse_args()
-    informes = [] if a.sin_informe else [ROOT.parent / "PARA_INFORME_V2.md", ROOT / "docs/PARA_INFORME_V2.md"]
+    informes = [] if a.sin_informe else [ROOT.parent / "RESULTADOS_FINALES.md", ROOT / "docs/RESULTADOS_FINALES.md"]
     analyze(Path(a.respuestas), Path(a.salida), Path(a.figuras), informes)
     return 0
 

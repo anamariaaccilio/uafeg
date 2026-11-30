@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="532.8pt" height="195.12pt" viewBox="0 0 532.8 195.12" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-30T03:38:47.347302</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 195.12 
+L 532.8 195.12 
+L 532.8 0 
+L 0 0 
+z
+" style="fill: #faf8f4"/>
+  </g>
+  <g id="line2d_1">
+   <path d="M 10.656 38.952 
+L 522.144 38.952 
+" style="fill: none; stroke: #1f2328; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_2">
+   <path d="M 10.656 54 
+L 522.144 54 
+" style="fill: none; stroke: #1f2328; stroke-width: 0.6; stroke-linecap: square"/>
+  </g>
+  <g id="line2d_3">
+   <path d="M 10.656 133.2 
+L 522.144 133.2 
+" style="fill: none; stroke: #1f2328; stroke-linecap: square"/>
+  </g>
+  <g id="text_1">
+   <text style="font-weight: 600; font-size: 8.5px; font-family: 'Source Serif 4'; text-anchor: start; fill: #1f2328" x="10.656" y="26.01925" transform="rotate(-0 10.656 26.01925)">Hipótesis H1 a H5</text>
+  </g>
+  <g id="text_2">
+   <text style="font-weight: 600; font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="119.850067" y="47.971602" transform="rotate(-0 119.850067 47.971602)">Contraste</text>
+  </g>
+  <g id="text_3">
+   <text style="font-weight: 600; font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="260.652944" y="47.971602" transform="rotate(-0 260.652944 47.971602)">Diferencia</text>
+  </g>
+  <g id="text_4">
+   <text style="font-weight: 600; font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="369.847011" y="47.971602" transform="rotate(-0 369.847011 47.971602)">IC 95 %</text>
+  </g>
+  <g id="text_5">
+   <text style="font-weight: 600; font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="450.305798" y="47.971602" transform="rotate(-0 450.305798 47.971602)">p de Holm</text>
+  </g>
+  <g id="text_6">
+   <text style="font-weight: 600; font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="496.282247" y="47.971602" transform="rotate(-0 496.282247 47.971602)">Veredicto</text>
+  </g>
+  <g id="text_7">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="10.656" y="63.811602" transform="rotate(-0 10.656 63.811602)">H1</text>
+  </g>
+  <g id="text_8">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="119.850067" y="63.811602" transform="rotate(-0 119.850067 63.811602)">PR-AUC de Sospechoso, UAFEG menos late fusion</text>
+  </g>
+  <g id="text_9">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="260.652944" y="63.811602" transform="rotate(-0 260.652944 63.811602)">+0.2046</text>
+  </g>
+  <g id="text_10">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="369.847011" y="63.811602" transform="rotate(-0 369.847011 63.811602)">[+0.1920, +0.2152]</text>
+  </g>
+  <g id="text_11">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="450.305798" y="63.811602" transform="rotate(-0 450.305798 63.811602)">&lt; 0.001</text>
+  </g>
+  <g id="text_12">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="496.282247" y="63.811602" transform="rotate(-0 496.282247 63.811602)">se cumple</text>
+  </g>
+  <g id="text_13">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="10.656" y="79.651602" transform="rotate(-0 10.656 79.651602)">H2</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="119.850067" y="79.651602" transform="rotate(-0 119.850067 79.651602)">falsas acusaciones, late fusion menos UAFEG</text>
+  </g>
+  <g id="text_15">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="260.652944" y="79.651602" transform="rotate(-0 260.652944 79.651602)">+0.2466</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="369.847011" y="79.651602" transform="rotate(-0 369.847011 79.651602)">[+0.1899, +0.2973]</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="450.305798" y="79.651602" transform="rotate(-0 450.305798 79.651602)">&lt; 0.001</text>
+  </g>
+  <g id="text_18">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="496.282247" y="79.651602" transform="rotate(-0 496.282247 79.651602)">se cumple</text>
+  </g>
+  <g id="text_19">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="10.656" y="95.491602" transform="rotate(-0 10.656 95.491602)">H3</text>
+  </g>
+  <g id="text_20">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="119.850067" y="95.491602" transform="rotate(-0 119.850067 95.491602)">AUROC de U para la edición nunca vista, UAFEG menos late fusion</text>
+  </g>
+  <g id="text_21">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="260.652944" y="95.491602" transform="rotate(-0 260.652944 95.491602)">−0.0004</text>
+  </g>
+  <g id="text_22">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="369.847011" y="95.491602" transform="rotate(-0 369.847011 95.491602)">[−0.0206, +0.0224]</text>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="450.305798" y="95.491602" transform="rotate(-0 450.305798 95.491602)">0.968</text>
+  </g>
+  <g id="text_24">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="496.282247" y="95.491602" transform="rotate(-0 496.282247 95.491602)">no se cumple</text>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="10.656" y="111.331602" transform="rotate(-0 10.656 111.331602)">H4</text>
+  </g>
+  <g id="text_26">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="119.850067" y="111.331602" transform="rotate(-0 119.850067 111.331602)">riesgo ≤ 0.10 con cobertura ≥ 0.80 (Learn then Test)</text>
+  </g>
+  <g id="text_27">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="260.652944" y="111.331602" transform="rotate(-0 260.652944 111.331602)">riesgo 0.070; cobertura 0.587</text>
+  </g>
+  <g id="text_28">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="369.847011" y="111.331602" transform="rotate(-0 369.847011 111.331602)">[0.059, 0.081]; [0.575, 0.599]</text>
+  </g>
+  <g id="text_29">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="450.305798" y="111.331602" transform="rotate(-0 450.305798 111.331602)">1.000</text>
+  </g>
+  <g id="text_30">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="496.282247" y="111.331602" transform="rotate(-0 496.282247 111.331602)">no se cumple</text>
+  </g>
+  <g id="text_31">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: start; fill: #1f2328" x="10.656" y="127.171602" transform="rotate(-0 10.656 127.171602)">H5</text>
+  </g>
+  <g id="text_32">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="119.850067" y="127.171602" transform="rotate(-0 119.850067 127.171602)">AUROC de inpainting, forense combinado menos TruFor</text>
+  </g>
+  <g id="text_33">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="260.652944" y="127.171602" transform="rotate(-0 260.652944 127.171602)">+0.0165</text>
+  </g>
+  <g id="text_34">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="369.847011" y="127.171602" transform="rotate(-0 369.847011 127.171602)">[+0.0093, +0.0248]</text>
+  </g>
+  <g id="text_35">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="450.305798" y="127.171602" transform="rotate(-0 450.305798 127.171602)">&lt; 0.001</text>
+  </g>
+  <g id="text_36">
+   <text style="font-size: 5.2px; font-family: 'Inter', 'DejaVu Sans'; text-anchor: middle; fill: #1f2328" x="496.282247" y="127.171602" transform="rotate(-0 496.282247 127.171602)">se cumple</text>
+  </g>
+  <g id="text_37">
+   <text style="font-size: 4.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #8a949e" transform="translate(10.656 150.769158)">Evaluación confirmatoria única en el test final, con una semilla por sistema y las hipótesis registradas antes de abrirlo. Holm sobre H1 a H5 (α = 0.05), p unilaterales por bootstrap agrupado.</text>
+   <text style="font-size: 4.6px; font-family: 'Inter', 'DejaVu Sans'; fill: #8a949e" transform="translate(10.656 158.007959)">Fuente: results/final/evaluacion_final.json, campo hipotesis.H&lt;k&gt;.</text>
+  </g>
+ </g>
+</svg>

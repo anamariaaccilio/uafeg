@@ -1,0 +1,7 @@
+{
+ "commit_preregistro": "00d6a949066fc740b183371e5500005b510dc324",
+ "hipotesis_finales_sha256": "23f1459f215aeed9a918f5f46b1f75bacb8783812a461394952723d249213cea",
+ "uafeg_v2_frozen_sha256": "6d0fd16f1902f523686b80835d7ac26369fd5579f01803345680fcd181a0a4a6",
+ "test_final_lock_sha256": "263b2fe401c29976c3815947c61099e70b5a4cf53c4aff83dfce5320d4f829db",
+ "nota": "El test final externo se abre una sola vez después de este commit (experiments.v2_report final)."
+}

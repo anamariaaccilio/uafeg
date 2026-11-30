@@ -1,0 +1,16 @@
+\begin{table}[t]\centering\small
+\caption{Resultados en el test final externo. Ensemble de 3 semillas; IC 95\,\% por bootstrap agrupado por foto fuente.}\label{tab:principal}
+\begin{tabular}{lcccccccc}\toprule
+ & \multicolumn{3}{c}{detección} & \multicolumn{3}{c}{calibración} & \multicolumn{2}{c}{operación} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-9}
+Sistema & PR-AUC Sospechoso & media ± desv. & Macro-F1 & Brier & NLL & ECE & Falsas acusaciones & Cobertura \\\midrule
+UAFEG & 0.873 [0.865, 0.881] & 0.869 $\pm$ 0.002 (n = 3) & 0.654 [0.641, 0.669] & 0.266 & 0.394 & 0.037 & 0.218 [0.188, 0.247] & 0.606 \\
+UAFEG sin gate & 0.871 [0.864, 0.879] & 0.872 $\pm$ 0.004 (n = 3) & 0.650 [0.637, 0.664] & 0.267 & 0.399 & 0.043 & 0.220 [0.190, 0.251] & 0.587 \\
+late fusion corregida & 0.866 [0.859, 0.873] & 0.864 $\pm$ 0.002 (n = 3) & 0.667 [0.654, 0.682] & 0.278 & 0.484 & 0.035 & 0.251 [0.219, 0.281] & 0.708 \\
+late fusion & 0.669 [0.661, 0.679] & 0.650 $\pm$ 0.017 (n = 3) & 0.638 [0.624, 0.655] & 0.417 & 2.695 & 0.131 & 0.456 [0.412, 0.495] & 0.786 \\
+DeepSets & 0.835 [0.826, 0.843] & 0.834 $\pm$ 0.001 (n = 3) & 0.701 [0.688, 0.712] & 0.289 & 0.422 & 0.049 & 0.082 [0.065, 0.102] & 0.773 \\
+solo forense & 0.743 [0.729, 0.757] & 0.741 $\pm$ 0.007 (n = 3) & 0.630 [0.619, 0.642] & 0.443 & 0.733 & 0.043 & 0.585 [0.544, 0.621] & 0.000 \\
+solo imagen & 0.515 [0.505, 0.529] & 0.514 $\pm$ 0.005 (n = 3) & 0.513 [0.500, 0.525] & 0.531 & 0.967 & 0.075 & 0.332 [0.295, 0.370] & 0.000 \\
+solo texto & 0.513 [0.503, 0.526] & 0.514 $\pm$ 0.001 (n = 3) & 0.505 [0.494, 0.514] & 0.617 & 4.055 & 0.144 & 0.512 [0.462, 0.564] & 0.430 \\
+reglas fijas & 0.558 [0.553, 0.563] & 0.558 $\pm$ 0.000 (n = 1) & 0.606 [0.594, 0.619] & 0.386 & 0.607 & 0.021 & 0.913 [0.886, 0.937] & 0.000 \\
+\bottomrule\end{tabular}\end{table}

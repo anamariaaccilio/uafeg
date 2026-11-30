@@ -1,0 +1,321 @@
+{
+ "tipo": "AUDITORÍA AUTOMÁTICA CON MLLM (no es revisión humana)",
+ "modelo": "Qwen/Qwen2.5-VL-7B-Instruct",
+ "licencias": {
+  "Qwen/Qwen2.5-VL-7B-Instruct": "apache-2.0",
+  "Qwen/Qwen2.5-VL-3B-Instruct": null,
+  "Qwen/Qwen2-VL-2B-Instruct": "apache-2.0"
+ },
+ "n_casos": 60,
+ "respuestas_validas": 60,
+ "acuerdo_con_etiqueta_verdadera": 0.5,
+ "acuerdo_con_uafeg": 0.2833333333333333,
+ "distribucion_etiquetas_mllm": {
+  "SUSPICIOUS": 28,
+  "SUPPORTED": 32
+ },
+ "instruccion": "Eres analista de reclamos de seguros vehiculares. Recibes el relato del asegurado y una foto (puede faltar uno de los dos). Responde con UNA sola palabra: SUPPORTED si el relato describe daños que se ven en la foto y no hay señales de edición; SUSPICIOUS si el relato contradice la foto, la foto parece de otro vehículo o muestra señales de edición; INSUFFICIENT si falta el relato o la foto, o la foto no permite juzgar.\nRelato: {relato}",
+ "casos": [
+  {
+   "case_id": "caso_01",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_02",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_03",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_04",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_05",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_06",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_07",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_08",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_09",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_10",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_11",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_12",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_13",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_14",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_15",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_16",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_17",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_18",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_19",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_20",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_21",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_22",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_23",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_24",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_25",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_26",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_27",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_28",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_29",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_30",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_31",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_32",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_33",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_34",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_35",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_36",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_37",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_38",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_39",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_40",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_41",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_42",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_43",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_44",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_45",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_46",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_47",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_48",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_49",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_50",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_51",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_52",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_53",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_54",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_55",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_56",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_57",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  },
+  {
+   "case_id": "caso_58",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_59",
+   "etiqueta_mllm": "SUSPICIOUS",
+   "respuesta": "SUSPICIOUS"
+  },
+  {
+   "case_id": "caso_60",
+   "etiqueta_mllm": "SUPPORTED",
+   "respuesta": "SUPPORTED"
+  }
+ ],
+ "fuente": "kernel Kaggle uafeg-mllm; etiquetas verdaderas y decisiones de review/paquete/casos.json"
+}
