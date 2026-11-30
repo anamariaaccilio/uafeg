@@ -6,6 +6,8 @@
 #   make hitl-app    herramienta de revisión humana (Streamlit)
 #   make hitl        analiza las respuestas de review/v2/respuestas/ (o escribe «pendiente de revisión humana»)
 #   make verify-example  ejecuta la CLI con examples/ejemplo_reclamo_00123
+#   make latencia    mide tiempo y memoria por reclamo de la CLI (results/v2/latencia.json)
+#   make posthoc     recalcula los análisis post hoc (lee el test final como diagnóstico registrado, no elige nada)
 # Pipeline completo de la versión preliminar (escala reducida, CPU). Cada paso falla con un mensaje
 # claro si falta su prerrequisito. Ejecutar desde uafeg/.
 #   make all     verify-lock -> packets -> train -> calibrate/evaluate -> hypotheses -> tables
@@ -18,7 +20,7 @@ SEEDS := 0 1 2 3 4
 MAIN := B1 B2 B3 B4 B7 B6
 AGG := G1 G0 A2 A4 A5 G1_oracleN G1_oracleVF G1_oracleNVF G0_oracleNVF
 
-.PHONY: reproduce demo hitl hitl-app verify-example all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
+.PHONY: reproduce demo hitl hitl-app verify-example latencia posthoc all smoke test verify-lock specialists packets search train evaluate hypotheses tables require-%
 
 all: verify-lock packets train evaluate tables
 
@@ -94,3 +96,18 @@ verify-example:
 	cd examples/ejemplo_reclamo_00123 && UAFEG_ENCODE_VERSION=3 $(PY) -m uafeg.cli verify --relato relato.txt --foto foto.jpg \
 	  --meta meta.json --salida ../../docs/ejemplo_salida/reporte_ejemplo_00123.html --sin-trufor \
 	  | tee ../../docs/ejemplo_salida/salida_ejemplo_00123.json
+
+latencia:
+	UAFEG_ENCODE_VERSION=3 $(PY) -m experiments.v2_latencia
+
+# Análisis post hoc (CPU, secuencial). Cada lectura del test final queda en results/test_access_log.json.
+posthoc:
+	UAFEG_ENCODE_VERSION=3 UAFEG_NBOOT=1000 UAFEG_UNSEAL_TEST_FINAL="diagnóstico post hoc: late fusion (no elige nada)" \
+	  $(PY) -m experiments.v2_diag_lf
+	UAFEG_ENCODE_VERSION=3 UAFEG_NBOOT=1000 UAFEG_UNSEAL_TEST_FINAL="diagnóstico post hoc: resultados completos (no elige nada)" \
+	  $(PY) -m experiments.v2_completo
+	UAFEG_ENCODE_VERSION=3 UAFEG_NBOOT=1000 UAFEG_V2_SEEDS=0 \
+	  UAFEG_V2_SYSTEMS=UAFEG_v2,UAFEG_sin_gate,DS_v2,A_gate_fijo,A_sin_monotonia,A_sin_forense_v2,A_sin_grafo \
+	  $(PY) -m experiments.v2_report dev
+	UAFEG_ENCODE_VERSION=3 UAFEG_UNSEAL_TEST_FINAL="diagnóstico post hoc: oracle v2 (no elige nada)" \
+	  $(PY) -m experiments.v2_oracle
