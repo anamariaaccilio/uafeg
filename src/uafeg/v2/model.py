@@ -88,5 +88,6 @@ class UAFEGv2(nn.Module):
             return {"gate": self.gate_mode}
         w = F.softplus(self.w) if self.monotone else self.w
         names = ("afirmacion", "visual", "trufor", "inpainting")
+        w = w.detach()
         return {n: {"w_c": float(w[i, 0]), "w_q": float(w[i, 1]), "w_r": float(w[i, 2]), "w_1mu": float(w[i, 3]),
-                    "b": float(self.b[i])} for i, n in enumerate(names)}
+                    "b": float(self.b[i].detach())} for i, n in enumerate(names)}

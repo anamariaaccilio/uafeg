@@ -20,10 +20,15 @@ from uafeg.models.p1_graph import THESIS_RELATION_INDEX as R
 from uafeg.v2.graph import CLAIM, FORENSIC, SOURCE, VISUAL, GraphV2
 
 A_MAX, V_MAX = 4, 10
+ENCODE_VERSION = 2
 GRAPH_FEATURES = ("n_apoya", "n_contradice", "n_desconoce", "w_apoya_max", "w_contradice_max", "w_descalifica_max",
                   "frac_afirm_sin_apoyo", "afirmada_x_apoyo", "negada_x_apoyo", "negada_x_contradice",
                   "acuerdo_forenses", "max_forense", "iou_vis_forense_max", "U_media", "U_max", "u_relato",
-                  "cobertura", "q_fuente", "sin_imagen", "sin_relato")
+                  "cobertura", "q_fuente", "sin_imagen", "sin_relato",
+                  # v2 (ronda 2): coincidencia de clase y familia afirmada con lo visto, márgenes y estadísticos visuales
+                  "clase_afirmada_vista", "familia_afirmada_vista", "margen_apoyo_contra", "p_contra_principal",
+                  "p_apoyo_principal", "n_visual", "conf_visual_max", "conf_visual_media", "q_visual_min",
+                  "area_trufor", "area_inpainting")
 RESID_EXTRA = ("inpaint_score", "inpaint_area", "inpaint_present")
 
 
@@ -92,9 +97,34 @@ def encode(g: GraphV2) -> dict:
         float(max(list(iou_t.values()) + list(iou_i.values()), default=0.0)),
         float(U.mean()), float(U.max()), float(g.gate[cl, 3].mean()) if len(cl) else 1.0,
         g.coverage_bar, float(g.gate[src[0], 1]) if len(src) else 0.0, float(len(src) == 0), float(len(cl) == 0),
-    ], dtype=np.float32)
+    ] + _extra(g, cl, vis), dtype=np.float32)
     return {"claim_in": claim_in, "claim_mask": claim_mask, "vis_in": vis_in, "vis_mask": vis_mask, "edge": edge,
             "for_in": for_in, "for_mask": for_mask, "for_score": for_score, "resid": resid, "graph": graph}
+
+
+def _extra(g: GraphV2, cl, vis) -> list[float]:
+    from uafeg.thesis_graph import DAMAGE_FAMILIES
+    fam = {c: k for k, v in DAMAGE_FAMILIES.items() for c in v}
+    from src.schemas.evidence import CANONICAL_DAMAGE_CLASSES as C
+    vcls = [C[int(np.argmax(g.x[j, :8]))] for j in vis]
+    vconf = [float(g.x[j, 8]) for j in vis]
+    same = fam_same = 0.0
+    for i in cl:
+        if g.x[i, :8].max() == 0:
+            continue
+        t = C[int(np.argmax(g.x[i, :8]))]
+        same = max(same, max([c for k, c in zip(vcls, vconf) if k == t], default=0.0))
+        fam_same = max(fam_same, max([c for k, c in zip(vcls, vconf) if fam.get(k) == fam.get(t)], default=0.0))
+    main = max(cl, key=lambda i: g.x[i, 8] + g.x[i, 10]) if len(cl) else None
+    pc = float(g.x[main, 10]) if main is not None else 0.0
+    pe = float(g.x[main, 8]) if main is not None else 0.0
+    sup = max([float(a[0]) for s_, d, r, a in g.edges if s_ in set(cl.tolist()) and d in set(vis.tolist())], default=0.0)
+    con = max([float(a[1]) for s_, d, r, a in g.edges if s_ in set(cl.tolist()) and d in set(vis.tolist())], default=0.0)
+    q = [float(g.gate[j, 1]) for j in vis]
+    at = float(g.x[g.trufor_idx, 2]) if g.trufor_idx is not None else 0.0
+    ai = float(g.x[g.inpaint_idx, 2]) if g.inpaint_idx is not None else 0.0
+    return [same, fam_same, sup - con, pc, pe, len(vis) / 10.0, max(vconf, default=0.0),
+            float(np.mean(vconf)) if vconf else 0.0, min(q, default=0.0), at, ai]
 
 
 def stack(encoded: list[dict]) -> dict:

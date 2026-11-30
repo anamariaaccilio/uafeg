@@ -65,3 +65,14 @@ def build_graph_v2(packet, use_trufor: bool = True, use_inpaint: bool = True) ->
     return GraphV2(kind=np.array(kind, dtype=np.int64), x=np.array(x, dtype=np.float32),
                    gate=np.array(gate, dtype=np.float32), edges=edges, coverage_bar=g.coverage_bar,
                    trufor_idx=trufor_idx, inpaint_idx=inpaint_idx, masks=masks)
+
+
+def remove_node(g: GraphV2, idx: int) -> GraphV2:
+    """El mismo grafo sin el nodo ``idx`` (y sin sus aristas); se usa en la prueba de fidelidad por borrado."""
+    keep = [i for i in range(g.n) if i != idx]
+    new = {old: k for k, old in enumerate(keep)}
+    edges = [(new[s], new[d], r, a) for s, d, r, a in g.edges if s != idx and d != idx]
+    re = lambda i: None if i is None or i == idx else new[i]  # noqa: E731
+    return GraphV2(kind=g.kind[keep], x=g.x[keep], gate=g.gate[keep], edges=edges, coverage_bar=g.coverage_bar,
+                   trufor_idx=re(g.trufor_idx), inpaint_idx=re(g.inpaint_idx),
+                   masks={new[k]: v for k, v in g.masks.items() if k != idx})

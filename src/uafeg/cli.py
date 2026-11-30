@@ -146,18 +146,18 @@ def decide(packet, frozen):
     import torch
     from uafeg.v2.encode import GRAPH_FEATURES, encode, stack
     from uafeg.v2.graph import build_graph_v2
-    from uafeg.v2.model import UAFEGv2
     from uafeg.v2.selective import Calibrator, entropy, softmax
     g = build_graph_v2(packet)
     e = {k: torch.tensor(v) for k, v in stack([encode(g)]).items()}
+    sys.path.insert(0, str(REPO_B))
+    from experiments.v2_train import load_uafeg, predict_enc
     probs, gates = [], []
+    runs_dir = REPO_B / frozen["runs_dir"]
     for m in frozen["modelos"]:
-        model = UAFEGv2(n_resid=e["resid"].shape[1], n_graph=len(GRAPH_FEATURES), hidden=m["config"]["hidden"],
-                        dropout=m["config"]["dropout"])
-        model.load_state_dict(torch.load(REPO_B / m["ruta"], weights_only=True))
-        model.eval()
+        loaded = load_uafeg(frozen["sistema_id"], m["semilla"], e["resid"].shape[1], runs_dir=runs_dir)
+        model = loaded[0]
+        probs.append(softmax(predict_enc(loaded, e)))
         with torch.no_grad():
-            probs.append(softmax(model(e).numpy()))
             gates.append({"visual": model.gates(1, e["vis_in"]).numpy()[0], "afirmacion": model.gates(0, e["claim_in"]).numpy()[0],
                           "trufor": float(model.gates(2, e["for_in"][:, 0])[0]), "inpainting": float(model.gates(3, e["for_in"][:, 1])[0])})
     cal = Calibrator(frozen["calibracion"]["metodo"])

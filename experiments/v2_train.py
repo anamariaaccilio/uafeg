@@ -16,6 +16,7 @@ El test final NO se toca aquí: los modelos se guardan y solo experiments.v2_fin
 from __future__ import annotations
 
 import argparse
+import os
 import copy
 import itertools
 import json
@@ -33,6 +34,8 @@ from uafeg.v2.model import UAFEGv2
 RUNS = ART / "runs"
 SEEDS = (0, 1, 2, 3, 4)
 MAX_EPOCHS, PATIENCE, BATCH, WD = 150, 12, 256, 1e-4
+# Cabeza por defecto: gradient boosting (elegida en las rondas r1-r5, ver docs/decisiones_v2.md). El gate se aprende
+# primero con la cabeza lineal y luego el boosting se ajusta sobre las mismas entradas. A_cabeza_lineal es la ablación.
 UAFEG_SYSTEMS = {
     "UAFEG_v2": {},
     "UAFEG_sin_gate": {"gate": "none"},
@@ -41,7 +44,9 @@ UAFEG_SYSTEMS = {
     "A_sin_forense_v2": {"use_inpaint": False},
     "A_sin_grafo": {"graph": False},
     "A_sin_residual": {"residual": False},
+    "A_cabeza_lineal": {"head": "linear"},
 }
+UAFEG_SYSTEMS["UAFEG_v2_gb"] = UAFEG_SYSTEMS["UAFEG_v2"]  # alias de las rondas r1-r5
 UAFEG_GRID = [{"lr": lr, "hidden": h, "dropout": 0.1} for lr, h in itertools.product((1e-2, 3e-3), (0, 32))]
 FLAT_GRID = [{"dropout": d, "lr": lr, "hidden": h} for d, lr, h in itertools.product((0.1, 0.3), (1e-3, 2e-3), (64, 128))]
 DS_GRID = [{"dropout": d, "heads": 2, "pooling": "mean", "lr": lr, "dim": 64, "hidden": 64, "layers": 2}
@@ -96,7 +101,12 @@ _CACHE: dict = {}
 def data(use_inpaint=True, with_test=False):
     key = (use_inpaint, with_test)
     if key not in _CACHE:
-        d = {"train": supervised(load_split("train", use_inpaint=use_inpaint)),
+        import os
+        from experiments.v2_data import concat
+        tr = load_split("train", use_inpaint=use_inpaint)
+        if os.environ.get("UAFEG_V2_AUG"):
+            tr = concat(tr, load_split("train_aug", use_inpaint=use_inpaint))
+        d = {"train": supervised(tr),
              "val": supervised(load_split("validation", use_inpaint=use_inpaint))}
         if with_test:
             d["test"] = load_split("test", use_inpaint=use_inpaint, purpose="v2: logits del test de desarrollo")
@@ -105,6 +115,12 @@ def data(use_inpaint=True, with_test=False):
 
 
 # ------------------------------------------------------------------ UAFEG-v2 family
+def build_model(spec, n_resid, hidden, dropout):
+    return UAFEGv2(n_resid=n_resid, n_graph=len(GRAPH_FEATURES), gate=spec.get("gate", "learned"),
+                   monotone=spec.get("monotone", True), residual=spec.get("residual", True),
+                   graph=spec.get("graph", True), hidden=hidden, dropout=dropout)
+
+
 def run_uafeg(system, cfg, seed, with_test=False):
     spec = UAFEG_SYSTEMS[system]
     d = data(spec.get("use_inpaint", True), with_test)
@@ -185,7 +201,38 @@ def run_ds(cfg, seed, with_test=False):
     return model, info, logits
 
 
+def run_uafeg_gb(system, cfg, seed, with_test=False):
+    """Clasificador gradient boosting sobre las entradas de UAFEG-v2 (rama con gate aprendido, residual y grafo).
+    El gate se aprende primero con la cabeza lineal; luego se ajusta el boosting con árboles elegidos por NLL de validación."""
+    from sklearn.ensemble import GradientBoostingClassifier
+    model, info, _ = run_uafeg(system, {"lr": cfg["lr"], "hidden": 0, "dropout": 0.1}, seed, with_test)
+    d = data(UAFEG_SYSTEMS[system].get("use_inpaint", True), with_test)
+    with torch.no_grad():
+        X = {k: model.inputs(tens(v.enc)).numpy() for k, v in d.items()}
+    yv = d["val"].labels
+    clf = GradientBoostingClassifier(n_estimators=400, learning_rate=cfg["gb_lr"], max_depth=cfg["depth"], subsample=0.8,
+                                     random_state=seed).fit(X["train"], d["train"].labels)
+    curve = [float(-np.log(np.clip(p[np.arange(len(yv)), yv], 1e-12, 1)).mean()) for p in clf.staged_predict_proba(X["val"])]
+    n = int(np.argmin(curve)) + 1
+    logits = {}
+    for k in X:
+        if k == "train":
+            continue
+        for i, p in enumerate(clf.staged_predict_proba(X[k])):
+            if i + 1 == n:
+                logits[k] = np.log(np.clip(p, 1e-12, 1))
+                break
+    info.update({"best_val_nll": curve[n - 1], "n_trees": n, "epochs_run": n})
+    return (model, clf, n), info, logits
+
+
+def is_gb(system):
+    return system in UAFEG_SYSTEMS and UAFEG_SYSTEMS[system].get("head", "gboost") == "gboost"
+
+
 def run(system, cfg, seed, with_test=False):
+    if is_gb(system):
+        return run_uafeg_gb(system, cfg, seed, with_test)
     if system in UAFEG_SYSTEMS:
         return run_uafeg(system, cfg, seed, with_test)
     if system in FLAT_PARTS:
@@ -195,7 +242,11 @@ def run(system, cfg, seed, with_test=False):
     raise ValueError(system)
 
 
-GRIDS = {**{s: UAFEG_GRID for s in UAFEG_SYSTEMS}, **{s: FLAT_GRID for s in FLAT_PARTS}, "DS_v2": DS_GRID}
+GB_GRID = [{"lr": 1e-2, "gb_lr": lr, "depth": d} for lr in (0.05, 0.1) for d in (2, 3)]
+if os.environ.get("UAFEG_V2_GRID") == "amplia":  # ronda r4
+    GB_GRID = [{"lr": 1e-2, "gb_lr": lr, "depth": d} for lr in (0.03, 0.05) for d in (3, 4)]
+    UAFEG_GRID = UAFEG_GRID + [{"lr": 3e-3, "hidden": 64, "dropout": 0.3}]
+GRIDS = {**{s: (GB_GRID if is_gb(s) else UAFEG_GRID) for s in UAFEG_SYSTEMS}, **{s: FLAT_GRID for s in FLAT_PARTS}, "DS_v2": DS_GRID}
 
 
 def cmd_search(args):
@@ -229,7 +280,12 @@ def cmd_train(args):
             t0 = time.time()
             model, info, logits = run(system, sel[system], seed, with_test=True)
             d.mkdir(parents=True, exist_ok=True)
-            torch.save(model.state_dict(), d / "model.pt")
+            if isinstance(model, tuple):
+                import joblib
+                torch.save(model[0].state_dict(), d / "model.pt")
+                joblib.dump({"clf": model[1], "n_trees": model[2]}, d / "head.joblib")
+            else:
+                torch.save(model.state_dict(), d / "model.pt")
             np.savez(d / "logits.npz", **logits)
             (d / "record.json").write_text(json.dumps({"system": system, "seed": seed, "config": sel[system],
                                                         "training": info, "inputs": inputs,
@@ -257,21 +313,42 @@ if __name__ == "__main__":
 
 
 # ------------------------------------------------------------------ aplicar modelos guardados a otra partición
+def load_uafeg(system: str, seed: int, n_resid: int, runs_dir=None):
+    """(modelo con gate, cabeza boosting o None, n_árboles) de una semilla guardada."""
+    import joblib
+    rd = (runs_dir or RUNS) / system / f"seed{seed}"
+    rec = json.loads((rd / "record.json").read_text())
+    cfg = rec["config"]
+    gb = is_gb(system)
+    model = build_model(UAFEG_SYSTEMS[system], n_resid, 0 if gb else cfg["hidden"], 0.1 if gb else cfg["dropout"])
+    model.load_state_dict(torch.load(rd / "model.pt", weights_only=True))
+    model.eval()
+    if gb:
+        h = joblib.load(rd / "head.joblib")
+        return model, h["clf"], h["n_trees"]
+    return model, None, None
+
+
+def predict_enc(loaded, T: dict) -> np.ndarray:
+    """Logits (log-probabilidades si la cabeza es boosting) para encodings ya tensorizados."""
+    model, clf, n = loaded
+    with torch.no_grad():
+        if clf is None:
+            return model(T).numpy()
+        X = model.inputs(T).numpy()
+    for i, p in enumerate(clf.staged_predict_proba(X)):
+        if i + 1 == n:
+            return np.log(np.clip(p, 1e-12, 1))
+
+
 def apply(system: str, seed: int, split) -> np.ndarray:
     """Logits de un modelo ya entrenado (artifacts/v2/runs) sobre una partición cargada con v2_data.load_split.
     No reentrena nada; lo usan experiments.v2_final (test final) y la CLI."""
     rec = json.loads((RUNS / system / f"seed{seed}" / "record.json").read_text())
     cfg, state = rec["config"], torch.load(RUNS / system / f"seed{seed}" / "model.pt", weights_only=True)
     if system in UAFEG_SYSTEMS:
-        spec = UAFEG_SYSTEMS[system]
         T = tens(split.enc)
-        model = UAFEGv2(n_resid=T["resid"].shape[1], n_graph=len(GRAPH_FEATURES), gate=spec.get("gate", "learned"),
-                        monotone=spec.get("monotone", True), residual=spec.get("residual", True),
-                        graph=spec.get("graph", True), hidden=cfg["hidden"], dropout=cfg["dropout"])
-        model.load_state_dict(state)
-        model.eval()
-        with torch.no_grad():
-            return model(T).numpy()
+        return predict_enc(load_uafeg(system, seed, T["resid"].shape[1]), T)
     if system in FLAT_PARTS:
         from uafeg.models.batched import MLP
         st = rec["training"]["standardization"]

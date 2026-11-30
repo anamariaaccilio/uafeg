@@ -24,7 +24,8 @@ from uafeg.v2.selective import Calibrator, softmax
 
 MAIN = ("UAFEG_v2", "LF_v2", "UAFEG_sin_gate", "DS_v2")
 ABLATIONS = tuple(s for s in UAFEG_SYSTEMS if s.startswith("A_"))
-NAMES = {"UAFEG_v2": "UAFEG", "LF_v2": "late fusion", "UAFEG_sin_gate": "UAFEG sin gate", "DS_v2": "DeepSets",
+SYSTEMS_EVAL = [s for s in UAFEG_SYSTEMS if s != "UAFEG_v2_gb"] + ["DS_v2"]
+NAMES = {"A_cabeza_lineal": "cabeza lineal", "UAFEG_v2": "UAFEG", "LF_v2": "late fusion", "UAFEG_sin_gate": "UAFEG sin gate", "DS_v2": "DeepSets",
          "A_gate_fijo": "gate fijo (v1)", "A_sin_monotonia": "gate sin monotonía", "A_sin_forense_v2": "sin forense v2",
          "A_sin_grafo": "sin rasgos del grafo", "A_sin_residual": "sin agregación residual"}
 N_BOOT = int(os.environ.get("UAFEG_NBOOT", 2000))
@@ -76,48 +77,45 @@ def forensic_scores(split):
 
 def deletion_test(system, splits, k, prep, seeds=5, rng_seed=0):
     """Fidelidad: quitar la observación visual con mayor g (gate aprendido) frente a quitar una al azar."""
-    import torch
-    from experiments.v2_train import GRAPH_FEATURES, RUNS, UAFEGv2, tens
+    from experiments.v2_train import load_uafeg, predict_enc, tens
     split = splits[k]
     T = tens(split.enc)
-    has = T["vis_mask"].sum(1) >= 2
-    idx = torch.nonzero(has).flatten()
+    idx = np.flatnonzero(T["vis_mask"].sum(1).numpy() >= 2)
     if len(idx) == 0:
         return {"n": 0}
     rng = np.random.default_rng(rng_seed)
-    models = []
-    for s in range(seeds):
-        rec = json.loads((RUNS / system / f"seed{s}" / "record.json").read_text())
-        m = UAFEGv2(n_resid=T["resid"].shape[1], n_graph=len(GRAPH_FEATURES), hidden=rec["config"]["hidden"],
-                    dropout=rec["config"]["dropout"])
-        m.load_state_dict(torch.load(RUNS / system / f"seed{s}" / "model.pt", weights_only=True))
-        models.append(m.eval())
+    models = [load_uafeg(system, s, T["resid"].shape[1]) for s in range(seeds)]
     sub = {kk: v[idx] for kk, v in T.items()}
 
     def probs(b):
-        with torch.no_grad():
-            z = np.log(np.mean([softmax(m(b).numpy()) for m in models], 0) + 1e-12)
+        z = np.log(np.mean([softmax(predict_enc(m, b)) for m in models], 0) + 1e-12)
         return prep.cal(z)
 
+    import torch
     base = probs(sub)
     with torch.no_grad():
-        g = np.mean([m.gates(1, sub["vis_in"]).numpy() for m in models], 0) * sub["vis_mask"].numpy()
+        g = np.mean([m[0].gates(1, sub["vis_in"]).numpy() for m in models], 0) * sub["vis_mask"].numpy()
     top = g.argmax(1)
     valid = sub["vis_mask"].numpy()
     rand = np.array([rng.choice(np.flatnonzero(v)) for v in valid])
 
+    from uafeg.v2.encode import encode, stack
+    from uafeg.v2.graph import VISUAL, remove_node
+
     def drop(which):
-        b = {kk: v.clone() for kk, v in sub.items()}
-        r = torch.arange(len(which))
-        b["vis_mask"][r, which] = 0
-        b["edge"][r, :, which] = 0
-        return probs(b)
+        enc = []
+        for row, j in zip(idx, which):
+            g = split.graphs[row]
+            vis_nodes = np.flatnonzero(g.kind == VISUAL)[:10]
+            enc.append(encode(remove_node(g, int(vis_nodes[j]))))
+        return probs({kk: torch.tensor(v) for kk, v in stack(enc).items()})
 
     pt, pr = drop(top), drop(rand)
     return {"n": int(len(idx)), "cambio_decision_top_g": float((pt.argmax(1) != base.argmax(1)).mean()),
             "cambio_decision_azar": float((pr.argmax(1) != base.argmax(1)).mean()),
             "delta_p_sus_top_g": float(np.abs(pt[:, E.SUS] - base[:, E.SUS]).mean()),
-            "delta_p_sus_azar": float(np.abs(pr[:, E.SUS] - base[:, E.SUS]).mean())}
+            "delta_p_sus_azar": float(np.abs(pr[:, E.SUS] - base[:, E.SUS]).mean()),
+            "nota": "la observación se quita del grafo y el caso se vuelve a codificar (rama con gate, rasgos sin gate y del grafo)"}
 
 
 def boot_metrics(prep, split, k):
@@ -222,7 +220,7 @@ def run(mode):
               "test": load_split("test", purpose=f"v2_report {mode}: test de desarrollo")}
     if mode == "final":
         splits["final"] = load_split("test_final")
-    systems = [s for s in UAFEG_SYSTEMS] + ["DS_v2"]
+    systems = SYSTEMS_EVAL
     logits = {s: ensemble(seed_dicts(s, keys, splits), keys) for s in systems}
     lf_runs, lf_w = late_fusion(splits, keys)
     logits["LF_v2"] = ensemble(lf_runs, keys)

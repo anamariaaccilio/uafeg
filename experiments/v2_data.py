@@ -26,8 +26,9 @@ from uafeg.v2.encode import encode, stack
 from uafeg.v2.graph import build_graph_v2
 
 REPO_B = Path(__file__).resolve().parents[1]
-RESULTS = REPO_B / "results/v2"
-ART = REPO_B / "artifacts/v2"
+_TAG = os.environ.get("UAFEG_V2_TAG", "")  # rondas de mejora: resultados aparte, en results/v2/rondas/<tag>
+RESULTS = REPO_B / "results/v2" / ("rondas/" + _TAG if _TAG else "")
+ART = REPO_B / "artifacts/v2" / _TAG
 ACCESS_LOG = REPO_B / "results/test_access_log.json"
 LOCK_FINAL = REPO_B / "benchmark_v2_test.lock.json"
 LABEL_INDEX = {c: i for i, c in enumerate(CLASS_ORDER)}
@@ -96,10 +97,13 @@ def load_split(split: str, use_trufor: bool = True, use_inpaint: bool = True, or
         log_access("test_final", reason, {"lock_sha256": sha256(LOCK_FINAL)})
     elif split == "test":
         log_access("test", purpose or "comparación en el test de desarrollo")
-    elif split not in DEV_SPLITS:
+    elif split not in DEV_SPLITS + ("train_aug",):
         raise ValueError(split)
     info = verify_packets()
-    key = f"{split}_t{int(use_trufor)}_i{int(use_inpaint)}_o{int(oracle[0])}{int(oracle[1])}_{info['files'][split + '.jsonl'][:12]}"
+    if split == "train_aug":
+        info["files"]["train_aug.jsonl"] = sha256(packets_dir() / "train_aug.jsonl")
+    from uafeg.v2.encode import ENCODE_VERSION
+    key = f"{split}_e{ENCODE_VERSION}_t{int(use_trufor)}_i{int(use_inpaint)}_o{int(oracle[0])}{int(oracle[1])}_{info['files'][split + '.jsonl'][:12]}"
     cache = ART / "cache" / f"{key}.pkl"
     if cache.exists():
         return pickle.loads(cache.read_bytes())
@@ -118,6 +122,11 @@ def load_split(split: str, use_trufor: bool = True, use_inpaint: bool = True, or
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_bytes(pickle.dumps(out))
     return out
+
+
+def concat(a: SplitV2, b: SplitV2) -> SplitV2:
+    return SplitV2(a.name, a.graphs + b.graphs, np.concatenate([a.labels, b.labels]), a.meta + b.meta,
+                   {k: np.concatenate([a.enc[k], b.enc[k]]) for k in a.enc})
 
 
 def supervised(split: SplitV2) -> SplitV2:

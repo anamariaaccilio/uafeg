@@ -33,12 +33,18 @@ def main():
     P_lf = E.Prepared("LF_v2", ensemble(lf, ("val",)), splits)
     P = E.Prepared("UAFEG_v2", ensemble(seed_dicts("UAFEG_v2", ("val",), splits), ("val",)), splits,
                    recall_target=P_lf.recall_val)
-    runs = sorted((REPO_B / "artifacts/v2/runs/UAFEG_v2").glob("seed*/model.pt"))
+    from experiments.v2_data import ART
+    runs = sorted((ART / "runs/UAFEG_v2").glob("seed*/model.pt"))
     man = json.loads((packets_dir() / "packets_manifest.json").read_text())
     vis_dir = A / man["visual_dir"]
     nli = man.get("narrative")
+    def files(p):
+        return {f.name: sha(f) for f in sorted(p.parent.iterdir()) if f.suffix in (".pt", ".joblib")}
     cfg = {
         "sistema": "UAFEG-v2",
+        "sistema_id": "UAFEG_v2",
+        "runs_dir": str((ART / "runs").relative_to(REPO_B)),
+        "cabeza": "gradient boosting sobre [rama con gate aprendido, rasgos sin gate, rasgos del grafo]",
         "descripcion": "gate aprendido monótono por tipo de especialista + agregación residual + rasgos del grafo; "
                        "ensemble de 5 semillas; calibración y umbrales en validación",
         "packets": {"dir": str(packets_dir().relative_to(A)), "manifest_sha256": verify_packets()["packets_manifest_sha256"]},
@@ -50,7 +56,7 @@ def main():
             "narrativo": nli,
             "confiabilidad": str((packets_dir() / "reliability_v2.json").relative_to(A)),
             "confiabilidad_sha256": sha(packets_dir() / "reliability_v2.json")},
-        "modelos": [{"semilla": int(p.parent.name[4:]), "ruta": str(p.relative_to(REPO_B)), "sha256": sha(p),
+        "modelos": [{"semilla": int(p.parent.name[4:]), "ruta": str(p.relative_to(REPO_B)), "sha256": files(p),
                      "config": json.loads((p.parent / "record.json").read_text())["config"]} for p in runs],
         "calibracion": {"metodo": P.cal.method, "parametros": [float(x) for x in P.cal.params],
                         "nll_cv_validacion": P.cal_scores},
