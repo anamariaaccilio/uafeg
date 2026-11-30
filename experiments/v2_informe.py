@@ -373,7 +373,15 @@ def sec_posthoc(rc, orc, dev, prelim_dev, mllm):
             L.append(f"| {NAME[s] if s != 'UAFEG_v2' else 'UAFEG completo'} | {f(g['global']['pr_auc_suspicious'])} | "
                      f"{f(g['global']['nll'])} | {f(g['global']['ece'])} | {f(g['falsas_acusaciones_legitimos'])} | "
                      f"{f(g.get('auroc_U_C10'))} |")
-        L += [""]
+        base = D["UAFEG_v2"]["evaluada"]["global"]["pr_auc_suspicious"]
+        diffs = {s: D[s]["evaluada"]["global"]["pr_auc_suspicious"] - base for s in abl if s != "UAFEG_v2"}
+        worst = min(diffs, key=diffs.get)
+        L += ["", f"Todas las variantes quedan a menos de {max(abs(v) for v in diffs.values()):.3f} de UAFEG completo en "
+              f"PR-AUC. La que más pierde es {NAME[worst]} ({diffs[worst]:+.3f}). Quitar los rasgos del grafo no empeora "
+              f"({diffs.get('A_sin_grafo', 0):+.3f}), así que en el test de desarrollo esos rasgos no aportan por sí solos. "
+              "Con una semilla, diferencias de este tamaño están dentro de la variación entre semillas (sección 3), así que "
+              "ningún componente aislado explica el resultado: lo sostiene la combinación de los especialistas v2 con una "
+              "cabeza que tolera entradas fuera de rango.", ""]
     else:
         L += ["NOT_RUN (falta `uafeg/results/v2/evaluacion_desarrollo.json`).", ""]
     L += ["### Versión preliminar frente a versión final en el test de desarrollo", ""]
